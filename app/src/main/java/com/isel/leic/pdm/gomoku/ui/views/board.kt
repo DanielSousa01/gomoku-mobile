@@ -54,7 +54,7 @@ fun BoardPreview(){
 
 
 @Composable
-fun BoardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
+fun boardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
     Box(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.onSurface),
         contentAlignment = Alignment.Center
@@ -69,7 +69,7 @@ fun BoardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
             items(boardSize) { colIdx ->
                 LazyRow {
                     items(boardSize) { rowIdx ->
-                        BoardCell(row = rowIdx, col = colIdx)
+                        boardCell(row = rowIdx, col = colIdx)
                     }
                 }
             }
@@ -79,7 +79,7 @@ fun BoardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
 
 
 @Composable
-fun BoardCell(row: Int, col: Int) {
+fun boardCell(row: Int, col: Int) {
     Box(
         modifier = Modifier
             .border(2.dp, Color.Black)
@@ -93,7 +93,7 @@ fun BoardCell(row: Int, col: Int) {
 @Preview
 fun boardViewPreview(){
     GomokuTheme {
-        BoardView()
+        boardView()
     }
 }
 
