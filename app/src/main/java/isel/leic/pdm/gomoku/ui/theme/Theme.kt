@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.theme
+package isel.leic.pdm.gomoku.ui.theme
 
 import android.app.Activity
 import android.os.Build

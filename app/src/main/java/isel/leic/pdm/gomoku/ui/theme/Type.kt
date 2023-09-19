@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.theme
+package isel.leic.pdm.gomoku.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

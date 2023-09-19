@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku
+package isel.leic.pdm.gomoku
 
 import android.content.Intent
 import android.os.Bundle

@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.views
+package isel.leic.pdm.gomoku.ui.views
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.isel.leic.pdm.gomoku.ui.UIConfig
-import com.isel.leic.pdm.gomoku.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.ui.UIConfig
+import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 /*
 

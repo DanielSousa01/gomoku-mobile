@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui
+package isel.leic.pdm.gomoku.ui
 
 /**
  * Saves Configuration for UI
