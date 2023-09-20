@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.theme
+package isel.leic.pdm.gomoku.ui.theme
 
 import android.app.Activity
 import android.os.Build
@@ -7,7 +7,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
@@ -19,7 +18,7 @@ import androidx.core.view.WindowCompat
 private val Theme = darkColorScheme(
     onSurface = Color(0xffe29a5c),
     background = Color(0xffebc7a1)
-        )
+)
 
 @Composable
 fun GomokuTheme(

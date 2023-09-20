@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.views
+package isel.leic.pdm.gomoku.ui.views
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,10 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.tooling.preview.Preview
-
-import com.isel.leic.pdm.gomoku.BoardActivity
-import com.isel.leic.pdm.gomoku.MenuActivity
+import isel.leic.pdm.gomoku.BoardActivity
+import isel.leic.pdm.gomoku.MenuActivity
 
 
 @Composable

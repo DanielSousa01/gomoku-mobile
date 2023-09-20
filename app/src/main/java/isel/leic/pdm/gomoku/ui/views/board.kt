@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku.ui.views
+package isel.leic.pdm.gomoku.ui.views
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,15 +11,59 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.MaterialTheme
-
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.isel.leic.pdm.gomoku.ui.UIConfig
-import com.isel.leic.pdm.gomoku.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.ui.UIConfig
+import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
+
+
+
+@Composable
+fun boardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
+    Box(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.onSurface),
+        contentAlignment = Alignment.Center
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(1f),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            items(boardSize) { colIdx ->
+                LazyRow {
+                    items(boardSize) { rowIdx ->
+                        boardCell(row = rowIdx, col = colIdx)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun boardCell(row: Int, col: Int) {
+    Box(
+        modifier = Modifier
+            .border(2.dp, Color.Black)
+            .size(30.dp)
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+    }
+}
+
+@Composable
+@Preview
+fun boardViewPreview(){
+    GomokuTheme {
+        boardView()
+    }
+}
 
 /*
 
@@ -51,49 +95,4 @@ fun Board(boardSize : Int = UIConfig.BOARD_SIZE){
 fun BoardPreview(){
     Board()
 }*/
-
-
-@Composable
-fun boardView(boardSize : Int  = UIConfig.BOARD_SIZE) {
-    Box(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.onSurface),
-        contentAlignment = Alignment.Center
-    ) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(1f),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            items(boardSize) { colIdx ->
-                LazyRow {
-                    items(boardSize) { rowIdx ->
-                        boardCell(row = rowIdx, col = colIdx)
-                    }
-                }
-            }
-        }
-    }
-}
-
-
-@Composable
-fun boardCell(row: Int, col: Int) {
-    Box(
-        modifier = Modifier
-            .border(2.dp, Color.Black)
-            .size(30.dp)
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-    }
-}
-
-@Composable
-@Preview
-fun boardViewPreview(){
-    GomokuTheme {
-        boardView()
-    }
-}
 

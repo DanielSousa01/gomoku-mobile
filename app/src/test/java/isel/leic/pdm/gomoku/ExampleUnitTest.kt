@@ -1,4 +1,4 @@
-package com.isel.leic.pdm.gomoku
+package isel.leic.pdm.gomoku
 
 import org.junit.Test
 
