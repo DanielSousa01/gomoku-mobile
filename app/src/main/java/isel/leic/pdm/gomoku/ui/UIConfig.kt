@@ -5,5 +5,10 @@ package isel.leic.pdm.gomoku.ui
  *
  */
 object UIConfig {
-    const val BOARD_SIZE = 15
+    const val BOARD_SIZE = 19
+
+    fun getCellSize(displayMetrics: ScreenRes) : Float {
+        return (displayMetrics.with / BOARD_SIZE) / 2.5f
+    }
+
 }

@@ -1,6 +1,5 @@
-package isel.leic.pdm.gomoku
+package isel.leic.pdm.gomoku.activities
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,18 +9,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.ui.views.boardView
+import isel.leic.pdm.gomoku.ui.views.menuView
 
-class BoardActivity : ComponentActivity() {
+class MenuActivity : ComponentActivity() {
 
     companion object {
-        fun navigate(context: Context) {
+        fun navigate(context: MenuActivity) {
             with(context) {
-                val intent = Intent(this, BoardActivity::class.java)
+                val intent = Intent(this, MenuActivity::class.java)
                 startActivity(intent)
             }
         }
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -30,9 +30,14 @@ class BoardActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    boardView()
+                    menuView(this@MenuActivity)
                 }
             }
         }
     }
+
 }
+
+
+
+
