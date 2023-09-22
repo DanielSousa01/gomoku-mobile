@@ -1,14 +1,14 @@
-package isel.leic.pdm.gomoku.ui
+package isel.leic.pdm.gomoku.ui.utils
 
 /**
  * Saves Configuration for UI
  *
  */
 object UIConfig {
-    const val BOARD_SIZE = 19
+    var board_size = 15
 
     fun getCellSize(displayMetrics: ScreenRes) : Float {
-        return (displayMetrics.width/ BOARD_SIZE) / 2.5f
+        return (displayMetrics.width/ board_size) / 2.5f
     }
 
 }

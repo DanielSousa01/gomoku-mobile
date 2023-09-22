@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.ui.screens
+package isel.leic.pdm.gomoku.activities
 
 import android.content.Context
 import android.content.Intent
@@ -7,12 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
-import isel.leic.pdm.gomoku.utils.UiUtils
-import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.ui.utils.UiUtils
 import isel.leic.pdm.gomoku.ui.views.BoardView
 
 
@@ -31,14 +26,7 @@ class BoardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            GomokuTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    BoardView(metrics = UiUtils.getMetrics(windowManager))
-                }
-            }
+            BoardView(metrics = UiUtils.getMetrics(windowManager))
         }
     }
 }
