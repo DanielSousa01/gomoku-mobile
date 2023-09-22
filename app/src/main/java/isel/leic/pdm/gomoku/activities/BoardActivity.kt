@@ -12,9 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import isel.leic.pdm.gomoku.ui.ScreenRes
+import isel.leic.pdm.gomoku.utils.UiUtils
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.ui.views.boardView
+import isel.leic.pdm.gomoku.ui.views.BoardView
+
 
 class BoardActivity : ComponentActivity() {
 
@@ -36,16 +37,9 @@ class BoardActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    boardView(metrics = getMetrics())
+                    BoardView(metrics = UiUtils.getMetrics(windowManager))
                 }
             }
         }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.R)
-    fun getMetrics(): ScreenRes {
-        val metrics = DisplayMetrics()
-        val bounds = windowManager.currentWindowMetrics.bounds
-        return  ScreenRes(bounds.width(), bounds.height())
     }
 }
