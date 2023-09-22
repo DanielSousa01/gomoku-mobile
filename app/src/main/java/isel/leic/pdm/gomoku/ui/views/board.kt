@@ -1,8 +1,11 @@
 package isel.leic.pdm.gomoku.ui.views
 
+import android.util.Log
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,47 +28,42 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.ScreenRes
 import isel.leic.pdm.gomoku.ui.UIConfig
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
+import kotlin.math.sqrt
 
 
 @Composable
 fun BoardView(metrics: ScreenRes, boardSize: Int = UIConfig.BOARD_SIZE) {
     val cellSize = UIConfig.getCellSize(metrics)
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(MaterialTheme.colorScheme.background),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
-        Box(modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight(0.57f)) {
-
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.57f),
+            contentAlignment = Alignment.Center
+        ) {
             // Display grid
             LazyVerticalGrid(
-                modifier = Modifier.border(4.dp, Color.Black),
                 columns = GridCells.Fixed(boardSize),
                 horizontalArrangement = Arrangement.Center
             ) {
                 items(boardSize * boardSize) {
                     BoardCell((it / boardSize) % boardSize, it % boardSize, cellSize.dp)
-                }
-            }
-
-            // Playable position grid
-            LazyHorizontalGrid(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(cellSize.dp / 2),
-                rows = GridCells.Fixed(boardSize - 1),
-            ){
-                items((boardSize- 1) * (boardSize-1)){
-                    PlaySpot(radius = cellSize / 2, cellSize = cellSize.dp)
                 }
             }
         }
@@ -74,26 +72,21 @@ fun BoardView(metrics: ScreenRes, boardSize: Int = UIConfig.BOARD_SIZE) {
 
 @Composable
 fun BoardCell(row: Int, col: Int, cellSize: Dp) {
+    val image = "" // Fetch correct image to render [ corner / normal cells]
     Box(
         modifier = Modifier
-            .border(2.dp, MaterialTheme.colorScheme.onSurface)
-            .size(cellSize)
-
+            .clickable { Log.v("GOMOKU", "Got clicked!!!!!!!!!!!1")}
+            //.border(2.dp, MaterialTheme.colorScheme.onSurface)
+            .requiredSize(cellSize)
             //.weight(1f)
             .background(MaterialTheme.colorScheme.surface)
     ) {
-        //Text("($row, $col)")
+        Image(
+            modifier = Modifier.rotate(0f),
+            painter = painterResource(id = R.drawable.intersection),
+            contentDescription = "grid intersection"
+        )
     }
-}
-
-@Composable
-fun PlaySpot(radius : Float, cellSize: Dp){
-    val theme = Color(0xff95653c)
-    Canvas(modifier = Modifier
-        .requiredSize(cellSize / 2)
-        .border(0.5.dp, Color.Black)
-        .padding(horizontal = cellSize * 2)
-    ){ /*drawCircle(theme, radius)*/ }
 }
 
 @Composable
