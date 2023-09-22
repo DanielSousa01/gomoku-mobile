@@ -2,7 +2,6 @@ package isel.leic.pdm.gomoku.utils
 
 import android.os.Build
 import android.util.DisplayMetrics
-import android.util.Log
 import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import isel.leic.pdm.gomoku.ui.ScreenRes

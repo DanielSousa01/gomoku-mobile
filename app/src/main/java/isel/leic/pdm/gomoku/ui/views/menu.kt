@@ -7,8 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import isel.leic.pdm.gomoku.activities.BoardActivity
-import isel.leic.pdm.gomoku.activities.MenuActivity
+import isel.leic.pdm.gomoku.ui.screens.BoardActivity
+import isel.leic.pdm.gomoku.ui.screens.MenuActivity
 
 
 @Composable

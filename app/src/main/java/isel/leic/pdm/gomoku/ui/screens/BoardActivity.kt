@@ -1,10 +1,9 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.screens
 
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.util.DisplayMetrics
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi

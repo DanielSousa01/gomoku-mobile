@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.screens
 
 import android.content.Intent
 import android.os.Bundle
