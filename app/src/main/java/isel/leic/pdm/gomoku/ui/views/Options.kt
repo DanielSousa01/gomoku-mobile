@@ -63,10 +63,12 @@ fun OptionsView() {
                         expanded = expanded, onDismissRequest = { expanded = false }) {
                         DropdownMenuItem(text = { Text(text = "Size = 15") },
                             enabled = UIConfig.board_size != 15,
-                            onClick = { UIConfig.board_size = 15 })
+                            onClick = { UIConfig.board_size = 15
+                            expanded = false })
                         DropdownMenuItem(text = { Text(text = "Size = 19") },
                             enabled = UIConfig.board_size != 19,
-                            onClick = { UIConfig.board_size = 19 })
+                            onClick = { UIConfig.board_size = 19
+                            expanded = false })
                     }
                 }
             }
