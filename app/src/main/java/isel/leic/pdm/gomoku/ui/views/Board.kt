@@ -31,12 +31,13 @@ import isel.leic.pdm.gomoku.utils.UIConfig
 
 @Composable
 fun BoardView(metrics: ScreenRes, boardSize: Int = UIConfig.board_size) {
+    val cellSize = UIConfig.getCellSize(metrics)
+
     GomokuTheme {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            val cellSize = UIConfig.getCellSize(metrics)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -72,9 +73,7 @@ fun BoardCell(row: Int, col: Int, cellSize: Dp) {
             .clickable(
                 interactionSource = MutableInteractionSource(),
                 indication = rememberRipple(radius = 100.dp)
-            ) {
-
-            }
+            ) { }
             .requiredSize(cellSize)
             .background(MaterialTheme.colorScheme.surface)
     ) {

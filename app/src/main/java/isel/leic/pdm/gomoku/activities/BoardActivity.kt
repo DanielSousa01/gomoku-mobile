@@ -7,9 +7,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
-import isel.leic.pdm.gomoku.utils.UiUtils
 import isel.leic.pdm.gomoku.ui.views.BoardView
-
+import isel.leic.pdm.gomoku.utils.UiUtils
 
 class BoardActivity : ComponentActivity() {
 

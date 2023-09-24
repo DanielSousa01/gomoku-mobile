@@ -55,26 +55,35 @@ fun OptionsView() {
                     IconButton(onClick = {
                         expanded = !expanded
                     }) {
-                        Icon(imageVector = Icons.Default.ArrowDropDown,
-                            contentDescription = "More", tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.ArrowDropDown,
+                            contentDescription = "More", tint = Color.White
+                        )
                     }
 
                     DropdownMenu(modifier = Modifier.border(2.dp, Color.DarkGray),
                         expanded = expanded, onDismissRequest = { expanded = false }) {
-                        DropdownMenuItem(text = { Text(text = "Size = 15") },
+                        DropdownMenuItem(
+                            text = { Text(text = "Size = 15") },
                             enabled = UIConfig.board_size != 15,
                             onClick = { UIConfig.board_size = 15
-                            expanded = false })
-                        DropdownMenuItem(text = { Text(text = "Size = 19") },
+                                expanded = false
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(text = "Size = 19") },
                             enabled = UIConfig.board_size != 19,
                             onClick = { UIConfig.board_size = 19
-                            expanded = false })
+                                expanded = false
+                            }
+                        )
                     }
                 }
             }
         }
     }
 }
+
 
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
