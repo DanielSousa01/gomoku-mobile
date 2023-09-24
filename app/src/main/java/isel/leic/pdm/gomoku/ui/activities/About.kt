@@ -1,18 +1,18 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.activities
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import isel.leic.pdm.gomoku.ui.views.OptionsView
+import isel.leic.pdm.gomoku.ui.views.AboutView
 
-class OptionsActivity : ComponentActivity() {
+class About : ComponentActivity() {
 
-    companion object{
-        fun navigate(context: Context){
-            with(context){
-                val intent = Intent(this, OptionsActivity::class.java)
+    companion object {
+        fun navigate(context: Context) {
+            with(context) {
+                val intent = Intent(this, About::class.java)
                 startActivity(intent)
             }
         }
@@ -21,7 +21,8 @@ class OptionsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            OptionsView()
+            AboutView()
         }
     }
 }
+

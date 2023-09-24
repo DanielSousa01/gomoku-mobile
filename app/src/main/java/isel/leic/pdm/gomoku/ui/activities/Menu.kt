@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,12 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import isel.leic.pdm.gomoku.ui.views.MenuView
 
-class MenuActivity : ComponentActivity() {
+class Menu : ComponentActivity() {
 
     companion object {
-        fun navigate(context: MenuActivity) {
+        fun navigate(context: Menu) {
             with(context) {
-                val intent = Intent(this, MenuActivity::class.java)
+                val intent = Intent(this, Menu::class.java)
                 startActivity(intent)
             }
         }
@@ -20,7 +20,7 @@ class MenuActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MenuView(this@MenuActivity)
+            MenuView(this@Menu)
         }
     }
 

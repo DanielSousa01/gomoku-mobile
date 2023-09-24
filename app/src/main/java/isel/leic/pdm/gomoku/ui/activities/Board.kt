@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.activities
 
 import android.content.Context
 import android.content.Intent
@@ -7,16 +7,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
-import isel.leic.pdm.gomoku.ui.utils.UiUtils
+import isel.leic.pdm.gomoku.utils.UiUtils
 import isel.leic.pdm.gomoku.ui.views.BoardView
 
 
-class BoardActivity : ComponentActivity() {
+class Board : ComponentActivity() {
 
     companion object {
         fun navigate(context: Context) {
             with(context) {
-                val intent = Intent(this, BoardActivity::class.java)
+                val intent = Intent(this, Board::class.java)
                 startActivity(intent)
             }
         }

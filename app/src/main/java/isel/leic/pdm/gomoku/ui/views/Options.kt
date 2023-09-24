@@ -27,7 +27,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.ui.utils.UIConfig
+import isel.leic.pdm.gomoku.utils.UIConfig
 
 @Composable
 fun OptionsView() {

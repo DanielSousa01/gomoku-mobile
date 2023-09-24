@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.activities
+package isel.leic.pdm.gomoku.ui.activities
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,7 +9,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
-class SignupActivity : ComponentActivity() {
+class Signup : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {

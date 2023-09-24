@@ -25,8 +25,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.ui.utils.ScreenRes
-import isel.leic.pdm.gomoku.ui.utils.UIConfig
+import isel.leic.pdm.gomoku.utils.ScreenRes
+import isel.leic.pdm.gomoku.utils.UIConfig
 
 
 @Composable
