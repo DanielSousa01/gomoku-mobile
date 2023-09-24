@@ -11,14 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import isel.leic.pdm.gomoku.ui.activities.About
-import isel.leic.pdm.gomoku.ui.activities.Board
-import isel.leic.pdm.gomoku.ui.activities.Menu
-import isel.leic.pdm.gomoku.ui.activities.Options
+import isel.leic.pdm.gomoku.activities.AboutActivity
+import isel.leic.pdm.gomoku.activities.BoardActivity
+import isel.leic.pdm.gomoku.activities.MenuActivity
+import isel.leic.pdm.gomoku.activities.OptionsActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 @Composable
-fun MenuView(menuActivity: Menu) {
+fun MenuView(menuActivity: MenuActivity) {
     GomokuTheme {
         Surface(
             modifier = Modifier.fillMaxSize(),
@@ -28,15 +28,15 @@ fun MenuView(menuActivity: Menu) {
                 verticalArrangement = Arrangement.Center) {
 
                 Text(text = "Gomoku", fontSize = MaterialTheme.typography.displayLarge.fontSize)
-                Button(onClick = { Board.navigate(menuActivity) }) {
+                Button(onClick = { BoardActivity.navigate(menuActivity) }) {
                     Text(text = "Play")
                 }
 
-                Button(onClick = { Options.navigate(menuActivity) }) {
+                Button(onClick = { OptionsActivity.navigate(menuActivity) }) {
                     Text(text = "Options")
                 }
 
-                Button(onClick = { About.navigate(menuActivity) }) {
+                Button(onClick = { AboutActivity.navigate(menuActivity) }) {
                     Text(text = "About")
                 }
             }
@@ -47,5 +47,5 @@ fun MenuView(menuActivity: Menu) {
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
 fun MenuViewPreview() {
-    MenuView(Menu())
+    MenuView(MenuActivity())
 }
