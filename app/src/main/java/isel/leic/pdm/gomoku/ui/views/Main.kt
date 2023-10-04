@@ -40,7 +40,7 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
             ) { page ->
                 when (page) {
                     0 -> LeaderBoardView()
-                    1 -> MenuView(navigateToBoard, navigateToOptions)
+                  //  1 -> MenuView(navigateToBoard, navigateToOptions)
                     2 -> AboutView()
                 }
             }
