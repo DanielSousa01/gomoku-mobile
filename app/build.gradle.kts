@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jlleitschuh.gradle.ktlint") version "11.3.1"
 }
 
 android {
@@ -50,7 +51,7 @@ android {
 }
 
 dependencies {
-
+    implementation ("com.google.accompanist:accompanist-drawablepainter:0.19.0")
     implementation("androidx.core:core-ktx:1.9.0")
     implementation ("com.caverock:androidsvg:1.4")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
