@@ -1,6 +1,7 @@
 
 package isel.leic.pdm.gomoku.ui.views
 
+import android.widget.Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -31,9 +32,12 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -80,9 +84,9 @@ fun MenuView(modifier: Modifier = Modifier) {
     GomokuTheme {
         Surface(
             modifier = Modifier.fillMaxSize(),
-            color = Color.DarkGray
-        ){
-           Column(modifier = Modifier.fillMaxSize()) {
+            color = Color(0xFF468C98)
+        ){ Image(painter = painterResource(id = R.drawable.board_background), contentDescription = "Board Background", contentScale = ContentScale.FillBounds)
+           Column(modifier = Modifier.fillMaxSize(),) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically){
                     Box (
                         Modifier
@@ -181,10 +185,9 @@ fun MenuView(modifier: Modifier = Modifier) {
 
                     //Settings Button
 
-                    Button(onClick = {}, modifier = Modifier.padding(10.dp)
-                        ,colors = ButtonDefaults.outlinedButtonColors(Color(0xFFd9d9d9)),
-                        border = BorderStroke(3.dp, Color.Black)
-                        ) {
+                    Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF468C98)))
+                        {
+                        Image(painter = painterResource(id = R.drawable.cog), contentDescription = "Settings button" )
 
                     }
 
@@ -195,11 +198,15 @@ fun MenuView(modifier: Modifier = Modifier) {
                    Modifier
                        .fillMaxWidth()
                        .padding(30.dp), horizontalArrangement = Arrangement.Center) {
-                    Box(modifier = Modifier
-                        .background(
-                            color = Color(0xFFf49c2d), shape = RoundedCornerShape(50.dp)
-                        )
-                        .size(width = 240.dp, height = 222.dp))
+                    Image(painter = painterResource(id = R.drawable.board_container), contentDescription = "Board Container",
+                       contentScale =  ContentScale.Crop, // Adjust the scaling mode as needed
+                        modifier = Modifier
+                            .clip(shape = RoundedCornerShape(20.dp)) // Optional: Clip the image with rounded corners
+                            .shadow(
+                                elevation = 10.dp, // Adjust the shadow elevation as needed
+                                shape = RoundedCornerShape(topStart = 100.dp , topEnd = 100.dp , bottomStart = 150.dp ,  bottomEnd = 95.dp), // Shape of the shadow
+                                clip = false // Set to true if you want to clip the shadow to the shape
+                            ))
                }
 
                Row(modifier = Modifier.fillMaxWidth(),
