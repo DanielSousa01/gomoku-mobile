@@ -88,100 +88,7 @@ fun MenuView(modifier: Modifier = Modifier) {
         ){ Image(painter = painterResource(id = R.drawable.board_background), contentDescription = "Board Background", contentScale = ContentScale.FillBounds)
            Column(modifier = Modifier.fillMaxSize(),) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically){
-                    Box (
-                        Modifier
-                            .padding(horizontal = 10.dp)
-                            .width(227.36475.dp)
-                            .height(99.34393.dp)
-                        , contentAlignment = Alignment.CenterStart)
-                         {
-
-                        Box (modifier = Modifier
-                            .width(218.dp)
-                            .height(57.dp)
-                            .background(
-                                color = Color(0xFFBA2D0B),
-                                shape = RoundedCornerShape(30.dp)
-                            ),
-                            contentAlignment = Alignment.Center)
-                            {
-                                Row(horizontalArrangement = Arrangement.SpaceBetween
-                                    ,verticalAlignment = Alignment.CenterVertically){
-                                    Column {
-                                        Spacer(Modifier.width(40.dp))
-                                    }
-                                    Column(Modifier.padding(horizontal = 25.dp)) {
-                                        Text(
-                                            text = "João\n Carvalho",
-                                            style = TextStyle(
-                                                fontSize = 13.sp,
-                                                fontFamily = FontFamily(Font(R.font.fonts)),
-                                                fontWeight = FontWeight(400),
-                                                color = Color(0xFFFFFFFF),
-                                                textAlign = TextAlign.Center,
-                                            )
-                                        )
-                                    }
-                                    Column(modifier = Modifier
-                                        .padding(horizontal = 5.dp)
-                                        .height(30.dp), verticalArrangement = Arrangement.Bottom) {
-                                        Text(
-                                            text = "10",
-                                            style = TextStyle(
-                                                fontSize = 9.sp,
-                                                fontFamily = FontFamily(Font(R.font.fonts)),
-                                                fontWeight = FontWeight(400),
-                                                color = Color(0xFFD9D9D9),
-                                            )
-                                        )
-                                    }
-                                    Column(modifier = Modifier
-                                        .padding(horizontal = 5.dp)
-                                        .height(30.dp), verticalArrangement = Arrangement.Bottom) {
-                                        Text(
-                                            text = "3",
-                                            style = TextStyle(
-                                                fontSize = 9.sp,
-                                                fontFamily = FontFamily(Font(R.font.fonts)),
-                                                fontWeight = FontWeight(400),
-                                                color = Color(0xFFD9D9D9),
-                                            )
-                                        )
-                                    }
-
-                                }
-                            }
-                        Box(modifier = Modifier
-                            .size(73.dp)
-                            .background(Color.DarkGray, shape = CircleShape)
-                            .border(
-                                width = 3.dp, shape = CircleShape, color = Color(0xFFf49c2d)
-                            )
-                        , contentAlignment = Alignment.BottomCenter)
-                        {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(
-                                    Modifier
-                                        .background(Color.Black, shape = CircleShape)
-                                        .size(15.dp)){
-                                }
-                                Spacer(modifier = Modifier.height(height = 5.dp))
-                                Box(
-                                    Modifier
-                                        .background(
-                                            Color.Black,
-                                            shape = RoundedCornerShape(
-                                                topStart = 10.dp,
-                                                topEnd = 10.dp,
-                                                bottomStart = 13.dp,
-                                                bottomEnd = 13.dp
-                                            )
-                                        )
-                                        .size(30.dp)){
-                                }
-                            }
-                        }
-                    }
+                    userInfoContainer(name = "Daniel Sousa", wins = 10, losses = 3 )
 
                     //Settings Button
 
@@ -204,7 +111,12 @@ fun MenuView(modifier: Modifier = Modifier) {
                             .clip(shape = RoundedCornerShape(20.dp)) // Optional: Clip the image with rounded corners
                             .shadow(
                                 elevation = 10.dp, // Adjust the shadow elevation as needed
-                                shape = RoundedCornerShape(topStart = 100.dp , topEnd = 100.dp , bottomStart = 150.dp ,  bottomEnd = 95.dp), // Shape of the shadow
+                                shape = RoundedCornerShape(
+                                    topStart = 100.dp,
+                                    topEnd = 100.dp,
+                                    bottomStart = 150.dp,
+                                    bottomEnd = 95.dp
+                                ), // Shape of the shadow
                                 clip = false // Set to true if you want to clip the shadow to the shape
                             ))
                }
@@ -242,4 +154,104 @@ fun MenuView(modifier: Modifier = Modifier) {
 @Composable
 private fun HomePagePreview() {
     MenuView(Modifier)
+}
+
+
+@Composable
+fun userInfoContainer( name: String,wins : Int, losses : Int){
+    val nameFormatted = name.split(" ")
+    Box (
+        Modifier
+            .padding(horizontal = 10.dp)
+            .width(227.36475.dp)
+            .height(99.34393.dp)
+        , contentAlignment = Alignment.CenterStart)
+    {
+
+        Box (modifier = Modifier
+            .width(218.dp)
+            .height(57.dp)
+            .background(
+                color = Color(0xFFBA2D0B),
+                shape = RoundedCornerShape(30.dp)
+            ),
+            contentAlignment = Alignment.Center)
+        {
+            Row(horizontalArrangement = Arrangement.SpaceBetween
+                ,verticalAlignment = Alignment.CenterVertically){
+                Column {
+                    Spacer(Modifier.width(40.dp))
+                }
+                Column(Modifier.padding(horizontal = 25.dp)) {
+                    Text(
+                        text = "${nameFormatted[0]}\n ${nameFormatted[1]}",
+                        style = TextStyle(
+                            fontSize = 13.sp,
+                            fontFamily = FontFamily(Font(R.font.fonts)),
+                            fontWeight = FontWeight(400),
+                            color = Color(0xFFFFFFFF),
+                            textAlign = TextAlign.Center,
+                        )
+                    )
+                }
+                Column(modifier = Modifier
+                    .padding(horizontal = 5.dp)
+                    .height(30.dp), verticalArrangement = Arrangement.Bottom) {
+                    Text(
+                        text = "$wins",
+                        style = TextStyle(
+                            fontSize = 9.sp,
+                            fontFamily = FontFamily(Font(R.font.fonts)),
+                            fontWeight = FontWeight(400),
+                            color = Color(0xFFD9D9D9),
+                        )
+                    )
+                }
+                Column(modifier = Modifier
+                    .padding(horizontal = 5.dp)
+                    .height(30.dp), verticalArrangement = Arrangement.Bottom) {
+                    Text(
+                        text = "$losses",
+                        style = TextStyle(
+                            fontSize = 9.sp,
+                            fontFamily = FontFamily(Font(R.font.fonts)),
+                            fontWeight = FontWeight(400),
+                            color = Color(0xFFD9D9D9),
+                        )
+                    )
+                }
+
+            }
+        }
+        Box(modifier = Modifier
+            .size(73.dp)
+            .background(Color.DarkGray, shape = CircleShape)
+            .border(
+                width = 3.dp, shape = CircleShape, color = Color(0xFFf49c2d)
+            )
+            , contentAlignment = Alignment.BottomCenter)
+        {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
+                    Modifier
+                        .background(Color.Black, shape = CircleShape)
+                        .size(15.dp)){
+                }
+                Spacer(modifier = Modifier.height(height = 5.dp))
+                Box(
+                    Modifier
+                        .background(
+                            Color.Black,
+                            shape = RoundedCornerShape(
+                                topStart = 10.dp,
+                                topEnd = 10.dp,
+                                bottomStart = 13.dp,
+                                bottomEnd = 13.dp
+                            )
+                        )
+                        .size(30.dp)){
+                }
+            }
+        }
+    }
 }
