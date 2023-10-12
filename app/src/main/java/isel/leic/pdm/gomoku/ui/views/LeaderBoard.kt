@@ -19,8 +19,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -130,8 +135,8 @@ fun LeaderBoardView(/*userData:Data*/){
         Row(horizontalArrangement = Arrangement.Center){
             Box(
                 modifier = Modifier
-                    .width(370.dp)
-                    .height(660.dp)
+                    .fillMaxWidth(0.95f)
+                    .fillMaxHeight(0.93f)
                     .clip(
                         RoundedCornerShape(
                             topStart = 30.dp,
@@ -197,6 +202,7 @@ fun LeaderBoardView(/*userData:Data*/){
 
 @Composable
 fun lbPlayerInfo(name: String, trophies : Int ){
+    var textSize by remember { mutableStateOf(22.sp) }
     val nameFormatted = name.split(" ")
     Box (
         Modifier
@@ -216,38 +222,26 @@ fun lbPlayerInfo(name: String, trophies : Int ){
                 Modifier
                     .width(342.dp)
                     .height(57.dp)
-                    .padding(start = 60.dp),
+                    .padding(start = 40.dp),
                 horizontalArrangement = Arrangement.Center
                 ,verticalAlignment = Alignment.CenterVertically)
             {
+                Column (Modifier.width(220.dp),verticalArrangement = Arrangement.SpaceEvenly){
+                    AdjustableText(inputText = "${nameFormatted[0]} ${nameFormatted[1]}", isName = true)
+                    Spacer(modifier = Modifier.width(25.dp))
+                    Row (verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween){
+                        AdjustableText(inputText = "$trophies", isName = false)
 
-                Text(
-                    text = "${nameFormatted[0]} ${nameFormatted[1]}",
-                    style = TextStyle(
-                        fontSize = 22.sp,
-                        fontFamily = FontFamily(Font(R.font.fonts)),
-                        fontWeight = FontWeight(400),
-                        color = Color.Black,
-                        textAlign = TextAlign.Center,
-                    ),
-                    overflow = TextOverflow.Clip
-                )
-                Spacer(modifier = Modifier.width(25.dp))
-
-                    Text(
-                        text = "$trophies",
-                        style = TextStyle(
-                            fontSize = 20.sp,
-                            fontFamily = FontFamily(Font(R.font.lilitaone)),
-                            fontWeight = FontWeight(400),
-                            color = Color.White,
+                        Image(
+                            painter = painterResource(id = R.drawable.trophy_svgrepo_com),
+                            contentDescription = " Trophie Icon",
+                            modifier = Modifier.size(40.dp)
                         )
-                    )
-                    Image(
-                        painter = painterResource(id = R.drawable.trophy_svgrepo_com),
-                        contentDescription = " Trophie Icon",
-                        modifier = Modifier.size(40.dp)
-                    )
+                    }
+
+                }
+
                 }
             }
         Box(modifier = Modifier
@@ -282,4 +276,19 @@ fun lbPlayerInfo(name: String, trophies : Int ){
         }
     }
     Spacer(modifier = Modifier.height(5.dp))
+}
+
+@Composable
+fun AdjustableText(inputText: String, isName:Boolean) {
+
+    val fontSize =
+
+    Text(
+        text = inputText,
+        fontSize = if(isName) 22.sp else 16.sp,
+        fontFamily = FontFamily(Font(R.font.lilitaone)),
+        textAlign = TextAlign.Center,
+        fontWeight = FontWeight(400),
+        color = if(isName) Color.Black else Color(0xFFc09842) // You can change the text color as needed
+    )
 }
