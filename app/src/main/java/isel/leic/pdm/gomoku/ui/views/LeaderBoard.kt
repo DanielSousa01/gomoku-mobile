@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,10 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,83 +33,13 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
-//@Composable
-//fun LeaderBoardView(/*userData:Data*/){
-//    Column (
-//        modifier = Modifier.fillMaxSize(),
-//        horizontalAlignment = Alignment.CenterHorizontally
-//    ) {
-//
-//        Row{
-//            Text(text = "Leaderboard", fontSize = 40.sp, color = Color.White)
-//        }
-//
-//        Spacer(modifier = Modifier.size(30.dp))
-//
-//        LazyColumn(
-//            modifier = Modifier
-//                .fillMaxHeight()
-//                .padding(bottom = 45.dp),
-//            userScrollEnabled = true
-//        ) {
-//            item {
-//                LeaderBoardUser(rank = 1 , pName = "Daniel Cristo", nWins = 10 , nLosses = 3)
-//                LeaderBoardUser(rank = 2 , pName = "Manuel Santos", nWins = 8 , nLosses = 5)
-//                LeaderBoardUser(rank = 3 , pName = "Jaquim Carvalho", nWins = 5 , nLosses = 6)
-//                LeaderBoardUser(rank = 4 , pName = "Maria Silva", nWins = 3 , nLosses = 8)
-//                LeaderBoardUser(rank = 5 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//                LeaderBoardUser(rank = 6 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//                LeaderBoardUser(rank = 7 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//                LeaderBoardUser(rank = 8 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//                LeaderBoardUser(rank = 9 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//                LeaderBoardUser(rank = 10 , pName = "Joana Santos", nWins = 1 , nLosses = 10)
-//            }
-//        }
-//    }
-//}
 
-//@Composable
-//fun LeaderBoardUser(rank :Int, pName: String, nWins:Int, nLosses : Int ) {
-//
-//    Row(
-//        modifier = Modifier
-//            .background(Color(131, 105, 83), shape = CircleShape)
-//            .padding(vertical = 10.dp)
-//            .fillMaxWidth(0.95f),
-//        horizontalArrangement = Arrangement.SpaceEvenly
-//    ) {
-//        Column(modifier = Modifier, verticalArrangement = Arrangement.Center) {
-//            Row(
-//                modifier = Modifier.fillMaxWidth(),
-//                horizontalArrangement = Arrangement.SpaceEvenly,
-//                verticalAlignment = Alignment.CenterVertically
-//            ) {
-//                Box(
-//                    modifier = Modifier
-//                        .size(50.dp)
-//                        .aspectRatio(1f)
-//                        .background(Color(223, 199, 167), shape = CircleShape),
-//                    contentAlignment = Alignment.Center
-//                ){
-//                    Text(text = "$rank", color = Color.White)
-//                }
-//
-//                //Image(modifier = Modifier,painter = painterResource(id = R.mipmap.ic_launcher_round),contentDescription = null)
-//                Text(text = pName, color = Color.White)
-//                Text(text = "Wins : $nWins", color = Color.White)
-//                Text(text = "Losses : $nLosses", color = Color.White)
-//            }
-//        }
-//    }
-//    Spacer(modifier = Modifier.size(15.dp))
-//}
 
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
@@ -179,12 +106,12 @@ fun LeaderBoardView(/*userData:Data*/){
                     )
 
                     Column ( verticalArrangement = Arrangement.SpaceBetween) {
-                        lbPlayerInfo(name = "João Carvalho", trophies = 3000)
-                        lbPlayerInfo(name = "Daniel Cabrita", trophies = 2800)
-                        lbPlayerInfo(name = "Ricardo Costa", trophies = 2578)
-                        lbPlayerInfo(name = "Pedro Macedo", trophies = 2570)
-                        lbPlayerInfo(name = "Guilherme Ferreira", trophies = 2430)
-                        lbPlayerInfo(name = "Hugo Camposana", trophies = 2340)
+                        playerInfoContainer(name = "João Carvalho", trophies = 3000)
+                        playerInfoContainer(name = "Daniel Sousa", trophies = 2800, true)
+                        playerInfoContainer(name = "Ricardo Costa", trophies = 2578)
+                        playerInfoContainer(name = "Pedro Macedo", trophies = 2570)
+                        playerInfoContainer(name = "Guilherme Ferreira", trophies = 2430)
+                        playerInfoContainer(name = "Hugo Camposana", trophies = 2340)
                     }
 
 
@@ -201,8 +128,7 @@ fun LeaderBoardView(/*userData:Data*/){
 // Light Brown - Color(223, 199, 167)
 
 @Composable
-fun lbPlayerInfo(name: String, trophies : Int ){
-    var textSize by remember { mutableStateOf(22.sp) }
+fun playerInfoContainer(name: String, trophies : Int , isMyInfo : Boolean = false){
     val nameFormatted = name.split(" ")
     Box (
         Modifier
@@ -215,6 +141,8 @@ fun lbPlayerInfo(name: String, trophies : Int ){
             .width(342.dp)
             .height(57.dp)
             .background(color = Color(0xFFD9D9D9), shape = RoundedCornerShape(size = 30.dp))
+            .border(width = if(!isMyInfo) 0.dp else 3.dp, color = Color(0xFFBA2D0B),
+                shape = RoundedCornerShape(size = 30.dp))
             ,
             contentAlignment = Alignment.Center)
         {
