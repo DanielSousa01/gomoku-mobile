@@ -25,7 +25,7 @@ class BoardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            BoardView(metrics = UiUtils.getMetrics(windowManager))
+            BoardView()
         }
     }
 }

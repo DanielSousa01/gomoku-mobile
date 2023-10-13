@@ -1,8 +1,6 @@
 
 package isel.leic.pdm.gomoku.ui.views
 
-import android.widget.Button
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -18,27 +16,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -49,7 +40,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.activities.MainActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 //@Composable
@@ -78,7 +68,6 @@ fun MenuViewPreview() {
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun MenuView(modifier: Modifier = Modifier) {
     GomokuTheme {
@@ -88,7 +77,7 @@ fun MenuView(modifier: Modifier = Modifier) {
         ){ Image(painter = painterResource(id = R.drawable.board_background), contentDescription = "Board Background", contentScale = ContentScale.FillBounds)
            Column(modifier = Modifier.fillMaxSize(),) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically){
-                    userInfoContainer(name = "Daniel Sousa", wins = 10, losses = 3 )
+                    UserInfoContainer(name = "Daniel Sousa", wins = 10, losses = 3 )
 
                     //Settings Button
 
@@ -158,7 +147,7 @@ private fun HomePagePreview() {
 
 
 @Composable
-fun userInfoContainer( name: String,wins : Int, losses : Int){
+fun UserInfoContainer( name: String,wins : Int, losses : Int){
     val nameFormatted = name.split(" ")
     Box (
         Modifier

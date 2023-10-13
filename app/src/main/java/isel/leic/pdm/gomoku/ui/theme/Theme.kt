@@ -15,10 +15,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-private val Theme = darkColorScheme(
-    background = Color(0xffebc7a1),
+private val gomokuTheme = darkColorScheme(
+    background = BlueMunsellColor,
     onSurface = Color(0xffebd2b8),
-    surface = Color(0xffe29a5c)
+    surface = GambogeColor
 )
 
 @Composable
@@ -34,19 +34,19 @@ fun GomokuTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        else -> Theme
+        else -> gomokuTheme
     }
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.surface.toArgb()
+            window.statusBarColor = colorScheme.background.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
         }
     }
 
     MaterialTheme(
-        colorScheme = Theme,
+        colorScheme = gomokuTheme,
         typography = Typography,
         content = content
     )

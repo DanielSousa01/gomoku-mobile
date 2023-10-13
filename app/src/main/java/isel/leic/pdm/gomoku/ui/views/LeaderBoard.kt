@@ -19,10 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.ui.components.PlayerInfoContainer
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 
@@ -57,7 +54,7 @@ fun LeaderBoardView(/*userData:Data*/){
             .fillMaxSize()
             .background(Color(0xFF2E2E2E)), horizontalAlignment = Alignment.CenterHorizontally){
         Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Start){
-            userInfoContainer(name = "Daniel Sousa", wins = 10, losses = 3)
+            PlayerInfoContainer(name = "Daniel Sousa", 3000)
         }
         Row(horizontalArrangement = Arrangement.Center){
             Box(
@@ -104,119 +101,16 @@ fun LeaderBoardView(/*userData:Data*/){
                             color = Color(0xFFFFFFFF),
                         )
                     )
-
                     Column ( verticalArrangement = Arrangement.SpaceBetween) {
-                        playerInfoContainer(name = "João Carvalho", trophies = 3000)
-                        playerInfoContainer(name = "Daniel Sousa", trophies = 2800, true)
-                        playerInfoContainer(name = "Ricardo Costa", trophies = 2578)
-                        playerInfoContainer(name = "Pedro Macedo", trophies = 2570)
-                        playerInfoContainer(name = "Guilherme Ferreira", trophies = 2430)
-                        playerInfoContainer(name = "Hugo Camposana", trophies = 2340)
+                        PlayerInfoContainer(name = "João Carvalho", trophies = 3000)
+                        PlayerInfoContainer(name = "Daniel Sousa", trophies = 2800, true)
+                        PlayerInfoContainer(name = "Ricardo Costa", trophies = 2578)
+                        PlayerInfoContainer(name = "Pedro Macedo", trophies = 2570)
+                        PlayerInfoContainer(name = "Guilherme Ferreira", trophies = 2430)
+                        PlayerInfoContainer(name = "Hugo Camposana", trophies = 2340)
                     }
-
-
-                }
-            }
-
-
-        }
-    }
-}
-//Color Codes
-// DarkBrown - Color(89, 62, 49)
-// MediumDarkBrown - Color(131, 105, 83)
-// Light Brown - Color(223, 199, 167)
-
-@Composable
-fun playerInfoContainer(name: String, trophies : Int , isMyInfo : Boolean = false){
-    val nameFormatted = name.split(" ")
-    Box (
-        Modifier
-            .width(342.dp)
-            .height(73.dp)
-        , contentAlignment = Alignment.CenterStart)
-    {
-
-        Box (modifier = Modifier
-            .width(342.dp)
-            .height(57.dp)
-            .background(color = Color(0xFFD9D9D9), shape = RoundedCornerShape(size = 30.dp))
-            .border(width = if(!isMyInfo) 0.dp else 3.dp, color = Color(0xFFBA2D0B),
-                shape = RoundedCornerShape(size = 30.dp))
-            ,
-            contentAlignment = Alignment.Center)
-        {
-            Row(
-                Modifier
-                    .width(342.dp)
-                    .height(57.dp)
-                    .padding(start = 40.dp),
-                horizontalArrangement = Arrangement.Center
-                ,verticalAlignment = Alignment.CenterVertically)
-            {
-                Column (Modifier.width(220.dp),verticalArrangement = Arrangement.SpaceEvenly){
-                    AdjustableText(inputText = "${nameFormatted[0]} ${nameFormatted[1]}", isName = true)
-                    Spacer(modifier = Modifier.width(25.dp))
-                    Row (verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween){
-                        AdjustableText(inputText = "$trophies", isName = false)
-
-                        Image(
-                            painter = painterResource(id = R.drawable.trophy_svgrepo_com),
-                            contentDescription = " Trophie Icon",
-                            modifier = Modifier.size(40.dp)
-                        )
-                    }
-
-                }
-
-                }
-            }
-        Box(modifier = Modifier
-            .size(73.dp)
-            .background(Color.DarkGray, shape = CircleShape)
-            .border(
-                width = 3.dp, shape = CircleShape, color = Color(0xFFf49c2d)
-            )
-            , contentAlignment = Alignment.BottomCenter)
-        {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier
-                        .background(Color.Black, shape = CircleShape)
-                        .size(15.dp)){
-                }
-                Spacer(modifier = Modifier.height(height = 5.dp))
-                Box(
-                    Modifier
-                        .background(
-                            Color.Black,
-                            shape = RoundedCornerShape(
-                                topStart = 10.dp,
-                                topEnd = 10.dp,
-                                bottomStart = 13.dp,
-                                bottomEnd = 13.dp
-                            )
-                        )
-                        .size(30.dp)){
                 }
             }
         }
     }
-    Spacer(modifier = Modifier.height(5.dp))
-}
-
-@Composable
-fun AdjustableText(inputText: String, isName:Boolean) {
-
-    val fontSize =
-
-    Text(
-        text = inputText,
-        fontSize = if(isName) 22.sp else 16.sp,
-        fontFamily = FontFamily(Font(R.font.lilitaone)),
-        textAlign = TextAlign.Center,
-        fontWeight = FontWeight(400),
-        color = if(isName) Color.Black else Color(0xFFc09842) // You can change the text color as needed
-    )
 }
