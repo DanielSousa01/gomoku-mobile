@@ -11,8 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -24,19 +25,23 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {}) {
     val pagerState = rememberPagerState(1)
 
     GomokuTheme {
-        Surface(
+        Scaffold(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = {
+                NavBar(pagerState)
+            }
         ) {
             HorizontalPager(
                 pageCount = 3,
                 state = pagerState,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize().padding(it)
             ) { page ->
                 when (page) {
                     0 -> LeaderBoardView()
@@ -44,7 +49,6 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
                     2 -> AboutView()
                 }
             }
-            NavBar(pagerState)
         }
     }
 }

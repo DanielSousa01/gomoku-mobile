@@ -39,8 +39,7 @@ fun LeaderBoardView(/*userData:Data*/){
 
         LazyColumn(
             modifier = Modifier
-                .fillMaxHeight()
-                .padding(bottom = 45.dp),
+                .fillMaxHeight(),
             userScrollEnabled = true
         ) {
             item {
