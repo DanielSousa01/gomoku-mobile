@@ -1,7 +1,6 @@
 
 package isel.leic.pdm.gomoku.ui.views
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,7 +72,8 @@ fun MenuView(modifier: Modifier = Modifier) {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = Color(0xFF468C98)
-        ){ Image(painter = painterResource(id = R.drawable.board_background), contentDescription = "Board Background", contentScale = ContentScale.FillBounds)
+        ){
+            Image(painter = painterResource(id = R.drawable.menu_board_background), contentDescription = "Board Background", contentScale = ContentScale.FillBounds)
            Column(modifier = Modifier.fillMaxSize(),) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically){
                     UserInfoContainer(name = "Daniel Sousa", wins = 10, losses = 3 )
@@ -94,7 +93,7 @@ fun MenuView(modifier: Modifier = Modifier) {
                    Modifier
                        .fillMaxWidth()
                        .padding(30.dp), horizontalArrangement = Arrangement.Center) {
-                    Image(painter = painterResource(id = R.drawable.board_container), contentDescription = "Board Container",
+                    Image(painter = painterResource(id = R.drawable.board_logo), contentDescription = "Board Container",
                        contentScale =  ContentScale.Crop, // Adjust the scaling mode as needed
                         modifier = Modifier
                             .clip(shape = RoundedCornerShape(20.dp)) // Optional: Clip the image with rounded corners

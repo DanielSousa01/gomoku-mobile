@@ -117,7 +117,7 @@ private fun TrophyPlaceholder(trophies: Int) {
             modifier = Modifier
                 .size(20.dp)
                 .padding(2.dp),
-            painter = painterResource(id = R.drawable.trophy_svgrepo_com),
+            painter = painterResource(id = R.drawable.trophy_icon),
             contentDescription = "trophies",
         )
     }
