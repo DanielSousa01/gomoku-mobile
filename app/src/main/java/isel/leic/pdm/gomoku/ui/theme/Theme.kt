@@ -18,8 +18,8 @@ import androidx.core.view.WindowCompat
 
 private val gomokuTheme = darkColorScheme(
     background = BlueMunsellColor,
-    onSurface = Color(0xffebd2b8),
-    surface = GambogeColor
+    surface = EngineeringOrangeColor,
+    onSurface = GambogeColor,
 )
 @Composable
 fun GomokuTheme(

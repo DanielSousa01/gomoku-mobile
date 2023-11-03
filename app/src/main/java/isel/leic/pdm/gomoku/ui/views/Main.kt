@@ -28,28 +28,26 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
         initialPageOffsetFraction = 0f,
         pageCount = {3}
     )
-    
-    GomokuTheme {
-        Surface(
+
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Scaffold(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            bottomBar = {NavBar(pagerState)}
         ) {
-            Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                bottomBar = {NavBar(pagerState)}
-            ) {
-                HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(it)
-                        .consumeWindowInsets(it)
-                ) { page ->
-                    when (page) {
-                        0 -> LeaderBoardView()
-                        //  1 -> MenuView(navigateToBoard, navigateToOptions)
-                        2 -> AboutView()
-                    }
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(it)
+                    .consumeWindowInsets(it)
+            ) { page ->
+                when (page) {
+                    0 -> LeaderBoardView()
+                    //  1 -> MenuView(navigateToBoard, navigateToOptions)
+                    2 -> AboutView()
                 }
             }
         }
@@ -60,5 +58,7 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
 fun MainViewPreview() {
-    MainView()
+    GomokuTheme {
+        MainView()
+    }
 }
