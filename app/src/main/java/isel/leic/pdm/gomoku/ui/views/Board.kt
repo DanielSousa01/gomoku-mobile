@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,8 +23,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +38,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -40,9 +48,16 @@ import isel.leic.pdm.gomoku.ui.theme.GambogeColor
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.ui.UIConfig
 
+data class Piece(val row : Int, val col : Int, val isBlack : Boolean) {
+    fun isSamePosition(other : Piece) : Boolean {
+        return row == other.row && col == other.col
+    }
+}
 
 @Composable
 fun BoardView(boardSize: Int = UIConfig.board_size) {
+    var selectedPiece: Piece? by remember { mutableStateOf(null) }
+    var pieces: MutableList<Piece> by remember { mutableStateOf(mutableListOf()) }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -58,19 +73,25 @@ fun BoardView(boardSize: Int = UIConfig.board_size) {
                 .weight(7 / 9f)
                 .padding(horizontal = 10.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.SpaceBetween,
-            horizontalAlignment = Alignment.CenterHorizontally)
-            {
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
                 // Opponent info
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .weight(1 / 6f),
                     horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically){
+                    verticalAlignment = Alignment.CenterVertically
+                ){
                     PlayerInfoContainer(name = "João Carvalho", trophies = 3700 )
                 }
 
-                BoardGrid(boardSize = boardSize)
+                BoardGrid(
+                    boardSize = boardSize,
+                    selectPiece = { selectedPiece = it },
+                    isPieceSelected = { selectedPiece?.isSamePosition(it) ?: false },
+                    isPieceInBoard = { pieces.contains(it) }
+                    )
 
                 // Player info
                 Row(
@@ -78,27 +99,42 @@ fun BoardView(boardSize: Int = UIConfig.board_size) {
                         .fillMaxWidth()
                         .weight(1 / 6f)
                         .padding(20.dp), horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically){
-                    PlayerInfoContainer(name = "Daniel Sousa", trophies = 3000, true
-                    )
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    PlayerInfoContainer(name = "Daniel Sousa", trophies = 3000, true)
                 }
-            }
-            // Bottom container
-            Row(modifier = Modifier
-                .fillMaxSize()
-                .weight(2 / 9f)
-                .background(color = Color(0xFFD9D9D9))
-            ){
 
-//                    Button(onClick = ){}
-            }
+                // Bottom container
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(2 / 9f)
+                        .background(color = Color(0xFFD9D9D9)),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    Button(onClick = {
+                        selectedPiece.let {
+                            if (it != null) {
+                                pieces.add(it)
+                                selectedPiece = null
+                            }
+                        }
+                    }) {
+                        Text(text = "Play")
+                    }
+                }
         }
+    }
 }
 
-
-
 @Composable
-fun ColumnScope.BoardGrid(boardSize: Int) {
+fun ColumnScope.BoardGrid(
+    boardSize: Int,
+    selectPiece: (Piece) -> Unit,
+    isPieceSelected: (Piece) -> Boolean,
+    isPieceInBoard: (Piece) -> Boolean
+) {
     val boardCellImage = painterResource(id = R.drawable.board_cell)
     val tBoardCellImage = painterResource(id = R.drawable.board_cell_t)
     val cornerBoardCellImage = painterResource(id = R.drawable.board_cell_corner)
@@ -129,8 +165,15 @@ fun ColumnScope.BoardGrid(boardSize: Int) {
                             boardCellImage,
                             boardSize)
                         // Draw cell
-                        //BoardCell(currCell.first, currCell.second)
-                        BoardCell(imagePainter = currImage, imageRotation = currRotation)
+                        BoardCell(
+                            row = row,
+                            col = col,
+                            imagePainter = currImage,
+                            imageRotation = currRotation,
+                            selectPiece = selectPiece,
+                            isPieceSelected = isPieceSelected,
+                            isPieceInBoard = isPieceInBoard
+                        )
                     }
                 }
             }
@@ -139,12 +182,20 @@ fun ColumnScope.BoardGrid(boardSize: Int) {
 }
 
 @Composable
-private fun RowScope.BoardCell(imagePainter : Painter, imageRotation : Float){
+private fun RowScope.BoardCell(
+    row: Int,
+    col: Int,
+    imagePainter : Painter,
+    imageRotation : Float,
+    selectPiece: (Piece) -> Unit,
+    isPieceSelected: (Piece) -> Boolean,
+    isPieceInBoard: (Piece) -> Boolean
+){
     Box(Modifier
         .clickable(
             interactionSource = MutableInteractionSource(),
             indication = rememberRipple(radius = 100.dp)
-        ) { }
+        ) { selectPiece(Piece(row, col, true)) }
         .background(GambogeColor)
         .weight(1f)
     ) {
@@ -154,6 +205,22 @@ private fun RowScope.BoardCell(imagePainter : Painter, imageRotation : Float){
             painter = imagePainter,
             contentDescription = "grid intersection"
         )
+        when {
+            isPieceSelected(Piece(row, col, true)) -> {
+                Box {
+                    Image(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .align(Alignment.Center),
+                        painter = painterResource(id = R.drawable.pointer),
+                        contentDescription = "pointer"
+                    )
+                }
+            }
+            isPieceInBoard(Piece(row, col, true)) -> {
+                DrawPiece(50)
+            }
+        }
     }
 }
 
@@ -198,17 +265,17 @@ private fun getCurrCell(
 
 
 @Composable
+fun DrawPiece(pieceSize : Int){
+    Box(modifier = Modifier
+        .background(color = Color.Black, shape = CircleShape)
+        .size(pieceSize.dp)){}
+}
+
+@Composable
 @Preview
 fun BoardViewPreview(){
     GomokuTheme {
         BoardView()
     }
-}
-
-@Composable
-fun DrawPiece(pieceSize : Int){
-    Box(modifier = Modifier
-        .background(color = Color.Black, shape = CircleShape)
-        .size(pieceSize.dp)){}
 }
 
