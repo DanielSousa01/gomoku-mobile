@@ -3,6 +3,7 @@ package isel.leic.pdm.gomoku.ui.theme
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -20,7 +21,6 @@ private val gomokuTheme = darkColorScheme(
     onSurface = Color(0xffebd2b8),
     surface = GambogeColor
 )
-
 @Composable
 fun GomokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

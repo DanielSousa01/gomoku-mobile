@@ -28,7 +28,7 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
         initialPageOffsetFraction = 0f,
         pageCount = {3}
     )
-
+    
     GomokuTheme {
         Surface(
             modifier = Modifier.fillMaxSize(),

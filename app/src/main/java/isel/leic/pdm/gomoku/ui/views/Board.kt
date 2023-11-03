@@ -38,7 +38,7 @@ import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.components.PlayerInfoContainer
 import isel.leic.pdm.gomoku.ui.theme.GambogeColor
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.utils.UIConfig
+import isel.leic.pdm.gomoku.ui.UIConfig
 
 
 @Composable

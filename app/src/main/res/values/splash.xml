@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Gomoku.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/gomokulogo_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/gomokulogo_round</item>
+        <item name="postSplashScreenTheme">@style/Theme.Gomoku</item>
+    </style>
+</resources>
