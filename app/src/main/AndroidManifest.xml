@@ -23,7 +23,7 @@
             android:label="@string/title_activity_welcome"
             android:theme="@style/Theme.Gomoku" />
         <activity
-            android:name=".session.game.BoardActivity"
+            android:name=".game.play.BoardActivity"
             android:exported="false"
             android:label="@string/title_activity_board"
             android:theme="@style/Theme.Gomoku" />

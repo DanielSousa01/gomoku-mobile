@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.setup
+package isel.leic.pdm.gomoku.game.setup.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

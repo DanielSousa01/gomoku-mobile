@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.game
+package isel.leic.pdm.gomoku.game.play
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -7,9 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import isel.leic.pdm.gomoku.session.game.model.Piece
-import isel.leic.pdm.gomoku.session.game.services.WebBoardServices
-import isel.leic.pdm.gomoku.session.model.SetupInfo
+import isel.leic.pdm.gomoku.game.play.model.Piece
+import isel.leic.pdm.gomoku.game.play.services.WebBoardServices
+import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 import kotlinx.coroutines.launch
 
 class BoardViewModel(private val services: WebBoardServices) : ViewModel() {
@@ -28,7 +28,7 @@ class BoardViewModel(private val services: WebBoardServices) : ViewModel() {
         private set
     var isBlackTurn: Boolean by mutableStateOf(true)
         private set
-    fun fetchGameInfo(setupInfo : SetupInfo ) {
+    fun fetchGameInfo(setupInfo : SetupInfo) {
         viewModelScope.launch {
             val gameInfo = services.fetchGameInfo(setupInfo)
             pieces = gameInfo.pieces

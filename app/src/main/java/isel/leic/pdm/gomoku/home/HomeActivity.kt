@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import isel.leic.pdm.gomoku.session.game.BoardActivity
+import isel.leic.pdm.gomoku.game.play.BoardActivity
 import isel.leic.pdm.gomoku.home.options.OptionsActivity
 
 class HomeActivity : ComponentActivity() {

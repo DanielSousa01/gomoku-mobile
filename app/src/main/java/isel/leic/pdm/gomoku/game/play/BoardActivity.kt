@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.game
+package isel.leic.pdm.gomoku.game.play
 
 import android.content.Context
 import android.content.Intent
@@ -8,9 +8,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
-import isel.leic.pdm.gomoku.session.model.SetupInfo
-import isel.leic.pdm.gomoku.session.game.services.WebBoardServices
-import isel.leic.pdm.gomoku.session.game.ui.BoardView
+import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
+import isel.leic.pdm.gomoku.game.play.services.WebBoardServices
 
 class BoardActivity : ComponentActivity() {
 

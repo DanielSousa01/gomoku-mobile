@@ -1,8 +1,8 @@
-package isel.leic.pdm.gomoku.session.setup
+package isel.leic.pdm.gomoku.game.setup
 
 import isel.leic.pdm.gomoku.core.model.GameOption
 
-class SessionServices {
+class GameSetupServices {
 
     fun fetchGameOptions(): List<GameOption> {
         return listOf(

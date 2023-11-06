@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.setup
+package isel.leic.pdm.gomoku.game.setup.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.model.GameOption
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.game.setup.GameSetupViewModel
 
 @Composable
 fun SessionView(
@@ -75,7 +76,7 @@ fun SessionSetupContainer(gameOptions : List<GameOption>){
 @Preview
 @Composable
 fun SessionViewPreview() {
-    val mockViewModel = SessionViewModel()
+    val mockViewModel = GameSetupViewModel()
     GomokuTheme {
         SessionView(mockViewModel.gameOptions)
     }

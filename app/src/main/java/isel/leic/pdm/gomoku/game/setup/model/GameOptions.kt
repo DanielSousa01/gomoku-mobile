@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.model
+package isel.leic.pdm.gomoku.game.setup.model
 
 data class GameOptions(
     val boardSize : Int,

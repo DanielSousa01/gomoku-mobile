@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.game.ui
+package isel.leic.pdm.gomoku.game.play.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.ui.components.playerInfoContainer.PlayerInfo
-import isel.leic.pdm.gomoku.session.game.model.Piece
+import isel.leic.pdm.gomoku.game.play.model.Piece
 
 @Composable
 fun ColumnScope.GameInfo(

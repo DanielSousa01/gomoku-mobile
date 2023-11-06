@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.session.game.ui
+package isel.leic.pdm.gomoku.game.play.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,14 +29,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.Utils.UIConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GambogeColor
-import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.session.game.BoardViewModel
-import isel.leic.pdm.gomoku.session.game.model.Piece
+import isel.leic.pdm.gomoku.game.play.model.Piece
 
 
 @Composable
