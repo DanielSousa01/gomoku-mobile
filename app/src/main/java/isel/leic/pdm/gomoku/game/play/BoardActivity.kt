@@ -8,8 +8,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
-import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 import isel.leic.pdm.gomoku.game.play.services.WebBoardServices
+import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 
 class BoardActivity : ComponentActivity() {
 
