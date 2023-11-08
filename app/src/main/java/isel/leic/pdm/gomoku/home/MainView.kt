@@ -9,46 +9,40 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.home.ui.AboutView
+import isel.leic.pdm.gomoku.home.ui.home.HomeView
+import isel.leic.pdm.gomoku.home.ui.LeaderBoardView
 
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {}) {
+fun MainView(onPlay: () -> Unit = {}, onSettings: () -> Unit = {}) {
     val pagerState = rememberPagerState(
         initialPage = 1,
         initialPageOffsetFraction = 0f,
         pageCount = {3}
     )
-
-    Surface(
+    Scaffold(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        bottomBar = { NavBar(pagerState = pagerState) }
     ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            bottomBar = { NavBar(pagerState) }
-        ) {
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(it)
-                    .consumeWindowInsets(it)
-            ) { page ->
-                when (page) {
-                    0 -> LeaderBoardView()
-                    //  1 -> MenuView(navigateToBoard, navigateToOptions)
-                    2 -> AboutView()
-                }
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(it)
+                .consumeWindowInsets(it)
+        ) { page ->
+            when (page) {
+                0 -> LeaderBoardView()
+                1 -> HomeView(onPlay = onPlay, onSettings =  onSettings)
+                2 -> AboutView()
             }
         }
     }
@@ -56,7 +50,7 @@ fun MainView(navigateToBoard: () -> Unit = {}, navigateToOptions: () -> Unit = {
 
 
 @Composable
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(showBackground = true, showSystemUi = false)
 fun MainViewPreview() {
     GomokuTheme {
         MainView()

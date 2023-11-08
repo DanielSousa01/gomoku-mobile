@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.Gomoku.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/gomokulogo_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/gomokulogo_round</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/gomokulogo_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.Gomoku</item>
     </style>
 </resources>

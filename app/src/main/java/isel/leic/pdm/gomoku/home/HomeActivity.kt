@@ -5,6 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.game.play.BoardActivity
 import isel.leic.pdm.gomoku.home.options.OptionsActivity
 
@@ -21,8 +25,12 @@ class HomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+
         setContent {
-            MainView(::navigateToBoard, ::navigateToOptions)
+            GomokuTheme {
+                MainView(::navigateToBoard, ::navigateToOptions)
+            }
         }
     }
 
