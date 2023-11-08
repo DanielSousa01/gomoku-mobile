@@ -101,15 +101,6 @@ fun LeaderBoardView(/*userData:Data*/){
                             modifier = Modifier.padding(20.dp)
                         )
                     }
-                    Text(
-                        text = "Top 6",
-                        style = TextStyle(
-                            fontSize = 36.sp,
-                            fontFamily = FontFamily(Font(R.font.lilitaone)),
-                            fontWeight = FontWeight(400),
-                            color = Color(0xFFFFFFFF),
-                        )
-                    )
 
                     LazyColumn(modifier = Modifier.fillMaxWidth(0.9f), userScrollEnabled = true, content = {
                         items(leaderBoardData.size){index ->
