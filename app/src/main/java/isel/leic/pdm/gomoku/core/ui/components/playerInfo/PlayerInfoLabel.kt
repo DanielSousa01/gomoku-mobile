@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components.playerInfoContainer
+package isel.leic.pdm.gomoku.core.ui.components.playerInfo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,15 +22,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 
 @Composable
 internal fun PlayerInfoLabel(
     isSelf: Boolean,
-    nameFormatted: List<String>,
+    name : String,
     trophies: Int
 ) {
     Row(
@@ -46,26 +49,37 @@ internal fun PlayerInfoLabel(
         verticalAlignment = Alignment.CenterVertically
     )
     {
-        Spacer(modifier = Modifier.weight(25 / 10f))
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .weight(75 / 10f),
+            modifier = Modifier.fillMaxSize().padding(horizontal = 75.dp),
             verticalArrangement = Arrangement.Center
         )
         {
             Text(
-                text = "${nameFormatted[0]} ${nameFormatted[1]}",
+                modifier = Modifier.fillMaxWidth(),
+                text = name,
                 style = TextStyle(
-                    fontSize = 28.sp,
+                    fontSize = 20.sp,
                     fontFamily = FontFamily(Font(R.font.fonts)),
                     fontWeight = FontWeight(400),
                     color = MaterialTheme.colorScheme.secondary,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Start,
                 ),
                 overflow = TextOverflow.Clip
             )
             TrophyPlaceholder(trophies)
         }
+    }
+}
+
+@Preview
+@Composable
+private fun PlayerInfoLabelPreview() {
+    GomokuTheme {
+        PlayerInfoLabel(
+            isSelf = true,
+            name = "Daniel The Goat",
+            trophies = 0
+        )
+
     }
 }

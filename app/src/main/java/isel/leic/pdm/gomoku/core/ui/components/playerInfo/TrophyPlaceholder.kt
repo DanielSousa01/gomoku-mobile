@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components.playerInfoContainer
+package isel.leic.pdm.gomoku.core.ui.components.playerInfo
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
