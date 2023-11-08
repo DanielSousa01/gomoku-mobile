@@ -34,6 +34,7 @@ import isel.leic.pdm.gomoku.core.ui.components.ContainerHeader
 import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
+val testOptions = listOf<String>("variant", "Openings", "BoardSize", "TurnTime")
 @Composable
 fun GameSetupContent(modifier: Modifier = Modifier) {
     Column(
@@ -55,7 +56,7 @@ fun GameSetupContent(modifier: Modifier = Modifier) {
            family = FontFamily(Font(R.font.fonts))
         )
 
-        OptionsContainer()
+        OptionsContainer(testOptions)
 
         LabeledButton(
             modifier = Modifier.

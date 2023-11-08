@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -43,12 +49,21 @@ fun LeaderBoardViewPreview() {
 
 @Composable
 fun LeaderBoardView(/*userData:Data*/){
+    val leaderBoardData = listOf<Pair<String, Int>>(Pair("Joao Carvalho",3000),
+        Pair("Daniel Cristo",3000),
+        Pair("Joao Carvalho",3000),
+        Pair("Joao Carvalho",3000),
+        Pair("Joao Carvalho",3000),
+        Pair("Joao Carvalho",3000),
+        Pair("Joao Carvalho",3000),
+        Pair("Joao Carvalho",3000))
+    val ownUserInfo = Pair("Daniel Cristo", 3000)
     Column (
         Modifier
             .fillMaxSize()
             .background(Color(0xFF2E2E2E)), horizontalAlignment = Alignment.CenterHorizontally){
         Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Start){
-            PlayerInfo(name = "Daniel Sousa", trophies = 3000)
+            PlayerInfo(name = ownUserInfo.first, trophies = ownUserInfo.second)
         }
         Row(horizontalArrangement = Arrangement.Center){
             Box(
@@ -95,14 +110,18 @@ fun LeaderBoardView(/*userData:Data*/){
                             color = Color(0xFFFFFFFF),
                         )
                     )
-                    Column ( verticalArrangement = Arrangement.SpaceBetween) {
-                        PlayerInfo(name = "João Carvalho", trophies = 3000)
-                        PlayerInfo(name = "Daniel Sousa", trophies = 2800, isSelf = true)
-                        PlayerInfo(name = "Ricardo Costa", trophies = 2578)
-                        PlayerInfo(name = "Pedro Macedo", trophies = 2570)
-                        PlayerInfo(name = "Guilherme Ferreira", trophies = 2430)
-                        PlayerInfo(name = "Hugo Camposana", trophies = 2340)
-                    }
+
+                    LazyColumn(modifier = Modifier.fillMaxWidth(0.9f), userScrollEnabled = true, content = {
+                        items(leaderBoardData.size){index ->
+                            val isSelf = ownUserInfo == leaderBoardData[index]
+                            PlayerInfo(name = leaderBoardData[index].first ,
+                                trophies = leaderBoardData[index].second,
+                                isSelf = isSelf)
+                        }
+
+
+
+                    })
                 }
             }
         }
