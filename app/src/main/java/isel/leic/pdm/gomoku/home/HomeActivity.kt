@@ -28,7 +28,7 @@ class HomeActivity : ComponentActivity() {
 
 //    Temporary name
     private fun navigateToBoard() {
-        BoardActivity.navigate(this)
+        //BoardActivity.navigate(this)
     }
 
     private fun navigateToOptions() {
