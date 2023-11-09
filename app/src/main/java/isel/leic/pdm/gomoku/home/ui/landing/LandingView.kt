@@ -1,26 +1,25 @@
 
-package isel.leic.pdm.gomoku.home.ui.home
+package isel.leic.pdm.gomoku.home.ui.landing
 
-import HomeContent
+import LandingContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
-fun HomeView(
-    name : String = "",
-    trophies : Int = 0,
-    profileImg : Int = R.drawable.cog,
+fun LandingView(
+    userData: UserData? = null,
     onPlay : () -> Unit = {},
+    onLogin : () -> Unit = {},
     onSettings : () -> Unit = {}
 ) {
     Surface(
@@ -32,15 +31,15 @@ fun HomeView(
             contentDescription = "Board Background",
             contentScale = ContentScale.FillBounds
         )
-        HomeContent(name, trophies, profileImg, onPlay, onSettings)
+        LandingContent(userData, onPlay, onLogin, onSettings)
     }
 }
 
 
 @Preview
 @Composable
-private fun HomeViewPreview() {
+private fun LandingViewPreview() {
     GomokuTheme {
-        HomeView(name = "Daniel The Goat", trophies = 0, profileImg = R.drawable.cog)
+        LandingView(null)
     }
 }

@@ -29,13 +29,21 @@ class HomeActivity : ComponentActivity() {
 
         setContent {
             GomokuTheme {
-                MainView(::navigateToBoard, ::navigateToOptions)
+                MainView(
+                    viewModel = HomeViewModel(), // TODO : Change to actual view model
+                    onPlay = ::navigateToGameSetup,
+                    onLogin = ::navigateToLogin,
+                    onSettings = ::navigateToOptions
+                )
             }
         }
     }
 
-//    Temporary name
-    private fun navigateToBoard() {
+    private fun navigateToGameSetup() {
+
+    }
+
+    private fun navigateToLogin() {
         //BoardActivity.navigate(this)
     }
 

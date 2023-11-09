@@ -19,25 +19,26 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.home.ui.home.HomeLogo
-import isel.leic.pdm.gomoku.home.ui.home.HomeTopBar
+import isel.leic.pdm.gomoku.core.ui.components.HomeLogo
+import isel.leic.pdm.gomoku.home.ui.landing.LandingTopBar
 
 
 @Composable
-fun HomeContent(
-    name : String = "",
-    trophies : Int = 0,
-    profileImg : Int = R.drawable.cog,
-    onPlay : () -> Unit = {}, onSettings : () -> Unit = {}
+internal fun LandingContent(
+    userData: UserData? = null,
+    onPlay : () -> Unit = {},
+    onLogin : () -> Unit = {},
+    onSettings : () -> Unit = {}
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(5.dp),
         verticalArrangement = Arrangement.spacedBy(100.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
-        HomeTopBar(name, trophies, profileImg, onSettings)
+        LandingTopBar(userData, onSettings)
 
         HomeLogo()
 
@@ -50,22 +51,22 @@ fun HomeContent(
                     elevation = 2.dp, shape = RoundedCornerShape(50.dp),
                     spotColor = Color(0x40000000), ambientColor = Color(0x40000000)
                 ),
-            text = "PLAY",
+            text = if(userData != null) "PLAY" else "LOGIN",
             fontSize = 50.sp,
             family = FontFamily(Font(R.font.fonts)),
             fontWeight = FontWeight(400),
             textColor = Color(0xFFFCF3F3),
             buttonColors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA2D0B)),
-            onClick = onPlay
+            onClick = if(userData != null) onPlay else onLogin
         )
     }
 }
 
 @Preview
 @Composable
-fun HomeContentPreview() {
+fun LandingContentPreview() {
     GomokuTheme {
-        HomeContent()
+        LandingContent()
     }
 }
 
