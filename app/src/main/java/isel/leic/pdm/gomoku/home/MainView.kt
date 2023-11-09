@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.home.ui.AboutView
+import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.home.HomeView
 import isel.leic.pdm.gomoku.home.ui.LeaderBoardView
 

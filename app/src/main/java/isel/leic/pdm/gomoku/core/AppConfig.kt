@@ -6,4 +6,6 @@ object AppConfig {
         const val ABOUT_URL = "$BASE_URL/about"
         const val LEADERBOARD_URL = "$BASE_URL/leaderboard"
     }
+    val DESIGNERS get() = listOf("Pedro Macedo", "Guilherme Ferreira")
+    val YEAR : String get() = "2024"
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,45 +21,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
-
-
 @Composable
-@Preview(showBackground = true, showSystemUi = true)
-fun LeaderBoardViewPreview() {
-    GomokuTheme {
-        LeaderBoardView( )
-    }
-}
-
-
-@Composable
-fun LeaderBoardView(/*userData:Data*/){
-    val leaderBoardData = listOf<Pair<String, Int>>(Pair("Joao Carvalho",3000),
-        Pair("Daniel Cristo",3000),
-        Pair("Joao Carvalho",3000),
-        Pair("Joao Carvalho",3000),
-        Pair("Joao Carvalho",3000),
-        Pair("Joao Carvalho",3000),
-        Pair("Joao Carvalho",3000),
-        Pair("Joao Carvalho",3000))
-    val ownUserInfo = Pair("Daniel Cristo", 3000)
+fun LeaderBoardView(users : List<UserData>){
+    val ownUserInfo = users.firstOrNull { it.isUser }
     Column (
-        Modifier
+        modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF2E2E2E)), horizontalAlignment = Alignment.CenterHorizontally){
-        Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Start){
-            PlayerInfo(name = ownUserInfo.first, trophies = ownUserInfo.second)
+            .background(MaterialTheme.colorScheme.secondary),
+        horizontalAlignment = Alignment.CenterHorizontally)
+    {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 5.dp),
+            horizontalArrangement = Arrangement.Start
+        ){
+            if (ownUserInfo != null) {
+                PlayerInfo(name = ownUserInfo.name, trophies = ownUserInfo.score)
+            }
         }
         Row(horizontalArrangement = Arrangement.Center){
             Box(
@@ -85,11 +72,11 @@ fun LeaderBoardView(/*userData:Data*/){
                     .background(Color(0xFF468C98)),
                 contentAlignment = Alignment.TopCenter
             ) {
-                Column (verticalArrangement = Arrangement.SpaceBetween,
-                    horizontalAlignment = Alignment.CenterHorizontally){
-
-
-                    Row() {
+                Column (
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally)
+                {
+                    Row {
                         Image(
                             painter = painterResource(id = R.drawable.leaderboard_header),
                             contentDescription = "Leaderboard Text Container",
@@ -97,19 +84,34 @@ fun LeaderBoardView(/*userData:Data*/){
                         )
                     }
 
+                    if(users.isEmpty()){
+                        Text(
+                                "No users registered yet."
+                        )
+                    }
+
                     LazyColumn(modifier = Modifier.fillMaxWidth(0.9f), userScrollEnabled = true, content = {
-                        items(leaderBoardData.size){index ->
-                            val isSelf = ownUserInfo == leaderBoardData[index]
-                            PlayerInfo(name = leaderBoardData[index].first ,
-                                trophies = leaderBoardData[index].second,
-                                isSelf = isSelf)
+                        items(
+                            count = users.size,
+                            key = null /*TODO*/
+                        ){index ->
+                            PlayerInfo(
+                                name = users[index].name ,
+                                trophies = users[index].score,
+                                isSelf = users[index].isUser
+                            )
                         }
-
-
-
                     })
                 }
             }
         }
+    }
+}
+
+@Composable
+@Preview(showBackground = true, showSystemUi = true)
+fun LeaderBoardViewPreview() {
+    GomokuTheme {
+        LeaderBoardView(emptyList())
     }
 }
