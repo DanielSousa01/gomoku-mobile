@@ -3,7 +3,6 @@ package isel.leic.pdm.gomoku.core.ui.components
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -19,6 +18,7 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 @Composable
 fun LabeledButton(
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     text : String = "",
     fontSize : TextUnit = 50.sp,
     family: FontFamily = FontFamily(Font(R.font.fonts)),
@@ -28,6 +28,7 @@ fun LabeledButton(
     onClick : () -> Unit){
     Button(
         modifier = modifier,
+        enabled = enabled,
         colors = buttonColors,
         onClick = onClick
     ) {

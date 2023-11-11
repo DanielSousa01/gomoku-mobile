@@ -20,9 +20,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.UserData
+import isel.leic.pdm.gomoku.core.ui.components.HomeLogo
 import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.core.ui.components.HomeLogo
 import isel.leic.pdm.gomoku.home.ui.landing.LandingTopBar
 
 

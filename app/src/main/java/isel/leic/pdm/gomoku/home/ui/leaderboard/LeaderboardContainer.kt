@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.FormattedText
-import isel.leic.pdm.gomoku.core.ui.features.PullRefreshIndicator
+import isel.leic.pdm.gomoku.core.ui.features.PullRefreshScreen
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
@@ -49,7 +47,7 @@ fun LeaderboardContainer(users: List<UserData>, onRefresh: () -> Unit = {}) {
             contentDescription = "Leaderboard Text Container",
             modifier = Modifier.padding(20.dp)
         )
-        PullRefreshIndicator(
+        PullRefreshScreen(
             modifier = Modifier.fillMaxSize(),
             onRefresh = onRefresh
         ) {

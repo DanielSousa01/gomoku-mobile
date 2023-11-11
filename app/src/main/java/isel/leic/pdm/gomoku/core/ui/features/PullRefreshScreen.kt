@@ -13,9 +13,6 @@ import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,7 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun PullRefreshIndicator(
+fun PullRefreshScreen(
     modifier: Modifier = Modifier,
     onRefresh : () -> Unit = {},
     content : @Composable () -> Unit
@@ -59,7 +56,7 @@ fun PullRefreshIndicator(
 @Composable
 fun PullRefreshPreview(){
     GomokuTheme {
-        PullRefreshIndicator(onRefresh = {}) {
+        PullRefreshScreen(onRefresh = {}) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
