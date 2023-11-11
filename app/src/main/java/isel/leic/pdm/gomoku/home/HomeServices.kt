@@ -1,4 +1,6 @@
 package isel.leic.pdm.gomoku.home
 
-class HomeServices {
-}
+import com.google.gson.Gson
+import isel.leic.pdm.gomoku.core.AppServices
+
+class HomeServices(gson : Gson)

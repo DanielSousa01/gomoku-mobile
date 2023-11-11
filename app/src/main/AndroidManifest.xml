@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".GomokuApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -16,27 +17,32 @@
             android:name=".home.options.OptionsActivity"
             android:exported="false"
             android:label="@string/title_activity_settings"
-            android:theme="@style/Theme.Gomoku" />
+            android:theme="@style/Theme.Gomoku"
+            />
+
         <activity
             android:name=".auth.AuthActivity"
             android:exported="false"
             android:label="@string/title_activity_welcome"
-            android:theme="@style/Theme.Gomoku" />
+            android:theme="@style/Theme.Gomoku"
+            />
         <activity
             android:name=".game.play.BoardActivity"
             android:exported="false"
             android:label="@string/title_activity_board"
-            android:theme="@style/Theme.Gomoku" />
+            android:theme="@style/Theme.Gomoku"
+            />
+
         <activity
             android:name=".home.HomeActivity"
             android:exported="true"
             android:theme="@style/Theme.Gomoku.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>

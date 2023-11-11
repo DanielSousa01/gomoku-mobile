@@ -3,16 +3,16 @@ package isel.leic.pdm.gomoku.home
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
+import androidx.activity.viewModels
+import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.game.play.BoardActivity
+import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
 import isel.leic.pdm.gomoku.home.options.OptionsActivity
 
-class HomeActivity : ComponentActivity() {
+class HomeActivity : AppActivity() {
+
+    private val viewModel by buildViewModel(::HomeViewModel)
 
     companion object {
         fun navigate(context: Context) {
@@ -25,12 +25,10 @@ class HomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
-
         setContent {
             GomokuTheme {
-                MainView(
-                    viewModel = HomeViewModel(), // TODO : Change to actual view model
+                MainView (
+                    viewModel = viewModel, // TODO : Change to actual view model
                     onPlay = ::navigateToGameSetup,
                     onLogin = ::navigateToLogin,
                     onSettings = ::navigateToOptions
@@ -40,7 +38,7 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun navigateToGameSetup() {
-
+        GameSetupActivity.navigate(this)
     }
 
     private fun navigateToLogin() {

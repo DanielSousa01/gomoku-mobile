@@ -13,9 +13,9 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 
 @Composable
-fun CloseButton() {
+fun CloseButton(modifier: Modifier = Modifier) {
     Row(
-        Modifier.fillMaxWidth().padding(15.dp),
+        modifier.fillMaxWidth().padding(15.dp),
         Arrangement.End,
         Alignment.CenterVertically
     ) {

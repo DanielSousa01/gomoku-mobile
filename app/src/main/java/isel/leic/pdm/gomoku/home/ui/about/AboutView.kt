@@ -33,16 +33,7 @@ fun AboutView() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Image(
-            modifier = Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(0.7f)
-                .padding(20.dp)
-                .weight(1.5f / 5f),
-            painter = painterResource(id = R.drawable.gomoku_logo_icon),
-            contentScale = ContentScale.FillBounds,
-            contentDescription = "Gomoku Icon"
-        )
+        GomokuLogo()
 
         AboutContainer(
             modifier = Modifier
@@ -54,7 +45,9 @@ fun AboutView() {
             apiVersion = "1.0.0"
         )
 
-        Spacer(modifier = Modifier.fillMaxHeight().weight(0.25f/5f))
+        Spacer(modifier = Modifier
+            .fillMaxHeight()
+            .weight(0.25f / 5f))
     }
 }
 

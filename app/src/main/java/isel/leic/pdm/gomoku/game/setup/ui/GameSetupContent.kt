@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -18,14 +20,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.model.GameOption
 import isel.leic.pdm.gomoku.core.ui.components.CloseButton
 import isel.leic.pdm.gomoku.core.ui.components.ContainerHeader
 import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
-val testOptions = listOf<String>("variant", "Openings", "BoardSize", "TurnTime")
 @Composable
-fun GameSetupContent(modifier: Modifier = Modifier) {
+fun GameSetupContent(modifier: Modifier = Modifier, options: List<GameOption>) {
     Column(
         modifier = modifier
             .background(Color(0xFFBA2D0B), RoundedCornerShape(10.dp))
@@ -34,22 +36,30 @@ fun GameSetupContent(modifier: Modifier = Modifier) {
                 color = Color(0xFFF49C2D),
                 shape = RoundedCornerShape(size = 10.dp)
             ),
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CloseButton()
+        CloseButton(modifier = Modifier.weight(0.25f/7f))
 
         ContainerHeader(
-           text = "Session Setup",
-           size = 40.sp,
-           family = FontFamily(Font(R.font.fonts))
+            modifier = Modifier.weight(1/7f),
+            text = "Session Setup",
+            size = 40.sp,
+            family = FontFamily(Font(R.font.fonts))
         )
 
-        OptionsContainer(testOptions)
+        OptionsContainer(
+            modifier = Modifier
+                .fillMaxWidth(0.8f)
+                .weight(1/7f),
+            options = options
+        )
 
         LabeledButton(
-            modifier = Modifier.
-            fillMaxWidth(0.8f),
+            modifier = Modifier
+                .fillMaxWidth(0.8f)
+                .weight(0.25f/7f)
+                .padding(30.dp),
             text = "Play" ,
             family = FontFamily(Font(R.font.fonts)),
             fontSize = 30.sp,
@@ -66,6 +76,11 @@ fun GameSetupContent(modifier: Modifier = Modifier) {
 @Composable
 fun GameSetupContentPreview() {
     GomokuTheme {
-        GameSetupContent()
+        GameSetupContent(options = listOf(
+            GameOption("Option 1", listOf("1", "2", "3")),
+            GameOption("Option 2", listOf("1", "2", "3")),
+            GameOption("Option 3", listOf("1", "2", "3")),
+            GameOption("Option 4", listOf("1", "2", "3")),
+        ))
     }
 }

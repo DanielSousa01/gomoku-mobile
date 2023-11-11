@@ -30,7 +30,7 @@ fun AboutSection(title: String, devsNames: List<String>) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically)
     ) {
         Text(
             modifier = Modifier.padding(vertical = 10.dp),
@@ -39,7 +39,7 @@ fun AboutSection(title: String, devsNames: List<String>) {
             fontFamily = FontFamily(Font(R.font.fonts)),
             textAlign = TextAlign.Center,
             softWrap = true,
-            fontSize = 39.sp
+            fontSize = 30.sp
         )
 
         Image(
@@ -52,10 +52,10 @@ fun AboutSection(title: String, devsNames: List<String>) {
         )
         devsNames.forEach{ name ->
             Text(
-                modifier = Modifier.padding(5.dp),
+                modifier = Modifier.padding(2.dp),
                 text = name,
                 fontFamily = FontFamily(Font(R.font.fonts)),
-                fontSize = 30.sp, color = Color.White
+                fontSize = 26.sp, color = Color.White
             )
         }
     }

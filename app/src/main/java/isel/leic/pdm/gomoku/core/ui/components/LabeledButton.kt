@@ -31,10 +31,11 @@ fun LabeledButton(
         colors = buttonColors,
         onClick = onClick
     ) {
-        Text(
+        FormattedText(
             text = text,
             fontSize = fontSize,
-            fontFamily = family,
+            family = family,
+            fontWeight = fontWeight,
             color = textColor
         )
     }

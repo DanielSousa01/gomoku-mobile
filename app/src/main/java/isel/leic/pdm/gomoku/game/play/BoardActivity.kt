@@ -4,14 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
-import isel.leic.pdm.gomoku.game.play.services.WebBoardServices
+import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 
-class BoardActivity : ComponentActivity() {
+class BoardActivity : AppActivity() {
+
+    private val viewModel by buildViewModel(::BoardViewModel)
 
     companion object {
         fun navigate(context: Context, setupInfo: SetupInfo) {
@@ -23,9 +23,6 @@ class BoardActivity : ComponentActivity() {
         }
     }
 
-    private val viewModel by viewModels<BoardViewModel> {
-        BoardViewModel.factory(WebBoardServices())
-    }
 
     @Suppress("DEPRECATION")
     private fun getSetupInfoExtra() =
