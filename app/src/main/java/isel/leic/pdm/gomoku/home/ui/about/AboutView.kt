@@ -18,10 +18,10 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
 fun AboutView() {
+
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

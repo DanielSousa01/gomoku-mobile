@@ -22,17 +22,8 @@ fun LandingView(
     onLogin : () -> Unit = {},
     onSettings : () -> Unit = {}
 ) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ){
-        Image(
-            painter = painterResource(id = R.drawable.menu_board_background),
-            contentDescription = "Board Background",
-            contentScale = ContentScale.FillBounds
-        )
-        LandingContent(userData, onPlay, onLogin, onSettings)
-    }
+
+   LandingContent(userData, onPlay, onLogin, onSettings)
 }
 
 

@@ -20,10 +20,7 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 @Composable
 fun AuthView() {
     GomokuTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
-        ) {
+        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             var username by remember { mutableStateOf("") }
             var password by remember { mutableStateOf("") }
             var passwordConfirmation by remember { mutableStateOf("") }

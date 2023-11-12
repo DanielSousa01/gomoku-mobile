@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
@@ -36,14 +37,12 @@ internal fun AuthSection(
     ) {
         Spacer(modifier = Modifier.height(20.dp))
 
-        Column {
-            Text(
-                text = if (isSignUp) "Sign Up" else "Log In",
-                color = MaterialTheme.colorScheme.background,
-                fontFamily = FontFamily(Font(R.font.fonts)),
-                fontSize = 50.sp
-            )
-        }
+        Text(
+            text = if (isSignUp) "Sign Up" else "Log In",
+            color = MaterialTheme.colorScheme.background,
+            fontFamily = FontFamily(Font(R.font.fonts)),
+            fontSize = 50.sp
+        )
 
         AuthFields(
             username = username,
@@ -59,11 +58,10 @@ internal fun AuthSection(
             modifier = Modifier
                 .fillMaxWidth(0.70f),
             enabled = username.isNotEmpty() && password.isNotEmpty() && (!isSignUp || password == passwordConfirmation),
-            onClick = {
-//              TODO
-            },
+            onClick = { /* TODO */},
             buttonColors = ButtonDefaults.buttonColors(
-                MaterialTheme.colorScheme.background
+                containerColor = MaterialTheme.colorScheme.background,
+                disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
             ),
             text = if (isSignUp) "Sign Up" else "Log In",
             fontSize = 25.sp
@@ -73,6 +71,21 @@ internal fun AuthSection(
 
         Spacer(modifier = Modifier.height(20.dp))
     }
+}
+
+@Preview
+@Composable
+fun AuthSectionPreview() {
+    AuthSection(
+        isSignUp = false,
+        username = "",
+        password = "",
+        passwordConfirmation = "",
+        setIsSignUp = {},
+        setUsername = {},
+        setPassword = {},
+        setPasswordConfirmation = {}
+    )
 }
 
 

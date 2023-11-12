@@ -20,7 +20,9 @@ private val gomokuTheme = darkColorScheme(
     onSurface = GambogeColor,
     primary = WhiteSmokeColor,
     secondary = JetBlackColor,
+    tertiaryContainer = GreyColor
 )
+
 @Composable
 fun GomokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

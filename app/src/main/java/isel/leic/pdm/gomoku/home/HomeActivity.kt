@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import isel.leic.pdm.gomoku.auth.AuthActivity
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
@@ -41,7 +42,7 @@ class HomeActivity : AppActivity() {
     }
 
     private fun navigateToLogin() {
-        //BoardActivity.navigate(this)
+        AuthActivity.navigate(this)
     }
 
     private fun navigateToOptions() {

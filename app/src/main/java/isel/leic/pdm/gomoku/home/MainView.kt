@@ -3,6 +3,7 @@
 package isel.leic.pdm.gomoku.home
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView
@@ -31,6 +35,11 @@ fun MainView(
         rememberPagerState(initialPage = 1, initialPageOffsetFraction = 0f, pageCount = {3})
 
     Scaffold(modifier = Modifier.fillMaxSize(), bottomBar = { NavBar(pagerState = pagerState) }) {
+        Image(
+            painter = painterResource(id = R.drawable.menu_board_background),
+            contentDescription = "Board Background",
+            contentScale = ContentScale.FillBounds
+        )
         HorizontalPager(
             state = pagerState,
             modifier = Modifier
@@ -38,6 +47,7 @@ fun MainView(
                 .padding(it)
                 .consumeWindowInsets(it)
         ) { page ->
+
             when (page) {
                 0 -> LeaderBoardView(viewModel.users) { viewModel.refreshLeaderboard() }
                 1 -> LandingView (
@@ -47,6 +57,7 @@ fun MainView(
                 )
                 2 -> AboutView()
             }
+
         }
     }
 }

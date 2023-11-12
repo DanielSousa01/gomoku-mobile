@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 fun PullRefreshScreen(
     modifier: Modifier = Modifier,
     onRefresh : () -> Unit = {},
+    contentAlignment: Alignment = Alignment.Center,
     content : @Composable () -> Unit
 ){
     val isRefreshing: StateFlow<Boolean> = MutableStateFlow(false).asStateFlow()
@@ -41,7 +42,7 @@ fun PullRefreshScreen(
             .fillMaxSize()
             .pullRefresh(pullRefreshState)
            .verticalScroll(rememberScrollState()),
-        contentAlignment = Alignment.Center
+        contentAlignment = contentAlignment
     ) {
         content()
         PullRefreshIndicator(

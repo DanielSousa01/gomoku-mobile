@@ -42,7 +42,7 @@ internal fun LandingContent(
 
         HomeLogo()
 
-        LabeledButton (
+        LabeledButton(
             modifier = Modifier
                 .fillMaxWidth(0.9f)
                 .height(72.dp)

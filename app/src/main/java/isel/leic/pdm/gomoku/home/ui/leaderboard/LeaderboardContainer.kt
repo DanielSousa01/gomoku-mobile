@@ -49,7 +49,8 @@ fun LeaderboardContainer(users: List<UserData>, onRefresh: () -> Unit = {}) {
         )
         PullRefreshScreen(
             modifier = Modifier.fillMaxSize(),
-            onRefresh = onRefresh
+            onRefresh = onRefresh,
+            contentAlignment = Alignment.TopCenter
         ) {
             if (users.isEmpty()) {
                 FormattedText(
