@@ -11,16 +11,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
+const val AboutViewTag = "About View Tag"
 @Composable
 fun AboutView() {
 
     Column(
         modifier = Modifier
+            .testTag(AboutViewTag)
             .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally

@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
 internal fun AuthContainer(
@@ -57,12 +58,15 @@ internal fun AuthContainer(
 @Composable
 @Preview(showBackground = true, showSystemUi = false)
 fun AuthContainerPreview() {
-    AuthContainer(
-        username = "",
-        password = "",
-        passwordConfirmation = "",
-        setUsername = {},
-        setPassword = {},
-        setPasswordConfirmation = {}
-    )
+    GomokuTheme {
+        AuthContainer(
+            username = "",
+            password = "",
+            passwordConfirmation = "",
+            setUsername = {},
+            setPassword = {},
+            setPasswordConfirmation = {}
+        )
+    }
+
 }

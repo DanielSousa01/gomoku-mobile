@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -24,8 +25,10 @@ import isel.leic.pdm.gomoku.core.ui.components.HomeLogo
 import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.home.ui.landing.LandingTopBar
+import isel.leic.pdm.gomoku.home.ui.landing.LandingViewTag
 
 
+const val ToLoginButtonTag = "To Login Button"
 @Composable
 internal fun LandingContent(
     userData: UserData? = null,
@@ -34,7 +37,7 @@ internal fun LandingContent(
     onSettings : () -> Unit = {}
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(5.dp),
+        modifier = Modifier.fillMaxSize().padding(5.dp).testTag(LandingViewTag),
         verticalArrangement = Arrangement.spacedBy(100.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
@@ -50,7 +53,8 @@ internal fun LandingContent(
                 .shadow(
                     elevation = 2.dp, shape = RoundedCornerShape(50.dp),
                     spotColor = Color(0x40000000), ambientColor = Color(0x40000000)
-                ),
+                )
+                .testTag(ToLoginButtonTag),
             text = if(userData != null) "PLAY" else "LOGIN",
             fontSize = 50.sp,
             family = FontFamily(Font(R.font.fonts)),

@@ -61,7 +61,7 @@ internal fun AuthSection(
             onClick = { /* TODO */},
             buttonColors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.background,
-                disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.1f),
             ),
             text = if (isSignUp) "Sign Up" else "Log In",
             fontSize = 25.sp

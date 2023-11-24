@@ -15,6 +15,7 @@ import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
+const val LandingViewTag = "Landing View Tag"
 @Composable
 fun LandingView(
     userData: UserData? = null,

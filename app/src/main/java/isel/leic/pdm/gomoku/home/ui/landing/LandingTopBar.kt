@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -17,6 +18,7 @@ import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
+const val SettingsButtonTag = "Settings Button Test Tag"
 @Composable
 internal fun LandingTopBar(
     userData: UserData? = null,
@@ -45,6 +47,7 @@ internal fun LandingTopBar(
                 .fillMaxWidth()
                 .weight(0.75f / 4f)
                 .clickable(onClick = onSettings)
+                .testTag(SettingsButtonTag)
         )
     }
 }
