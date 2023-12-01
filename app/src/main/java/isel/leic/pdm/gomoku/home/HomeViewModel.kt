@@ -4,17 +4,51 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import isel.leic.pdm.gomoku.core.AppServices
-import isel.leic.pdm.gomoku.core.AppViewModel
+import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.model.UserData
+import isel.leic.pdm.gomoku.domain.IOState
+import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.Loaded
+import isel.leic.pdm.gomoku.domain.home.AboutModel
+import isel.leic.pdm.gomoku.domain.idle
+import isel.leic.pdm.gomoku.domain.loaded
+import isel.leic.pdm.gomoku.domain.loading
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class HomeViewModel(services: AppServices) : AppViewModel(services) {
+class HomeViewModel(private val services: AppServices) : GomokuViewModel(services) {
+
+    private val _aboutFlow: MutableStateFlow<IOState<AboutModel?>> = MutableStateFlow(idle())
+
+    val about: Flow<IOState<AboutModel?>> get() = _aboutFlow.asStateFlow()
+
     var users by mutableStateOf(emptyList<UserData>())
+
+    fun getAboutHandler() {
+        if (_aboutFlow.value !is Idle)
+            throw IllegalStateException("The view model is not in the idle state.")
+
+        _aboutFlow.value = loading()
+        viewModelScope.launch {
+            val aboutResult = runCatching { services.homeServices.getAbout() }
+            _aboutFlow.value = loaded(aboutResult)
+        }
+    }
 
     fun refreshLeaderboard() {
         viewModelScope.launch {
             users += UserData("User 1", (1..3000).random(), false)
         }
+    }
+
+    fun resetToIdle() {
+        if (_aboutFlow.value !is Loaded)
+            throw IllegalStateException("The view model is not in the idle state.")
+        _aboutFlow.value = idle()
     }
 }

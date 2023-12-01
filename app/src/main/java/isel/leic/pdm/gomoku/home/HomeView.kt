@@ -4,7 +4,6 @@ package isel.leic.pdm.gomoku.home
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,17 +16,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
+import isel.leic.pdm.gomoku.domain.home.AboutModel
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView
 import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 
 
 @OptIn(
-    ExperimentalFoundationApi::class, ExperimentalLayoutApi::class
+    ExperimentalFoundationApi::class
 )
 @Composable
-fun MainView(
+fun HomeView(
     viewModel: HomeViewModel,
+    aboutInfo: AboutModel,
     onPlay: () -> Unit = {},
     onLogin : () -> Unit = {},
     onSettings: () -> Unit = {}
@@ -49,6 +50,7 @@ fun MainView(
                 .consumeWindowInsets(it)
         ) { page ->
 
+
             when (page) {
                 0 -> LeaderBoardView(viewModel.users) { viewModel.refreshLeaderboard() }
                 1 -> LandingView (
@@ -56,9 +58,9 @@ fun MainView(
                     onLogin = onLogin,
                     onSettings =  onSettings
                 )
-                2 -> AboutView()
+                2 -> AboutView(about = aboutInfo)
+                }
             }
 
         }
     }
-}

@@ -2,7 +2,7 @@ package isel.leic.pdm.gomoku.core
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import isel.leic.pdm.gomoku.core.AppViewModel.Companion.viewModelInit
+import isel.leic.pdm.gomoku.core.GomokuViewModel.Companion.viewModelInit
 
 open class AppActivity : ComponentActivity() {
 
@@ -18,7 +18,7 @@ open class AppActivity : ComponentActivity() {
     }
 
 
-    protected inline fun <reified T : AppViewModel> buildViewModel(
+    protected inline fun <reified T : GomokuViewModel> buildViewModel(
         crossinline constructor: (
             battleshipsService: AppServices,
         ) -> T

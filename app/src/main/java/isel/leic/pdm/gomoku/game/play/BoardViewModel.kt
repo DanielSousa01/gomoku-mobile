@@ -5,12 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppServices
-import isel.leic.pdm.gomoku.core.AppViewModel
+import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.game.play.model.Piece
 import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 import kotlinx.coroutines.launch
 
-class BoardViewModel(private val services: AppServices) : AppViewModel(services) {
+class BoardViewModel(private val services: AppServices) : GomokuViewModel(services) {
 
     var selectedPiece: Piece? by mutableStateOf(null)
         private set

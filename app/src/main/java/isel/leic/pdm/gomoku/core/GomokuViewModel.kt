@@ -5,7 +5,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 
-abstract class AppViewModel(private val _services: AppServices) :  ViewModel() {
+abstract class GomokuViewModel(private val _services: AppServices) :  ViewModel() {
 
     companion object{
         @Suppress("UNCHECKED_CAST")
@@ -17,5 +17,4 @@ abstract class AppViewModel(private val _services: AppServices) :  ViewModel() {
                 }
             }
     }
-
 }

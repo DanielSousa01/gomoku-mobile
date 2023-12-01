@@ -18,15 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.home.DevInfoModel
 
 @Composable
 fun AboutContainer(
     modifier : Modifier = Modifier,
     designers : List<String>,
-    programmers : List<String>,
+    programmers : List<DevInfoModel>,
     apiVersion : String
 ) {
     Column(
@@ -48,7 +47,7 @@ fun AboutContainer(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        AboutSection("API Development", programmers)
+        AboutSection("API Development", programmers.map { it.name })
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -58,13 +57,13 @@ fun AboutContainer(
 
 
 
-@Preview
-@Composable
-fun AboutInfoPreview(){
-    GomokuTheme {
-        AboutContainer(
-            designers = listOf("Pedro", "Daniel", "Guilherme"),
-            programmers = listOf("Daniel", "Guilherme", "Pedro"),
-            apiVersion = "V1.0.0" )
-    }
-}
+//@Preview
+//@Composable
+//fun AboutInfoPreview(){
+//    GomokuTheme {
+//        AboutContainer(
+//            designers = listOf("Pedro", "Daniel", "Guilherme"),
+//            programmers = listOf("Daniel", "Guilherme", "Pedro"),
+//            apiVersion = "V1.0.0" )
+//    }
+//}
