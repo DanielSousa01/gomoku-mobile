@@ -11,6 +11,8 @@ import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
 import isel.leic.pdm.gomoku.domain.home.AboutModel
+import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
+import isel.leic.pdm.gomoku.domain.home.RanksModel
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -22,10 +24,12 @@ import kotlinx.coroutines.launch
 class HomeViewModel(private val services: AppServices) : GomokuViewModel(services) {
 
     private val _aboutFlow: MutableStateFlow<IOState<AboutModel?>> = MutableStateFlow(idle())
+    private val _leaderboardFlow: MutableStateFlow<IOState<LeaderboardModel?>> = MutableStateFlow(idle())
 
     val about: Flow<IOState<AboutModel?>> get() = _aboutFlow.asStateFlow()
+    val leaderboard : Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
 
-    var users by mutableStateOf(emptyList<UserData>())
+    var users by mutableStateOf(emptyList<RanksModel>())
 
     fun fetchAbout() {
         if (_aboutFlow.value !is Idle)
@@ -40,7 +44,8 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
 
     fun refreshLeaderboard() {
         viewModelScope.launch {
-            users += UserData("User 1", (1..3000).random(), false)
+            val leaderboardResult = runCatching { services.homeServices.getLeaderboard() }
+            _leaderboardFlow.value = loaded(leaderboardResult)
         }
     }
 

@@ -5,6 +5,7 @@ import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.domain.ProblemModel
 import isel.leic.pdm.gomoku.domain.home.AboutModel
+import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
@@ -43,4 +44,39 @@ class HomeServices(
                     }
             })
     }
+
+    private val leaderboardRequest: Request = Request.Builder()
+        .url(AppConfig.Uris.Misc.LEADERBOARD)
+        .addHeader("accept", "application/json")
+        .build()
+
+    suspend fun getLeaderboard(): LeaderboardModel = suspendCoroutine {
+        client.newCall(leaderboardRequest).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                it.resumeWithException(TODO())
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val body = response.body
+                if (!response.isSuccessful || body == null)
+                    it.resumeWithException(TODO())
+                else {
+                    val problemModelType = object : TypeToken<ProblemModel<LeaderboardModel>>() {}.type
+                    val dto: ProblemModel<LeaderboardModel> = gson.fromJson(body.string(), problemModelType)
+                    it.resumeWith(Result.success(dto.details))
+                }
+            }
+        })
+    }
+
+
+
+
+
+
+
+
+
+
+
 }

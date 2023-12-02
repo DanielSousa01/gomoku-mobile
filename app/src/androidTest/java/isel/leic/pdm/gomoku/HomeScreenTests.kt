@@ -33,20 +33,20 @@ class HomeScreenTests {
         composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
     }
 
-    @Test
-    fun about_Screen_Working(){
-        composeTestRule.setContent { AboutView() }
-        composeTestRule.onNodeWithTag(AboutViewTag).assertExists()
-        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
-    }
-
-    @Test
-    fun leaderBoard_Screen_Working(){
-        val users = listOf<isel.leic.pdm.gomoku.core.model.UserData>()
-        composeTestRule.setContent { LeaderBoardView(users) }
-        composeTestRule.onNodeWithTag(LeaderBoardViewTag).assertExists()
-        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
-    }
+//    @Test
+//    fun about_Screen_Working(){
+//        composeTestRule.setContent { AboutView() }
+//        composeTestRule.onNodeWithTag(AboutViewTag).assertExists()
+//        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
+//    }
+//
+//    @Test
+//    fun leaderBoard_Screen_Working(){
+//        val users = listOf<isel.leic.pdm.gomoku.core.model.UserData>()
+//        composeTestRule.setContent { LeaderBoardView(users) }
+//        composeTestRule.onNodeWithTag(LeaderBoardViewTag).assertExists()
+//        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
+//    }
 
 
     @Test

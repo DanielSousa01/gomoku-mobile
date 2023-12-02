@@ -13,16 +13,19 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
+import isel.leic.pdm.gomoku.domain.home.RanksModel
 
 const val LeaderBoardViewTag = "Leaderboard View Tag"
 
 
 @Composable
 fun LeaderBoardView(
-    users: List<UserData>,
+    ownUserId: Int,
+    users: List<RanksModel>?,
     onRefresh: () -> Unit = {}
 ){
-    val ownUserInfo = users.firstOrNull { it.isUser }
+    val ownUserInfo = users.firstOrNull { user -> user.id == ownUserId }
 
     Column(
         modifier = Modifier
@@ -36,7 +39,7 @@ fun LeaderBoardView(
                     .fillMaxWidth(0.6f)
                     .padding(5.dp),
                 name = ownUserInfo.name,
-                trophies = ownUserInfo.score
+                trophies = ownUserInfo.points
             )
         }
         LeaderboardContainer(users = users, onRefresh = onRefresh)
@@ -47,6 +50,6 @@ fun LeaderBoardView(
 @Composable
 fun LeaderBoardPreview(){
    GomokuTheme {
-       LeaderBoardView(users = emptyList())
+       LeaderBoardView(1,users = emptyList())
    }
 }

@@ -24,9 +24,10 @@ import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.FormattedText
 import isel.leic.pdm.gomoku.core.ui.features.PullRefreshScreen
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.home.RanksModel
 
 @Composable
-fun LeaderboardContainer(users: List<UserData>, onRefresh: () -> Unit = {}) {
+fun LeaderboardContainer(users: List<RanksModel>, onRefresh: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxWidth(0.95f)

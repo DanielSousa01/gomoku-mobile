@@ -17,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
 import isel.leic.pdm.gomoku.domain.home.AboutModel
+import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView
 import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
@@ -27,8 +28,10 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 )
 @Composable
 fun HomeView(
-    viewModel: HomeViewModel,
+    ownUserId : Int,
+    leaderboard : LeaderboardModel,
     aboutInfo: AboutModel,
+    refreshLeaderboard: () -> Unit = {},
     onPlay: () -> Unit = {},
     onLogin : () -> Unit = {},
     onSettings: () -> Unit = {}
@@ -50,7 +53,7 @@ fun HomeView(
                 .consumeWindowInsets(it)
         ) { page ->
             when (page) {
-                0 -> LeaderBoardView(viewModel.users) { viewModel.refreshLeaderboard() }
+                0 -> LeaderBoardView(ownUserId,leaderboard.userRanks) { refreshLeaderboard() }
                 1 -> LandingView (
                     onPlay = onPlay,
                     onLogin = onLogin,
