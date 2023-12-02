@@ -19,12 +19,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import isel.leic.pdm.gomoku.domain.home.DevInfoModel
+import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 @Composable
 fun AboutContainer(
     modifier : Modifier = Modifier,
-    designers : List<String>,
+    appDevelopers : List<String>,
     programmers : List<DevInfoModel>,
     apiVersion : String
 ) {
@@ -43,11 +43,11 @@ fun AboutContainer(
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.CenterHorizontally)
     {
-        AboutSection("App Design", designers)
+        AboutSection("App Developers", appDevelopers)
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        AboutSection("API Development", programmers.map { it.name })
+        AboutSection("API Developers", programmers.map { it.name })
 
         Spacer(modifier = Modifier.height(20.dp))
 

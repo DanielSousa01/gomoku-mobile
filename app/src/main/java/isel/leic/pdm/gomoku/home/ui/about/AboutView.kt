@@ -14,8 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.domain.home.AboutModel
-import isel.leic.pdm.gomoku.domain.home.DevInfoModel
+import isel.leic.pdm.gomoku.domain.home.about.AboutModel
+import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 const val AboutViewTag = "About View Tag"
 @Composable
@@ -39,7 +39,7 @@ fun AboutView(
                 .fillMaxHeight(0.9f)
                 .fillMaxWidth(0.85f)
                 .weight(3.25f / 5f),
-            designers = AppConfig.DESIGNERS,
+            appDevelopers = AppConfig.DEVELOPERS,
             programmers = about.authors,
             apiVersion = about.version,
         )

@@ -1,18 +1,13 @@
 package isel.leic.pdm.gomoku.home
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppServices
 import isel.leic.pdm.gomoku.core.GomokuViewModel
-import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
-import isel.leic.pdm.gomoku.domain.home.AboutModel
 import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
-import isel.leic.pdm.gomoku.domain.home.RanksModel
+import isel.leic.pdm.gomoku.domain.home.about.AboutModel
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -29,29 +24,36 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
     val about: Flow<IOState<AboutModel?>> get() = _aboutFlow.asStateFlow()
     val leaderboard : Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
 
-    var users by mutableStateOf(emptyList<RanksModel>())
-
     fun fetchAbout() {
         if (_aboutFlow.value !is Idle)
             throw IllegalStateException("The view model is not in the idle state.")
 
         _aboutFlow.value = loading()
         viewModelScope.launch {
-            val aboutResult = runCatching { services.homeServices.getAbout() }
+            val aboutResult = runCatching { services.homeServices.fetchAbout() }
             _aboutFlow.value = loaded(aboutResult)
         }
     }
 
-    fun refreshLeaderboard() {
+    fun fetchLeaderboard() {
         viewModelScope.launch {
             val leaderboardResult = runCatching { services.homeServices.getLeaderboard() }
             _leaderboardFlow.value = loaded(leaderboardResult)
         }
     }
 
-    fun resetToIdle() {
-        if (_aboutFlow.value !is Loaded)
-            throw IllegalStateException("The view model is not in the idle state.")
-        _aboutFlow.value = idle()
+    fun resetToIdle(flowName: String) {
+        when (flowName) {
+            "about" -> {
+                if (_aboutFlow.value !is Loaded)
+                    throw IllegalStateException("The view model is not in the idle state.")
+                _aboutFlow.value = idle()
+            }
+            "leaderboard" -> {
+                if (_leaderboardFlow.value !is Loaded)
+                    throw IllegalStateException("The view model is not in the idle state.")
+                _leaderboardFlow.value = idle()
+            }
+        }
     }
 }

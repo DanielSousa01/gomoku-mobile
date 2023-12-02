@@ -1,5 +1,6 @@
 package isel.leic.pdm.gomoku.game.play.ui
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -131,6 +132,7 @@ fun ColumnScope.BoardGrid(
     }
 }
 
+@SuppressLint("UnrememberedMutableInteractionSource")
 @Composable
 private fun RowScope.BoardCell(
     row: Int,

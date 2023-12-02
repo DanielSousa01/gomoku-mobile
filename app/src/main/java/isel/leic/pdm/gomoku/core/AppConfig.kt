@@ -2,7 +2,8 @@ package isel.leic.pdm.gomoku.core
 
 object AppConfig {
     object Uris {
-        private const val NGROK_URI = "https://937e-2001-818-dd42-b100-c115-f94f-3798-d19a.ngrok-free.app"
+        private const val NGROK_URI =
+            "https://7107-2001-818-dd42-b100-b12a-5407-9e66-6cf0.ngrok-free.app"
         private const val BASE_URI = "$NGROK_URI/api"
 
         object Misc {
@@ -30,6 +31,6 @@ object AppConfig {
         }
 
     }
-    val DESIGNERS get() = listOf("Pedro Macedo", "Guilherme Ferreira")
+    val DEVELOPERS get() = listOf("Pedro Macedo", "Guilherme Ferreira", "Daniel Sousa")
 }
 

@@ -16,8 +16,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
-import isel.leic.pdm.gomoku.domain.home.AboutModel
+import isel.leic.pdm.gomoku.domain.IOState
+import isel.leic.pdm.gomoku.domain.Loaded
+import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
+import isel.leic.pdm.gomoku.domain.home.about.AboutModel
+import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView
 import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
@@ -29,8 +33,8 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 @Composable
 fun HomeView(
     ownUserId : Int,
-    leaderboard : LeaderboardModel,
-    aboutInfo: AboutModel,
+    aboutState: IOState<AboutModel?>,
+    leaderboardState : IOState<LeaderboardModel?>,
     refreshLeaderboard: () -> Unit = {},
     onPlay: () -> Unit = {},
     onLogin : () -> Unit = {},
@@ -53,14 +57,30 @@ fun HomeView(
                 .consumeWindowInsets(it)
         ) { page ->
             when (page) {
-                0 -> LeaderBoardView(ownUserId,leaderboard.userRanks) { refreshLeaderboard() }
+                0 -> {
+                    if (leaderboardState is Loaded) {
+                        val leaderboard =
+                            checkNotNull(leaderboardState.getOrNull()) { "The leaderboard is null." }
+                        LeaderBoardView(ownUserId, leaderboard.userRanks) { refreshLeaderboard() }
+                    } else {
+                        LeaderBoardView(ownUserId, emptyList()) { refreshLeaderboard() }
+                    }
+                }
                 1 -> LandingView (
                     onPlay = onPlay,
                     onLogin = onLogin,
                     onSettings =  onSettings
                 )
-                2 -> AboutView(about = aboutInfo)
+                2 -> {
+                    if (aboutState is Loaded) {
+                        val about = checkNotNull(aboutState.getOrNull()) { "The about info is null." }
+                        AboutView(about = about)
+                    } else {
+                        AboutView(about = AboutModel("1.0.0",
+                            listOf(DevInfoModel("Tubias", "tubias@gmail.com"))))
+                    }
                 }
             }
         }
     }
+}

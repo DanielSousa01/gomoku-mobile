@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.domain.home
+package isel.leic.pdm.gomoku.domain.home.about
 
 data class AboutModel (
     val version: String,
