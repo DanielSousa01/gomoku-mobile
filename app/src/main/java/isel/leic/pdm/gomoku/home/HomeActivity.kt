@@ -10,6 +10,7 @@ import isel.leic.pdm.gomoku.auth.AuthActivity
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.Loaded
+import isel.leic.pdm.gomoku.domain.Loading
 import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
 import isel.leic.pdm.gomoku.home.options.OptionsActivity
 import kotlinx.coroutines.flow.collectLatest
@@ -34,9 +35,13 @@ class HomeActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         Log.v(HomeTestTag, "Home Test Tag")
         
-        viewModel.getAboutHandler()
+        viewModel.fetchAbout()
         lifecycleScope.launch {
             viewModel.about.collectLatest {
+                if(it is Loading){
+
+                }
+
                 if (it is Loaded && it.value.isSuccess) {
                     val aboutInfo = checkNotNull(it.value.getOrNull()) { "About info is null" }
                     setContent{
@@ -53,8 +58,7 @@ class HomeActivity : AppActivity() {
                 }
             }
         }
-
-        }
+    }
 
     private fun navigateToGameSetup() {
         GameSetupActivity.navigate(this)

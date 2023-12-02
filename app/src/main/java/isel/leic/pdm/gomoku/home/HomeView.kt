@@ -49,8 +49,6 @@ fun HomeView(
                 .padding(it)
                 .consumeWindowInsets(it)
         ) { page ->
-
-
             when (page) {
                 0 -> LeaderBoardView(viewModel.users) { viewModel.refreshLeaderboard() }
                 1 -> LandingView (
@@ -61,6 +59,5 @@ fun HomeView(
                 2 -> AboutView(about = aboutInfo)
                 }
             }
-
         }
     }

@@ -12,7 +12,6 @@ const val AuthTestTag = "Auth Test Tag"
 
 class AuthActivity : AppActivity() {
 
-
     private val viewModel by buildViewModel (::AuthViewModel)
 
     companion object {

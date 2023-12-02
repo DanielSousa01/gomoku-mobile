@@ -9,12 +9,14 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/gomokulogo"
         android:label="@string/app_name"
+        android:screenOrientation="nosensor"
         android:roundIcon="@mipmap/gomokulogo_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Gomoku"
         tools:targetApi="31"
         >
         <activity
+            android:screenOrientation="locked"
             android:name=".home.options.OptionsActivity"
             android:exported="false"
             android:label="@string/title_activity_settings"

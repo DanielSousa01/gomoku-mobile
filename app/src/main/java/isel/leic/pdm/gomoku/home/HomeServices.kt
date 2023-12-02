@@ -22,6 +22,7 @@ class HomeServices(
         .url(AppConfig.Uris.Misc.ABOUT)
         .addHeader("accept", "application/json")
         .build()
+
     suspend fun getAbout(): AboutModel = suspendCoroutine {
             client.newCall(aboutRequest).enqueue(object : Callback {
                     override fun onFailure(call: Call, e: IOException) {
@@ -33,8 +34,10 @@ class HomeServices(
                         if (!response.isSuccessful || body == null)
                             it.resumeWithException(TODO())
                         else {
-                            val problemModelType = object : TypeToken<ProblemModel<AboutModel>>() {}.type
-                            val dto: ProblemModel<AboutModel> = gson.fromJson(body.string(), problemModelType)
+                            val problemModelType =
+                                object : TypeToken<ProblemModel<AboutModel>>() {}.type
+                            val dto: ProblemModel<AboutModel> =
+                                gson.fromJson(body.string(), problemModelType)
                             it.resumeWith(Result.success(dto.details))
                         }
                     }

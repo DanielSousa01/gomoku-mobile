@@ -4,8 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import isel.leic.pdm.gomoku.core.AppServices
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.model.UserData
@@ -29,7 +27,7 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
 
     var users by mutableStateOf(emptyList<UserData>())
 
-    fun getAboutHandler() {
+    fun fetchAbout() {
         if (_aboutFlow.value !is Idle)
             throw IllegalStateException("The view model is not in the idle state.")
 
