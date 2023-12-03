@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components
+package isel.leic.pdm.gomoku.core.ui.components.text
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.MaterialTheme

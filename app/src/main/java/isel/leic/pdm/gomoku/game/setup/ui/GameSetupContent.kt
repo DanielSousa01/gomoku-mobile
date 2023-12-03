@@ -20,9 +20,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.GameOption
-import isel.leic.pdm.gomoku.core.ui.components.CloseButton
+import isel.leic.pdm.gomoku.core.ui.components.buttons.CloseButton
 import isel.leic.pdm.gomoku.core.ui.components.ContainerHeader
-import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
+import isel.leic.pdm.gomoku.core.ui.components.buttons.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable

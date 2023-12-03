@@ -1,5 +1,6 @@
 package isel.leic.pdm.gomoku.home.ui.leaderboard
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.domain.home.RanksModel
+import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 
 const val LeaderBoardViewTag = "Leaderboard View Tag"
 
@@ -20,11 +21,10 @@ const val LeaderBoardViewTag = "Leaderboard View Tag"
 @Composable
 fun LeaderBoardView(
     ownUserId: Int,
-    users: List<RanksModel>,
-    onRefresh: () -> Unit = {}
+    users: List<RankModel>,
+    onRefresh: () -> Unit = {},
 ){
-    val ownUserInfo = users.firstOrNull { user -> user.id == ownUserId }
-
+    val ownUserInfo = users.firstOrNull { user -> user.userId == ownUserId }
     Column(
         modifier = Modifier
             .testTag(LeaderBoardViewTag)
@@ -32,15 +32,20 @@ fun LeaderBoardView(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (ownUserInfo != null) {
-            PlayerInfo(
-                modifier = Modifier
-                    .fillMaxWidth(0.6f)
-                    .padding(5.dp),
-                name = ownUserInfo.name,
-                trophies = ownUserInfo.points
-            )
+            Box(
+                modifier = Modifier.padding(5.dp).fillMaxWidth(),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                PlayerInfo(
+                    modifier = Modifier
+                        .fillMaxWidth(0.8f)
+                        .padding(5.dp),
+                    name = ownUserInfo.userName,
+                    trophies = ownUserInfo.score
+                )
+            }
         }
-        LeaderboardContainer(users = users, onRefresh = onRefresh)
+        LeaderboardContainer(users, onRefresh)
     }
 }
 
@@ -48,6 +53,9 @@ fun LeaderBoardView(
 @Composable
 fun LeaderBoardPreview(){
    GomokuTheme {
-       LeaderBoardView(1,users = emptyList())
+       LeaderBoardView(1,users = listOf(
+           RankModel(1,"João Carvalho", 3, 3, 1, 1, 1),
+           RankModel(2,"João Carvalho", 3, 3, 2, 1,2)
+       ))
    }
 }

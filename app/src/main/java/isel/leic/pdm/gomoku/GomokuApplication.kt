@@ -2,7 +2,7 @@ package isel.leic.pdm.gomoku
 
 import android.app.Application
 import com.google.gson.Gson
-import isel.leic.pdm.gomoku.core.AppServices
+import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.core.DependenciesContainer
 import okhttp3.OkHttpClient
 

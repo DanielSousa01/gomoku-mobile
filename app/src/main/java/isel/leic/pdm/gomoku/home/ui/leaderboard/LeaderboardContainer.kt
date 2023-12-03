@@ -20,13 +20,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.core.ui.components.FormattedText
+import isel.leic.pdm.gomoku.core.ui.components.text.FormattedText
 import isel.leic.pdm.gomoku.core.ui.features.PullRefreshScreen
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.domain.home.RanksModel
+import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 
 @Composable
-fun LeaderboardContainer(users: List<RanksModel>, onRefresh: () -> Unit = {}) {
+fun LeaderboardContainer(
+    users: List<RankModel>,
+    onRefresh: () -> Unit = {}
+) {
+
     Column(
         modifier = Modifier
             .fillMaxWidth(0.95f)

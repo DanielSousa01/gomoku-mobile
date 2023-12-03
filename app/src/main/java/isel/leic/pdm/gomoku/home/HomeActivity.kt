@@ -12,7 +12,6 @@ import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
-import isel.leic.pdm.gomoku.home.options.OptionsActivity
 
 
 const val HomeTestTag = "Home Test Tag"
@@ -33,9 +32,10 @@ class HomeActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         Log.v(HomeTestTag, "Home Test Tag")
 
+
         viewModel.fetchAbout()
         viewModel.fetchLeaderboard()
-        
+
         setContent{
             val aboutState by viewModel.about.collectAsState(initial = idle())
             val leaderboardState by viewModel.leaderboard.collectAsState(initial = idle())
@@ -44,7 +44,10 @@ class HomeActivity : AppActivity() {
                     ownUserId = 1,
                     aboutState = aboutState,
                     leaderboardState = leaderboardState,
-                    refreshLeaderboard = viewModel::fetchLeaderboard,
+                    refreshLeaderboard = {
+                        viewModel.resetToIdle("leaderboard")
+                        viewModel.fetchLeaderboard()
+                    },
                     onPlay = ::navigateToGameSetup,
                     onLogin = ::navigateToLogin,
                     onSettings = ::navigateToOptions
@@ -62,7 +65,7 @@ class HomeActivity : AppActivity() {
     }
 
     private fun navigateToOptions() {
-        OptionsActivity.navigate(this)
+        TODO()
     }
 
     private fun refreshLeaderboard(){

@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core
+package isel.leic.pdm.gomoku.core.services
 
 import com.google.gson.Gson
 import isel.leic.pdm.gomoku.game.play.BoardServices

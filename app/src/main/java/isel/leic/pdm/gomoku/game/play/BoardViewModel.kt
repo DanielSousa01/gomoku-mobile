@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import isel.leic.pdm.gomoku.core.AppServices
+import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.game.play.model.Piece
 import isel.leic.pdm.gomoku.game.setup.model.SetupInfo

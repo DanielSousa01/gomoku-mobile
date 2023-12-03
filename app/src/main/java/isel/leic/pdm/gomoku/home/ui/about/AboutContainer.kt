@@ -18,15 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import isel.leic.pdm.gomoku.core.AppConfig
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 @Composable
 fun AboutContainer(
     modifier : Modifier = Modifier,
-    appDevelopers : List<String>,
-    programmers : List<DevInfoModel>,
-    apiVersion : String
+    apiDevs : List<DevInfoModel>,
+    apiVersion : String,
 ) {
     Column(
         modifier
@@ -43,11 +45,13 @@ fun AboutContainer(
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.CenterHorizontally)
     {
-        AboutSection("App Developers", appDevelopers)
+        AboutSection("App Developers", AppConfig.APP_DEVS)
+
+        AboutBottomRow("2024", AppConfig.APP_VERSION)
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        AboutSection("API Developers", programmers.map { it.name })
+        AboutSection("API Developers", apiDevs)
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -55,15 +59,13 @@ fun AboutContainer(
     }
 }
 
-
-
-//@Preview
-//@Composable
-//fun AboutInfoPreview(){
-//    GomokuTheme {
-//        AboutContainer(
-//            designers = listOf("Pedro", "Daniel", "Guilherme"),
-//            programmers = listOf("Daniel", "Guilherme", "Pedro"),
-//            apiVersion = "V1.0.0" )
-//    }
-//}
+@Preview
+@Composable
+fun AboutContainerPreview() {
+    GomokuTheme {
+        AboutContainer(
+            apiDevs = AppConfig.APP_DEVS,
+            apiVersion = "1.0.0"
+        )
+    }
+}

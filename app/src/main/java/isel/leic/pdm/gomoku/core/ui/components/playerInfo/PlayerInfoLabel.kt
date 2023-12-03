@@ -30,12 +30,13 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
 internal fun PlayerInfoLabel(
+    modifier: Modifier = Modifier,
     isSelf: Boolean,
     name : String,
     trophies: Int
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(57.dp)
             .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(size = 30.dp))

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.GameOption
-import isel.leic.pdm.gomoku.core.ui.components.FormattedText
+import isel.leic.pdm.gomoku.core.ui.components.text.FormattedText
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable

@@ -17,8 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.core.ui.components.LabeledButton
-import isel.leic.pdm.gomoku.core.ui.components.TextButton
+import isel.leic.pdm.gomoku.core.ui.components.buttons.LabeledButton
+import isel.leic.pdm.gomoku.core.ui.components.text.TextButton
 
 @Composable
 internal fun AuthSection(

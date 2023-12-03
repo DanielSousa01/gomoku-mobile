@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components
+package isel.leic.pdm.gomoku.core.ui.components.buttons
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

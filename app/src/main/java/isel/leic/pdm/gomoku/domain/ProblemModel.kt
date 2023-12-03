@@ -1,3 +1,14 @@
 package isel.leic.pdm.gomoku.domain
 
-data class ProblemModel <T> (val details: T, val message: String)
+import java.net.URI
+
+data class ProblemModel(
+    val type: URI,
+    val title: String,
+    val status: Int,
+    val detail: String? = null,
+    val instance: URI? = null
+) : Throwable() {
+    override val message: String
+        get() = title
+}

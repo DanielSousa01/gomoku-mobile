@@ -1,11 +1,16 @@
 package isel.leic.pdm.gomoku.home.ui.about
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Mail
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,10 +27,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 
 @Composable
-fun AboutSection(title: String, devsNames: List<String>) {
+fun AboutSection(title: String, devsNames: List<DevInfoModel>) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -49,13 +55,27 @@ fun AboutSection(title: String, devsNames: List<String>) {
             contentDescription = "Horizontal line",
             contentScale = ContentScale.Crop
         )
-        devsNames.forEach{ name ->
-            Text(
-                modifier = Modifier.padding(2.dp),
-                text = name,
-                fontFamily = FontFamily(Font(R.font.fonts)),
-                fontSize = 26.sp, color = Color.White
-            )
+        devsNames.forEach{ devInfo ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(15.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    modifier = Modifier.padding(2.dp),
+                    text = devInfo.name,
+                    fontFamily = FontFamily(Font(R.font.fonts)),
+                    fontSize = 26.sp, color = Color.White
+                )
+                Icon(
+                    imageVector = Icons.Rounded.Mail,
+                    contentDescription = "Email",
+                    tint = Color.White,
+                    modifier = Modifier.clickable {
+                        TODO()
+                    }
+                )
+            }
         }
     }
 }
@@ -64,6 +84,10 @@ fun AboutSection(title: String, devsNames: List<String>) {
 @Composable
 fun AboutSectionPreview(){
     GomokuTheme {
-        AboutSection(title = "Test", devsNames = listOf("Pedro", "Daniel", "Guilherme") )
+        AboutSection(
+            title = "Test",
+            devsNames = listOf(DevInfoModel("João Silva", "")
+            )
+        )
     }
 }

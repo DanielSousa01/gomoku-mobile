@@ -7,10 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
-import isel.leic.pdm.gomoku.domain.home.RanksModel
+import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 
 @Composable
-fun LeaderboardContent(users : List<RanksModel>) {
+fun LeaderboardContent(users : List<RankModel>) {
     Column(
         modifier = Modifier.fillMaxWidth(0.9f),
         verticalArrangement = Arrangement.Top,
@@ -20,8 +20,8 @@ fun LeaderboardContent(users : List<RanksModel>) {
           PlayerInfo(
               modifier = Modifier
                   .fillMaxWidth(0.9f),
-              name = userData.name,
-              trophies = userData.points,
+              name = userData.userName,
+              trophies = userData.score,
           )
       }
     }

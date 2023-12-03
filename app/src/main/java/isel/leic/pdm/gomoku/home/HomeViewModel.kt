@@ -1,13 +1,13 @@
 package isel.leic.pdm.gomoku.home
 
 import androidx.lifecycle.viewModelScope
-import isel.leic.pdm.gomoku.core.AppServices
+import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
-import isel.leic.pdm.gomoku.domain.home.LeaderboardModel
 import isel.leic.pdm.gomoku.domain.home.about.AboutModel
+import isel.leic.pdm.gomoku.domain.home.leaderboard.LeaderboardModel
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -30,20 +30,25 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
 
         _aboutFlow.value = loading()
         viewModelScope.launch {
-            val aboutResult = runCatching { services.homeServices.fetchAbout() }
+            val aboutResult = runCatching { services.homeServices.getAbout() }
+
             _aboutFlow.value = loaded(aboutResult)
         }
     }
 
     fun fetchLeaderboard() {
+        if (_leaderboardFlow.value !is Idle)
+            throw IllegalStateException("The view model is not in the idle state.")
+
+        _leaderboardFlow.value = loading()
         viewModelScope.launch {
             val leaderboardResult = runCatching { services.homeServices.getLeaderboard() }
             _leaderboardFlow.value = loaded(leaderboardResult)
         }
     }
 
-    fun resetToIdle(flowName: String) {
-        when (flowName) {
+    fun resetToIdle(target: String) {
+        when (target) {
             "about" -> {
                 if (_aboutFlow.value !is Loaded)
                     throw IllegalStateException("The view model is not in the idle state.")

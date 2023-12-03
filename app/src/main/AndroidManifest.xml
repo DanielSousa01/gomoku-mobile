@@ -17,7 +17,7 @@
         >
         <activity
             android:screenOrientation="locked"
-            android:name=".home.options.OptionsActivity"
+            android:name=".home.ui.options.SettingsActivity"
             android:exported="false"
             android:label="@string/title_activity_settings"
             android:theme="@style/Theme.Gomoku"

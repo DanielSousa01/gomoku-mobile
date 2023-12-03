@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components
+package isel.leic.pdm.gomoku.core.ui.components.buttons
 
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.ui.components.text.FormattedText
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable

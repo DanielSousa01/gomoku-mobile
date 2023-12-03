@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.core.ui.components
+package isel.leic.pdm.gomoku.core.ui.components.text
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape

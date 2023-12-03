@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.home.options
+package isel.leic.pdm.gomoku.home.ui.options
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,7 +30,7 @@ import isel.leic.pdm.gomoku.core.ui.Utils
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
-fun OptionsView() {
+fun SettingsView() {
     var expanded by remember { mutableStateOf(false) }
 
     GomokuTheme {
@@ -88,5 +88,5 @@ fun OptionsView() {
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
 fun OptionsViewPreview() {
-    OptionsView()
+    SettingsView()
 }

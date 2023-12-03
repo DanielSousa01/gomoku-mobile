@@ -9,7 +9,7 @@ import isel.leic.pdm.gomoku.auth.ui.AuthView
 import isel.leic.pdm.gomoku.auth.ui.AuthViewTestTag
 import isel.leic.pdm.gomoku.home.HomeActivity
 import isel.leic.pdm.gomoku.home.HomeTestTag
-import isel.leic.pdm.gomoku.home.options.SettingsTag
+import isel.leic.pdm.gomoku.home.ui.options.SettingsTag
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.about.AboutViewTag
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView

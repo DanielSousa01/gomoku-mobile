@@ -3,6 +3,7 @@ package isel.leic.pdm.gomoku.core
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import isel.leic.pdm.gomoku.core.GomokuViewModel.Companion.viewModelInit
+import isel.leic.pdm.gomoku.core.services.AppServices
 
 open class AppActivity : ComponentActivity() {
 
