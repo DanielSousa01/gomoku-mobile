@@ -4,7 +4,7 @@ import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 object AppConfig {
     object Uris {
-        private const val BASE_URI = "https://6e44-79-168-58-205.ngrok.io"
+        private const val BASE_URI = "https://3759-194-210-190-160.ngrok-free.app"
         private const val API_URI = "$BASE_URI/api"
 
         object Misc {
@@ -33,11 +33,12 @@ object AppConfig {
 
     }
 
-    val APP_DEVS get() = listOf(
-        DevInfoModel("João Silva", ""),
-        DevInfoModel("João Silva", ""),
-        DevInfoModel("João Silva", ""),
-    )
+    val APP_DEVS
+        get() = listOf(
+            DevInfoModel("João Silva", ""),
+            DevInfoModel("João Silva", ""),
+            DevInfoModel("João Silva", ""),
+        )
     val APP_VERSION get() = "1.5.0"
 }
 

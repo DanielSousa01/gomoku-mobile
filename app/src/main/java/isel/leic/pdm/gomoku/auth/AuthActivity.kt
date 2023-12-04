@@ -12,14 +12,14 @@ const val AuthTestTag = "Auth Test Tag"
 
 class AuthActivity : AppActivity() {
 
-    private val viewModel by buildViewModel (::AuthViewModel)
+    private val viewModel by buildViewModel(::AuthViewModel)
 
     companion object {
         fun navigate(activity: ComponentActivity) {
             with(activity) {
                 val intent = Intent(this, AuthActivity::class.java)
                 startActivity(intent)
-                Log.v(AuthTestTag,"Activity started")
+                Log.v(AuthTestTag, "Activity started")
             }
         }
     }

@@ -31,7 +31,11 @@ import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 
 @Composable
-fun AboutSection(title: String, devsNames: List<DevInfoModel>) {
+fun AboutSection(
+    title: String,
+    devsNames: List<DevInfoModel>,
+    onSendEmail: (String) -> Unit = {}
+) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -55,7 +59,7 @@ fun AboutSection(title: String, devsNames: List<DevInfoModel>) {
             contentDescription = "Horizontal line",
             contentScale = ContentScale.Crop
         )
-        devsNames.forEach{ devInfo ->
+        devsNames.forEach { devInfo ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(15.dp, Alignment.CenterHorizontally),
@@ -72,7 +76,7 @@ fun AboutSection(title: String, devsNames: List<DevInfoModel>) {
                     contentDescription = "Email",
                     tint = Color.White,
                     modifier = Modifier.clickable {
-                        TODO()
+                        onSendEmail(devInfo.email)
                     }
                 )
             }
@@ -82,11 +86,12 @@ fun AboutSection(title: String, devsNames: List<DevInfoModel>) {
 
 @Preview
 @Composable
-fun AboutSectionPreview(){
+fun AboutSectionPreview() {
     GomokuTheme {
         AboutSection(
             title = "Test",
-            devsNames = listOf(DevInfoModel("João Silva", "")
+            devsNames = listOf(
+                DevInfoModel("João Silva", "")
             )
         )
     }

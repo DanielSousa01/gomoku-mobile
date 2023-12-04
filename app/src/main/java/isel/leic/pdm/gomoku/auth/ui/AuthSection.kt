@@ -58,7 +58,7 @@ internal fun AuthSection(
             modifier = Modifier
                 .fillMaxWidth(0.70f),
             enabled = username.isNotEmpty() && password.isNotEmpty() && (!isSignUp || password == passwordConfirmation),
-            onClick = { /* TODO */},
+            onClick = { /* TODO */ },
             buttonColors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.background,
                 disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.1f),

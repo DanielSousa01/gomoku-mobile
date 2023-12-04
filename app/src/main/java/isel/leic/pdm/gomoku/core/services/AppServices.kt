@@ -6,7 +6,7 @@ import isel.leic.pdm.gomoku.game.setup.GameSetupServices
 import isel.leic.pdm.gomoku.home.HomeServices
 import okhttp3.OkHttpClient
 
-open class AppServices(client: OkHttpClient,gson: Gson){
+open class AppServices(client: OkHttpClient, gson: Gson) {
 
     val boardServices = BoardServices(gson)
     val gameSetupServices = GameSetupServices(gson)

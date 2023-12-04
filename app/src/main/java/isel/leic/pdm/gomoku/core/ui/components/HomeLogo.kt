@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 
 @Composable
-fun HomeLogo(){
+fun HomeLogo() {
     Row(
         Modifier
             .fillMaxWidth()

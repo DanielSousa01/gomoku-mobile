@@ -66,14 +66,16 @@ fun SettingsView() {
                         DropdownMenuItem(
                             text = { Text(text = "Size = 15") },
                             enabled = Utils.UIConfig.board_size != 15,
-                            onClick = { Utils.UIConfig.board_size = 15
+                            onClick = {
+                                Utils.UIConfig.board_size = 15
                                 expanded = false
                             }
                         )
                         DropdownMenuItem(
                             text = { Text(text = "Size = 19") },
                             enabled = Utils.UIConfig.board_size != 19,
-                            onClick = { Utils.UIConfig.board_size = 19
+                            onClick = {
+                                Utils.UIConfig.board_size = 19
                                 expanded = false
                             }
                         )

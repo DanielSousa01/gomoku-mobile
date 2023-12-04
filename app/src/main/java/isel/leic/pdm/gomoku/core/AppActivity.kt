@@ -23,7 +23,7 @@ open class AppActivity : ComponentActivity() {
         crossinline constructor: (
             battleshipsService: AppServices,
         ) -> T
-    )  = viewModelInit {
+    ) = viewModelInit {
         constructor(dependenciesContainer.services)
     }
 

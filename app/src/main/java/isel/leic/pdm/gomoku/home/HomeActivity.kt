@@ -1,9 +1,12 @@
 package isel.leic.pdm.gomoku.home
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -15,6 +18,7 @@ import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
 
 
 const val HomeTestTag = "Home Test Tag"
+
 class HomeActivity : AppActivity() {
 
     private val viewModel by buildViewModel(::HomeViewModel)
@@ -32,11 +36,10 @@ class HomeActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         Log.v(HomeTestTag, "Home Test Tag")
 
-
         viewModel.fetchAbout()
         viewModel.fetchLeaderboard()
 
-        setContent{
+        setContent {
             val aboutState by viewModel.about.collectAsState(initial = idle())
             val leaderboardState by viewModel.leaderboard.collectAsState(initial = idle())
             GomokuTheme {
@@ -50,9 +53,29 @@ class HomeActivity : AppActivity() {
                     },
                     onPlay = ::navigateToGameSetup,
                     onLogin = ::navigateToLogin,
-                    onSettings = ::navigateToOptions
+                    onSettings = ::navigateToOptions,
+                    onSendEmail = ::onSendEmail
                 )
             }
+        }
+    }
+
+    private fun onSendEmail(email: String) {
+        try {
+            val intent = Intent(Intent.ACTION_SENDTO).apply {
+                data = Uri.parse("mailto:")
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
+            }
+
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Toast
+                .makeText(
+                    this,
+                    "There are no email clients installed.",
+                    Toast.LENGTH_LONG
+                )
+                .show()
         }
     }
 
@@ -68,7 +91,7 @@ class HomeActivity : AppActivity() {
         TODO()
     }
 
-    private fun refreshLeaderboard(){
+    private fun refreshLeaderboard() {
 
     }
 }

@@ -23,7 +23,7 @@ fun LeaderBoardView(
     ownUserId: Int,
     users: List<RankModel>,
     onRefresh: () -> Unit = {},
-){
+) {
     val ownUserInfo = users.firstOrNull { user -> user.userId == ownUserId }
     Column(
         modifier = Modifier
@@ -33,7 +33,9 @@ fun LeaderBoardView(
     ) {
         if (ownUserInfo != null) {
             Box(
-                modifier = Modifier.padding(5.dp).fillMaxWidth(),
+                modifier = Modifier
+                    .padding(5.dp)
+                    .fillMaxWidth(),
                 contentAlignment = Alignment.CenterStart
             ) {
                 PlayerInfo(
@@ -51,11 +53,13 @@ fun LeaderBoardView(
 
 @Preview
 @Composable
-fun LeaderBoardPreview(){
-   GomokuTheme {
-       LeaderBoardView(1,users = listOf(
-           RankModel(1,"João Carvalho", 3, 3, 1, 1, 1),
-           RankModel(2,"João Carvalho", 3, 3, 2, 1,2)
-       ))
-   }
+fun LeaderBoardPreview() {
+    GomokuTheme {
+        LeaderBoardView(
+            1, users = listOf(
+                RankModel(1, "João Carvalho", 3, 3, 1, 1, 1),
+                RankModel(2, "João Carvalho", 3, 3, 2, 1, 2)
+            )
+        )
+    }
 }

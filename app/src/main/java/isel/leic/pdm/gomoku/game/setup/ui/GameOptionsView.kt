@@ -30,53 +30,66 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Preview
 @Composable
-fun GameOptionsView(/* name : String */){
+fun GameOptionsView(/* name : String */) {
 
     GomokuTheme {
-        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally ){
+        Column(
+            Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
 
-            Box(modifier = Modifier
-                .border(
-                    width = 3.dp,
-                    color = Color(0xFFF49C2D),
-                    shape = RoundedCornerShape(size = 10.dp)
-                )
-                .fillMaxWidth(0.95f)
-                .fillMaxHeight(0.30f)
-                .background(color = Color(0xFFBA2D0B), RoundedCornerShape(10.dp)))
+            Box(
+                modifier = Modifier
+                    .border(
+                        width = 3.dp,
+                        color = Color(0xFFF49C2D),
+                        shape = RoundedCornerShape(size = 10.dp)
+                    )
+                    .fillMaxWidth(0.95f)
+                    .fillMaxHeight(0.30f)
+                    .background(color = Color(0xFFBA2D0B), RoundedCornerShape(10.dp))
+            )
             {
 
-                Column(verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally){
-                    Row(modifier = Modifier
-                        .fillMaxWidth(1f)
-                        .padding(vertical = 15.dp),
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth(1f)
+                            .padding(vertical = 15.dp),
                         horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically){
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
 
-                        Text(text = /*"$name" */ "Option Name",
+                        Text(
+                            text = /*"$name" */ "Option Name",
                             fontSize = 30.sp, fontFamily = FontFamily(Font(R.font.fonts)),
                             color = Color.White
                         )
                         Spacer(modifier = Modifier.fillMaxWidth(0.3f))
-                        Image(painter = painterResource(id = R.drawable.xclosebutton),
-                           contentDescription = "Board Options Close Button" )
+                        Image(
+                            painter = painterResource(id = R.drawable.xclosebutton),
+                            contentDescription = "Board Options Close Button"
+                        )
                     }
 
                     Spacer(modifier = Modifier.fillMaxHeight(0.1f))
 
-                    Box(modifier = Modifier
-                        .background(Color(0xFF3D3C3C), RoundedCornerShape(10.dp))
-                        .fillMaxWidth(0.92f)
-                        .fillMaxHeight(0.8f)){
+                    Box(
+                        modifier = Modifier
+                            .background(Color(0xFF3D3C3C), RoundedCornerShape(10.dp))
+                            .fillMaxWidth(0.92f)
+                            .fillMaxHeight(0.8f)
+                    ) {
                         Row(
                             Modifier
                                 .fillMaxSize(1f)
                                 .padding(horizontal = 15.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ){
+                        ) {
                             OptionContainer(name = "FRSTL")
                             OptionContainer(name = "RANJO")
                             OptionContainer(name = "CARO")
@@ -91,18 +104,19 @@ fun GameOptionsView(/* name : String */){
 }
 
 
-
 @Composable
-fun RowScope.OptionContainer(name : String){
+fun RowScope.OptionContainer(name: String) {
 
-    Box(modifier = Modifier
-        .background(Color(0xFFD9D9D9), RoundedCornerShape(10.dp))
-        .fillMaxWidth(0.28f)
-        .fillMaxHeight(0.7f)
-        .weight(1f),
+    Box(
+        modifier = Modifier
+            .background(Color(0xFFD9D9D9), RoundedCornerShape(10.dp))
+            .fillMaxWidth(0.28f)
+            .fillMaxHeight(0.7f)
+            .weight(1f),
         contentAlignment = Alignment.Center
-    ){
-        Text(text = name,
+    ) {
+        Text(
+            text = name,
             fontSize = 25.sp, fontFamily = FontFamily(Font(R.font.fonts)),
         )
     }

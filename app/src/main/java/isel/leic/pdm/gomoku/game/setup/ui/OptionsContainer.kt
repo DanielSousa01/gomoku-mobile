@@ -13,12 +13,12 @@ import isel.leic.pdm.gomoku.core.model.GameOption
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
-fun OptionsContainer(modifier: Modifier = Modifier, options: List<GameOption>){
+fun OptionsContainer(modifier: Modifier = Modifier, options: List<GameOption>) {
     LazyVerticalGrid(
         modifier = modifier,
         columns = GridCells.Adaptive(minSize = 128.dp),
         horizontalArrangement =
-            Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.Top)
     ) {
         items(options.size) { option ->
@@ -29,13 +29,15 @@ fun OptionsContainer(modifier: Modifier = Modifier, options: List<GameOption>){
 
 @Preview
 @Composable
-fun OptionsContainerPreview(){
-    GomokuTheme{
-        OptionsContainer(options = listOf(
-            GameOption("Option 1", listOf("1", "2", "3")),
-            GameOption("Option 2", listOf("1", "2", "3")),
-            GameOption("Option 3", listOf("1", "2", "3")),
-            GameOption("Option 4", listOf("1", "2", "3")),
-        ))
+fun OptionsContainerPreview() {
+    GomokuTheme {
+        OptionsContainer(
+            options = listOf(
+                GameOption("Option 1", listOf("1", "2", "3")),
+                GameOption("Option 2", listOf("1", "2", "3")),
+                GameOption("Option 3", listOf("1", "2", "3")),
+                GameOption("Option 4", listOf("1", "2", "3")),
+            )
+        )
     }
 }

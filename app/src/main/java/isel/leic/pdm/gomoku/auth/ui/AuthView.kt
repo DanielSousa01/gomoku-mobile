@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 const val AuthViewTestTag = "AuthViewTestTag"
+
 @Composable
 fun AuthView() {
     GomokuTheme {

@@ -32,7 +32,7 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 internal fun PlayerInfoLabel(
     modifier: Modifier = Modifier,
     isSelf: Boolean,
-    name : String,
+    name: String,
     trophies: Int
 ) {
     Row(
@@ -50,7 +50,9 @@ internal fun PlayerInfoLabel(
     )
     {
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 75.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 75.dp),
             verticalArrangement = Arrangement.Center
         )
         {

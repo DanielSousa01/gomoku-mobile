@@ -22,13 +22,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
+import isel.leic.pdm.gomoku.domain.home.about.AboutModel
 
 @Composable
 fun AboutContainer(
-    modifier : Modifier = Modifier,
-    apiDevs : List<DevInfoModel>,
-    apiVersion : String,
+    modifier: Modifier = Modifier,
+    about: AboutModel,
+    onSendEmail: (String) -> Unit = {}
 ) {
     Column(
         modifier
@@ -43,7 +43,8 @@ fun AboutContainer(
             .clip(RoundedCornerShape(size = 25.dp))
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.SpaceEvenly,
-        horizontalAlignment = Alignment.CenterHorizontally)
+        horizontalAlignment = Alignment.CenterHorizontally
+    )
     {
         AboutSection("App Developers", AppConfig.APP_DEVS)
 
@@ -51,11 +52,11 @@ fun AboutContainer(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        AboutSection("API Developers", apiDevs)
+        AboutSection("API Developers", about.authors, onSendEmail)
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        AboutBottomRow("2024", apiVersion)
+        AboutBottomRow("2024", about.version)
     }
 }
 
@@ -64,8 +65,10 @@ fun AboutContainer(
 fun AboutContainerPreview() {
     GomokuTheme {
         AboutContainer(
-            apiDevs = AppConfig.APP_DEVS,
-            apiVersion = "1.0.0"
+            about = AboutModel(
+                version = "1.0.0",
+                authors = AppConfig.APP_DEVS,
+            ),
         )
     }
 }

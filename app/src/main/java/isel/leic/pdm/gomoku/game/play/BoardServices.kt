@@ -6,7 +6,7 @@ import isel.leic.pdm.gomoku.game.setup.model.SetupInfo
 
 class BoardServices(gson: Gson) {
 
-    suspend fun fetchGameInfo(setupInfo: SetupInfo) : GameInfoDTO {
+    suspend fun fetchGameInfo(setupInfo: SetupInfo): GameInfoDTO {
         return GameInfoDTO(listOf(), true)
     }
 }

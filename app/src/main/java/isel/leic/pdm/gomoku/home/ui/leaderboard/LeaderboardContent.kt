@@ -10,19 +10,19 @@ import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 
 @Composable
-fun LeaderboardContent(users : List<RankModel>) {
+fun LeaderboardContent(users: List<RankModel>) {
     Column(
         modifier = Modifier.fillMaxWidth(0.9f),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
-    ){
-      users.forEach { userData ->
-          PlayerInfo(
-              modifier = Modifier
-                  .fillMaxWidth(0.9f),
-              name = userData.userName,
-              trophies = userData.score,
-          )
-      }
+    ) {
+        users.forEach { userData ->
+            PlayerInfo(
+                modifier = Modifier
+                    .fillMaxWidth(0.9f),
+                name = userData.userName,
+                trophies = userData.score,
+            )
+        }
     }
 }

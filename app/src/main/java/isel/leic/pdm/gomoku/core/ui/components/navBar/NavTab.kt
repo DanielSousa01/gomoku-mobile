@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun NavTab(
-    icon : Int,
+    icon: Int,
     index: Int,
     pages: List<String>,
     pagerState: PagerState,
@@ -26,7 +26,7 @@ internal fun NavTab(
     Tab(
         icon = {
             Icon(
-                modifier = Modifier.size(if(pagerState.currentPage == index) 50.dp else 30.dp),
+                modifier = Modifier.size(if (pagerState.currentPage == index) 50.dp else 30.dp),
                 painter = painterResource(id = icon),
                 contentDescription = pages[index],
                 tint = Color.Unspecified

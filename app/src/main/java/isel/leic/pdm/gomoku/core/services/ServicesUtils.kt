@@ -2,7 +2,6 @@ package isel.leic.pdm.gomoku.core.services
 
 import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
-import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.domain.HttpResponse
 import isel.leic.pdm.gomoku.domain.ProblemModel
 import okhttp3.Response
@@ -14,12 +13,12 @@ import kotlin.coroutines.Continuation
 // TODO: 2021-05-12 - I'm scared too - João Silva
 // TODO: 2021-05-12 - Don't worry, I'm here to help - João Silva
 // TODO: 2021-05-12 - I'm going to sleep, good luck - João Silva
-fun<T> Continuation<T?>.processResponse(
+fun <T> Continuation<T?>.processResponse(
     response: Response,
     gson: Gson,
     httpResponseType: Type,
     acceptEmptyResponse: Boolean = false
-){
+) {
     val body = response.body
 
     if (!response.isSuccessful) { // received error from server
@@ -41,11 +40,10 @@ fun<T> Continuation<T?>.processResponse(
 }
 
 
-
-/*private */fun<T> Continuation<T>.processJsonResponse(
-    gson : Gson,
-    body : ResponseBody,
-    error : Throwable = ServicesError.NoServerConnection
+/*private */fun <T> Continuation<T>.processJsonResponse(
+    gson: Gson,
+    body: ResponseBody,
+    error: Throwable = ServicesError.NoServerConnection
 ) {
     try {
         val dto = gson.fromJson(body.string(), ProblemModel::class.java)

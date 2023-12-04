@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 
 @Composable
-fun ColumnScope.GomokuLogo(modifier: Modifier = Modifier){
+fun ColumnScope.GomokuLogo(modifier: Modifier = Modifier) {
     Image(
         modifier = modifier
             .clip(CircleShape)

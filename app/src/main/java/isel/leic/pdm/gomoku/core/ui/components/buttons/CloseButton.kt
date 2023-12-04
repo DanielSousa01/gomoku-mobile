@@ -15,7 +15,9 @@ import isel.leic.pdm.gomoku.R
 @Composable
 fun CloseButton(modifier: Modifier = Modifier) {
     Row(
-        modifier.fillMaxWidth().padding(15.dp),
+        modifier
+            .fillMaxWidth()
+            .padding(15.dp),
         Arrangement.End,
         Alignment.CenterVertically
     ) {

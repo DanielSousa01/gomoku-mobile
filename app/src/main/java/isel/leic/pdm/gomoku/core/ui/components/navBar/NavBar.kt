@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
-enum class NavBarSelectedItem { Leaderboard, Main, About}
+enum class NavBarSelectedItem { Leaderboard, Main, About }
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -35,20 +35,21 @@ fun NavBar(
     val coroutineScope = rememberCoroutineScope()
 
     TabRow(
-        modifier = modifier.fillMaxWidth().border(3.dp, Color.Black),
+        modifier = modifier
+            .fillMaxWidth()
+            .border(3.dp, Color.Black),
         selectedTabIndex = pagerState.currentPage,
         containerColor = MaterialTheme.colorScheme.background
     ) {
-        icons.forEachIndexed{ idx, icon -> NavTab(icon, idx, pages, pagerState, coroutineScope) }
+        icons.forEachIndexed { idx, icon -> NavTab(icon, idx, pages, pagerState, coroutineScope) }
     }
 }
-
 
 
 @OptIn(ExperimentalFoundationApi::class)
 @Preview
 @Composable
-fun NavBarPreview(){
+fun NavBarPreview() {
     val pagerState = rememberPagerState(
         initialPage = 1,
         initialPageOffsetFraction = 0f

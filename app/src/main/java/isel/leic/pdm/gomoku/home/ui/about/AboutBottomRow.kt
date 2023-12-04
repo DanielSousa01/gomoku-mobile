@@ -20,13 +20,14 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 
 @Composable
-fun AboutBottomRow(year: String, version:String){
+fun AboutBottomRow(year: String, version: String) {
     Row(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically)
+        verticalAlignment = Alignment.CenterVertically
+    )
     {
         Text(
             modifier = Modifier
@@ -54,8 +55,8 @@ fun AboutBottomRow(year: String, version:String){
 
 @Preview
 @Composable
-fun AboutBottomRowPreview(){
+fun AboutBottomRowPreview() {
     GomokuTheme {
-        AboutBottomRow(year = "2024", version = "1.0.0" )
+        AboutBottomRow(year = "2024", version = "1.0.0")
     }
 }

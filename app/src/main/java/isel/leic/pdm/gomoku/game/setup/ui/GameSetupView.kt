@@ -14,9 +14,11 @@ import isel.leic.pdm.gomoku.core.model.GameOption
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
-fun GameSetupView(options : List<GameOption>) {
+fun GameSetupView(options: List<GameOption>) {
     Box(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         GameSetupContent(
@@ -30,13 +32,15 @@ fun GameSetupView(options : List<GameOption>) {
 
 @Preview
 @Composable
-fun GameSetupViewPreview(){
-    GomokuTheme{
-        GameSetupView(options = listOf(
-            GameOption("Option 1", listOf("1", "2", "3")),
-            GameOption("Option 2", listOf("1", "2", "3")),
-            GameOption("Option 3", listOf("1", "2", "3")),
-            GameOption("Option 4", listOf("1", "2", "3")),
-        ))
+fun GameSetupViewPreview() {
+    GomokuTheme {
+        GameSetupView(
+            options = listOf(
+                GameOption("Option 1", listOf("1", "2", "3")),
+                GameOption("Option 2", listOf("1", "2", "3")),
+                GameOption("Option 3", listOf("1", "2", "3")),
+                GameOption("Option 4", listOf("1", "2", "3")),
+            )
+        )
     }
 }

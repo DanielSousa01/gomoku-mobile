@@ -1,9 +1,5 @@
 package isel.leic.pdm.gomoku.core.ui
 
-import android.os.Build
-import android.view.WindowManager
-import androidx.annotation.RequiresApi
-import androidx.compose.ui.graphics.Color
 import isel.leic.pdm.gomoku.core.ui.theme.rankColors
 
 object Utils {

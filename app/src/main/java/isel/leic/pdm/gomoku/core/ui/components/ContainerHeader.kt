@@ -11,12 +11,12 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun ContainerHeader(
-    modifier : Modifier = Modifier,
-    text : String,
-    size : TextUnit = 30.sp,
+    modifier: Modifier = Modifier,
+    text: String,
+    size: TextUnit = 30.sp,
     family: FontFamily,
-    color : Color = Color.White
-){
+    color: Color = Color.White
+) {
     Row {
         Text(
             text = text,

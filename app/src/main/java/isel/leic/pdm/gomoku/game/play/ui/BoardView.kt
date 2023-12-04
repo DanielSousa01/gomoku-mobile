@@ -43,8 +43,8 @@ fun BoardView(
     isBlackTurn: Boolean,
     pieces: List<Piece>,
     selectedPiece: Piece?,
-    onSelectPiece : (Piece) -> Unit = {},
-    onPlay : () -> Unit = {}
+    onSelectPiece: (Piece) -> Unit = {},
+    onPlay: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -68,7 +68,7 @@ fun BoardView(
                 .background(color = Color(0xFFD9D9D9)),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
-        ){
+        ) {
             Button(onClick = onPlay) {
                 Text(text = "Play")
             }
@@ -100,11 +100,12 @@ fun ColumnScope.BoardGrid(
             modifier = Modifier.fillMaxSize(),
         ) {
             repeat(boardSize) { row ->
-                Row(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
                 ) {
-                    repeat(boardSize) {col ->
+                    repeat(boardSize) { col ->
                         // Get current cell image and rotation
                         val (currImage, currRotation) = getCurrCell(
                             row,
@@ -112,7 +113,8 @@ fun ColumnScope.BoardGrid(
                             cornerBoardCellImage,
                             tBoardCellImage,
                             boardCellImage,
-                            boardSize)
+                            boardSize
+                        )
                         // Draw cell
                         BoardCell(
                             row = row,
@@ -137,14 +139,14 @@ fun ColumnScope.BoardGrid(
 private fun RowScope.BoardCell(
     row: Int,
     col: Int,
-    imagePainter : Painter,
-    imageRotation : Float,
+    imagePainter: Painter,
+    imageRotation: Float,
     pointerImage: Painter,
     isBlackTurn: Boolean,
     selectPiece: (Piece) -> Unit,
     isPieceSelected: (Piece) -> Boolean,
     getPieceColor: (Int, Int) -> Boolean?
-){
+) {
     val pieceColor = getPieceColor(row, col)
     Box(Modifier
         .clickable(
@@ -173,6 +175,7 @@ private fun RowScope.BoardCell(
                     )
                 }
             }
+
             pieceColor != null -> {
                 DrawPiece(50, isBlack = pieceColor)
             }
@@ -192,27 +195,29 @@ private fun getCurrCell(
     val isCorner = row % (boardSize - 1) == 0 && col % (boardSize - 1) == 0
     val isT = row % (boardSize - 1) == 0 || col % (boardSize - 1) == 0
 
-    val currCell : Painter = when{
+    val currCell: Painter = when {
         isCorner -> cornerBoardCell
-        isT-> tBoardCell
+        isT -> tBoardCell
         else -> boardCellImage
     }
 
-    val currRotation : Float = when{
-        isCorner -> when{
+    val currRotation: Float = when {
+        isCorner -> when {
             row == 0 && col == 0 -> 0f
             row == 0 && col == boardSize - 1 -> 90f
             row == boardSize - 1 && col == 0 -> 270f
             row == boardSize - 1 && col == boardSize - 1 -> 180f
             else -> 0f
         }
-        isT -> when{
+
+        isT -> when {
             row == 0 -> 0f
             col == boardSize - 1 -> 90f
             row == boardSize - 1 -> 180f
             col == 0 -> 270f
             else -> 0f
         }
+
         else -> 0f
     }
 
@@ -221,9 +226,11 @@ private fun getCurrCell(
 
 
 @Composable
-fun DrawPiece(pieceSize : Int, isBlack : Boolean){
-    Box(modifier = Modifier
-        .background(color = if (isBlack) Color.Black else Color.White, shape = CircleShape)
-        .size(pieceSize.dp)){}
+fun DrawPiece(pieceSize: Int, isBlack: Boolean) {
+    Box(
+        modifier = Modifier
+            .background(color = if (isBlack) Color.Black else Color.White, shape = CircleShape)
+            .size(pieceSize.dp)
+    ) {}
 }
 

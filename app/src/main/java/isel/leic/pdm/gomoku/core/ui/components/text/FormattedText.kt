@@ -14,13 +14,13 @@ import isel.leic.pdm.gomoku.R
 
 @Composable
 fun FormattedText(
-    modifier : Modifier = Modifier,
-    text : String = "",
-    fontSize : TextUnit = 30.sp,
+    modifier: Modifier = Modifier,
+    text: String = "",
+    fontSize: TextUnit = 30.sp,
     family: FontFamily = FontFamily(Font(R.font.fonts)),
-    fontWeight : FontWeight = FontWeight(400),
-    color : Color = Color.White
-){
+    fontWeight: FontWeight = FontWeight(400),
+    color: Color = Color.White
+) {
     Text(
         text,
         modifier,

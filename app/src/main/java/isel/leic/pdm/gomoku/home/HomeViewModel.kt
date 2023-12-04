@@ -1,8 +1,8 @@
 package isel.leic.pdm.gomoku.home
 
 import androidx.lifecycle.viewModelScope
-import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.core.GomokuViewModel
+import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
@@ -19,10 +19,11 @@ import kotlinx.coroutines.launch
 class HomeViewModel(private val services: AppServices) : GomokuViewModel(services) {
 
     private val _aboutFlow: MutableStateFlow<IOState<AboutModel?>> = MutableStateFlow(idle())
-    private val _leaderboardFlow: MutableStateFlow<IOState<LeaderboardModel?>> = MutableStateFlow(idle())
+    private val _leaderboardFlow: MutableStateFlow<IOState<LeaderboardModel?>> =
+        MutableStateFlow(idle())
 
     val about: Flow<IOState<AboutModel?>> get() = _aboutFlow.asStateFlow()
-    val leaderboard : Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
+    val leaderboard: Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
 
     fun fetchAbout() {
         if (_aboutFlow.value !is Idle)
@@ -54,6 +55,7 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
                     throw IllegalStateException("The view model is not in the idle state.")
                 _aboutFlow.value = idle()
             }
+
             "leaderboard" -> {
                 if (_leaderboardFlow.value !is Loaded)
                     throw IllegalStateException("The view model is not in the idle state.")

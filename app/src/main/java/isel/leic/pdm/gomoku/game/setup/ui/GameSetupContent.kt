@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.model.GameOption
-import isel.leic.pdm.gomoku.core.ui.components.buttons.CloseButton
 import isel.leic.pdm.gomoku.core.ui.components.ContainerHeader
+import isel.leic.pdm.gomoku.core.ui.components.buttons.CloseButton
 import isel.leic.pdm.gomoku.core.ui.components.buttons.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
@@ -38,10 +38,10 @@ fun GameSetupContent(modifier: Modifier = Modifier, options: List<GameOption>) {
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CloseButton(modifier = Modifier.weight(0.25f/7f))
+        CloseButton(modifier = Modifier.weight(0.25f / 7f))
 
         ContainerHeader(
-            modifier = Modifier.weight(1/7f),
+            modifier = Modifier.weight(1 / 7f),
             text = "Session Setup",
             size = 40.sp,
             family = FontFamily(Font(R.font.fonts))
@@ -50,16 +50,16 @@ fun GameSetupContent(modifier: Modifier = Modifier, options: List<GameOption>) {
         OptionsContainer(
             modifier = Modifier
                 .fillMaxWidth(0.8f)
-                .weight(1/7f),
+                .weight(1 / 7f),
             options = options
         )
 
         LabeledButton(
             modifier = Modifier
                 .fillMaxWidth(0.8f)
-                .weight(0.25f/7f)
+                .weight(0.25f / 7f)
                 .padding(30.dp),
-            text = "Play" ,
+            text = "Play",
             family = FontFamily(Font(R.font.fonts)),
             fontSize = 30.sp,
             textColor = Color.White,
@@ -75,11 +75,13 @@ fun GameSetupContent(modifier: Modifier = Modifier, options: List<GameOption>) {
 @Composable
 fun GameSetupContentPreview() {
     GomokuTheme {
-        GameSetupContent(options = listOf(
-            GameOption("Option 1", listOf("1", "2", "3")),
-            GameOption("Option 2", listOf("1", "2", "3")),
-            GameOption("Option 3", listOf("1", "2", "3")),
-            GameOption("Option 4", listOf("1", "2", "3")),
-        ))
+        GameSetupContent(
+            options = listOf(
+                GameOption("Option 1", listOf("1", "2", "3")),
+                GameOption("Option 2", listOf("1", "2", "3")),
+                GameOption("Option 3", listOf("1", "2", "3")),
+                GameOption("Option 4", listOf("1", "2", "3")),
+            )
+        )
     }
 }

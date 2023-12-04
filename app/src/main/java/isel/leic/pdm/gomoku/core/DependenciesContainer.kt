@@ -5,7 +5,7 @@ import isel.leic.pdm.gomoku.core.services.AppServices
 import okhttp3.OkHttpClient
 
 interface DependenciesContainer {
-    val gson : Gson
-    val client : OkHttpClient
+    val gson: Gson
+    val client: OkHttpClient
     val services: AppServices
 }

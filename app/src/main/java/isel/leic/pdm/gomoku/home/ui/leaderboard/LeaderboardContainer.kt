@@ -71,7 +71,6 @@ fun LeaderboardContainer(
 }
 
 
-
 @Preview
 @Composable
 private fun LeaderboardContainerPreview() {

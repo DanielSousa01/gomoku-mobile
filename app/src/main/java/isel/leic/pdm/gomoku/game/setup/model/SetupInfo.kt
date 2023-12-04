@@ -4,6 +4,7 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class SetupInfo(val id : Int, val playerA : String, val playerB : String,
-    val boardSize: Int,) : Parcelable {
-}
+data class SetupInfo(
+    val id: Int, val playerA: String, val playerB: String,
+    val boardSize: Int,
+) : Parcelable

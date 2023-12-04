@@ -16,7 +16,7 @@ import isel.leic.pdm.gomoku.core.ui.Utils
 
 
 @Composable
-internal fun ImagePlaceholder(profileImg: Int, rank : Int = 1) {
+internal fun ImagePlaceholder(profileImg: Int, rank: Int = 1) {
     Box(
         modifier = Modifier
             .size(73.dp)

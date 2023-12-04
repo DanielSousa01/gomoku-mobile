@@ -3,7 +3,7 @@ package isel.leic.pdm.gomoku.game.setup
 import com.google.gson.Gson
 import isel.leic.pdm.gomoku.core.model.GameOption
 
-class GameSetupServices(gson : Gson) {
+class GameSetupServices(gson: Gson) {
 
     fun fetchGameOptions(): List<GameOption> {
         return listOf(

@@ -12,14 +12,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.home.about.AboutModel
-import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 const val AboutViewTag = "About View Tag"
+
 @Composable
 fun AboutView(
     about: AboutModel,
+    onSendEmail: (String) -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -31,19 +33,20 @@ fun AboutView(
 
         GomokuLogo()
 
-//      TODO: add email redirect
         AboutContainer(
             modifier = Modifier
                 .fillMaxHeight(0.9f)
                 .fillMaxWidth(0.85f)
                 .weight(3.25f / 5f),
-            apiDevs = about.authors,
-            apiVersion = about.version
+            about = about,
+            onSendEmail = onSendEmail
         )
 
-        Spacer(modifier = Modifier
-            .fillMaxHeight()
-            .weight(0.15f / 5f))
+        Spacer(
+            modifier = Modifier
+                .fillMaxHeight()
+                .weight(0.15f / 5f)
+        )
     }
 }
 
@@ -54,7 +57,7 @@ fun AboutViewPreview() {
         AboutView(
             about = AboutModel(
                 version = "1.0.0",
-                authors = listOf(DevInfoModel("João Silva", "")),
+                authors = AppConfig.APP_DEVS,
             )
         )
     }

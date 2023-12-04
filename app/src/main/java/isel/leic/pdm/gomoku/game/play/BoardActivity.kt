@@ -32,7 +32,6 @@ class BoardActivity : AppActivity() {
             intent.getParcelableExtra(SETUP_INFO_EXTRA)
 
 
-
     @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,16 +39,14 @@ class BoardActivity : AppActivity() {
             viewModel.fetchGameInfo(it)
             setContent {
 
-               /* BoardView(
+                /* BoardView(
 
-                )*/
+                 )*/
             }
         }
 
     }
 }
-
-
 
 
 private const val SETUP_INFO_EXTRA = "SETUP_INFO_EXTRA"

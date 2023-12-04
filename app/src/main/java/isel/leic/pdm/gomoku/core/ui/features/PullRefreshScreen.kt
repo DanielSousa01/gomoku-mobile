@@ -27,10 +27,10 @@ import kotlinx.coroutines.flow.asStateFlow
 @Composable
 fun PullRefreshScreen(
     modifier: Modifier = Modifier,
-    onRefresh : () -> Unit = {},
+    onRefresh: () -> Unit = {},
     contentAlignment: Alignment = Alignment.Center,
-    content : @Composable () -> Unit
-){
+    content: @Composable () -> Unit
+) {
     val isRefreshing: StateFlow<Boolean> = MutableStateFlow(false).asStateFlow()
 
     val refreshing by isRefreshing.collectAsStateWithLifecycle()
@@ -41,7 +41,7 @@ fun PullRefreshScreen(
         modifier
             .fillMaxSize()
             .pullRefresh(pullRefreshState)
-           .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberScrollState()),
         contentAlignment = contentAlignment
     ) {
         content()
@@ -55,7 +55,7 @@ fun PullRefreshScreen(
 
 @Preview
 @Composable
-fun PullRefreshPreview(){
+fun PullRefreshPreview() {
     GomokuTheme {
         PullRefreshScreen(onRefresh = {}) {
             Box(

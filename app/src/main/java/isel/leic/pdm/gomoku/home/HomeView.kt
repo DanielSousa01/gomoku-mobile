@@ -41,10 +41,11 @@ fun HomeView(
     refreshLeaderboard: () -> Unit = {},
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
-    onSettings: () -> Unit = {}
+    onSettings: () -> Unit = {},
+    onSendEmail: (String) -> Unit = {}
 ) {
     val pagerState =
-        rememberPagerState(initialPage = 1, initialPageOffsetFraction = 0f, pageCount = {3})
+        rememberPagerState(initialPage = 1, initialPageOffsetFraction = 0f, pageCount = { 3 })
 
     Scaffold(modifier = Modifier.fillMaxSize(), bottomBar = { NavBar(pagerState = pagerState) }) {
         Image(
@@ -71,46 +72,51 @@ fun HomeView(
                             LeaderBoardView(ownUserId, leaderboard.ranks) { refreshLeaderboard() }
                         }
 
-                        leaderboardState.value.onFailure{
+                        leaderboardState.value.onFailure {
                             Log.e("HomeView", "Error loading leaderboard")
                             LeaderBoardView(ownUserId = -1, users = emptyList()) {
                                 refreshLeaderboard()
                             }
                         }
                         //resetToIdle("leaderboard")
-                    } else { LandingView(
-                        onPlay = onPlay,
-                        onLogin = onLogin,
-                        onSettings =  onSettings
-                    )
+                    } else {
+                        LandingView(
+                            onPlay = onPlay,
+                            onLogin = onLogin,
+                            onSettings = onSettings
+                        )
                     }
                 }
-                1 -> LandingView (
+
+                1 -> LandingView(
                     onPlay = onPlay,
                     onLogin = onLogin,
-                    onSettings =  onSettings
+                    onSettings = onSettings
                 )
+
                 2 -> {
                     if (aboutState is Loaded) {
-                        
+
                         aboutState.value.onSuccess {
                             Log.i("HomeView", "Success loading about")
-                            val about = checkNotNull(aboutState.getOrNull()) { "The about info is null." }
-                            AboutView(about = about)
-
+                            val about =
+                                checkNotNull(aboutState.getOrNull()) { "The about info is null." }
+                            AboutView(about = about, onSendEmail = onSendEmail)
                         }
-                        
+
                         aboutState.value.onFailure {
                             Log.e("HomeView", "Error loading about")
-                            AboutView(about = AboutModel("1.0.0", emptyList()))
+                            AboutView(about = AboutModel("0.0.0", emptyList()))
                         }
                         resetToIdle("about")
-                    } else { LoadingScreen() }
+                    } else {
+                        LoadingScreen()
+                    }
                 }
             }
         }
     }
-    if (leaderboardState is Loaded){
+    if (leaderboardState is Loaded) {
         leaderboardState.value.onFailure {
             AppErrorScreen()
         }

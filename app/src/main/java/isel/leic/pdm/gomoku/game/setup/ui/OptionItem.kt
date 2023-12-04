@@ -24,7 +24,7 @@ import isel.leic.pdm.gomoku.core.ui.components.text.FormattedText
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
-fun OptionItem( modifier: Modifier = Modifier, option : GameOption, image : Int){
+fun OptionItem(modifier: Modifier = Modifier, option: GameOption, image: Int) {
     Box(
         modifier = modifier.clip(RoundedCornerShape(size = 10.dp)),
         contentAlignment = Alignment.Center
@@ -54,10 +54,11 @@ fun OptionItem( modifier: Modifier = Modifier, option : GameOption, image : Int)
 
 @Preview
 @Composable
-fun OptionItemPreview(){
+fun OptionItemPreview() {
     GomokuTheme {
         OptionItem(
             option = GameOption("Option 1", listOf("1", "2", "3")),
-            image = R.drawable.cog)
+            image = R.drawable.cog
+        )
     }
 }

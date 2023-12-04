@@ -8,19 +8,17 @@ import isel.leic.pdm.gomoku.auth.ui.AuthViewTestTag
 import org.junit.Rule
 import org.junit.Test
 
-class AuthScreenTests{
+class AuthScreenTests {
 
     @get:Rule
     val composeTestRule = createComposeRule()
 
     @Test
-    fun screen_view_working(){
+    fun screen_view_working() {
         composeTestRule.setContent { AuthView() }
         composeTestRule.onNodeWithTag(AuthViewTestTag).assertExists()
         composeTestRule.onNodeWithTag(AuthTestTag).assertDoesNotExist()
     }
-
-
 
 
 }

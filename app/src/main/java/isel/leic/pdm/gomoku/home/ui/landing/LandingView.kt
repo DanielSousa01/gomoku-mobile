@@ -30,18 +30,22 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 const val LandingViewTag = "Landing View Tag"
 
 const val ToLoginButtonTag = "To Login Button"
+
 @Composable
 fun LandingView(
     userData: UserData? = null,
-    onPlay : () -> Unit = {},
-    onLogin : () -> Unit = {},
-    onSettings : () -> Unit = {}
+    onPlay: () -> Unit = {},
+    onLogin: () -> Unit = {},
+    onSettings: () -> Unit = {}
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(5.dp).testTag(LandingViewTag),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(5.dp)
+            .testTag(LandingViewTag),
         verticalArrangement = Arrangement.spacedBy(100.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
-    ){
+    ) {
         LandingTopBar(userData, onSettings)
 
         HomeLogo()
@@ -56,13 +60,13 @@ fun LandingView(
                     spotColor = Color(0x40000000), ambientColor = Color(0x40000000)
                 )
                 .testTag(ToLoginButtonTag),
-            text = if(userData != null) "PLAY" else "LOGIN",
+            text = if (userData != null) "PLAY" else "LOGIN",
             fontSize = 50.sp,
             family = FontFamily(Font(R.font.fonts)),
             fontWeight = FontWeight(400),
             textColor = Color(0xFFFCF3F3),
             buttonColors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA2D0B)),
-            onClick = if(userData != null) onPlay else onLogin
+            onClick = if (userData != null) onPlay else onLogin
         )
     }
 }

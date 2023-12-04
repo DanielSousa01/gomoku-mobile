@@ -19,6 +19,7 @@ import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 const val SettingsButtonTag = "Settings Button Test Tag"
+
 @Composable
 internal fun LandingTopBar(
     userData: UserData? = null,

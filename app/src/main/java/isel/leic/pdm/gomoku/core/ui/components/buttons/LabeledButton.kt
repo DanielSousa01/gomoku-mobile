@@ -20,13 +20,14 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 fun LabeledButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    text : String = "",
-    fontSize : TextUnit = 50.sp,
+    text: String = "",
+    fontSize: TextUnit = 50.sp,
     family: FontFamily = FontFamily(Font(R.font.fonts)),
     fontWeight: FontWeight = FontWeight(400),
-    textColor : Color = Color.White,
+    textColor: Color = Color.White,
     buttonColors: ButtonColors = ButtonDefaults.buttonColors(),
-    onClick : () -> Unit){
+    onClick: () -> Unit
+) {
     Button(
         modifier = modifier,
         enabled = enabled,
