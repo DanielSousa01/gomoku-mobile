@@ -22,29 +22,27 @@ const val AuthViewTestTag = "AuthViewTestTag"
 
 @Composable
 fun AuthView() {
-    GomokuTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            var username by remember { mutableStateOf("") }
-            var password by remember { mutableStateOf("") }
-            var passwordConfirmation by remember { mutableStateOf("") }
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        var username by remember { mutableStateOf("") }
+        var password by remember { mutableStateOf("") }
+        var passwordConfirmation by remember { mutableStateOf("") }
 
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
-                    .testTag(AuthViewTestTag),
-                verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                AuthContainer(
-                    username = username,
-                    password = password,
-                    passwordConfirmation = passwordConfirmation,
-                    setUsername = { username = it },
-                    setPassword = { password = it },
-                    setPasswordConfirmation = { passwordConfirmation = it }
-                )
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .testTag(AuthViewTestTag),
+            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            AuthContainer(
+                username = username,
+                password = password,
+                passwordConfirmation = passwordConfirmation,
+                setUsername = { username = it },
+                setPassword = { password = it },
+                setPasswordConfirmation = { passwordConfirmation = it }
+            )
         }
     }
 }
@@ -52,5 +50,7 @@ fun AuthView() {
 @Composable
 @Preview(showBackground = true, showSystemUi = false)
 fun AuthViewPreview() {
-    AuthView()
+    GomokuTheme {
+        AuthView()
+    }
 }

@@ -32,7 +32,6 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
         _aboutFlow.value = loading()
         viewModelScope.launch {
             val aboutResult = runCatching { services.homeServices.getAbout() }
-
             _aboutFlow.value = loaded(aboutResult)
         }
     }

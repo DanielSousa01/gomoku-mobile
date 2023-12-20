@@ -4,7 +4,8 @@ import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
 
 object AppConfig {
     object Uris {
-        private const val BASE_URI = "https://3759-194-210-190-160.ngrok-free.app"
+        private const val BASE_URI =
+            "https://2335-2001-818-dd42-b100-a5f1-a88e-a0a9-3324.ngrok-free.app"
         private const val API_URI = "$BASE_URI/api"
 
         object Misc {
@@ -31,7 +32,9 @@ object AppConfig {
             const val PLAY_MOVE = "$GAME_PREFIX/{id}/move"
         }
 
+        fun String.setId(id: Int) = replace("{id}", id.toString())
     }
+
 
     val APP_DEVS
         get() = listOf(
@@ -39,6 +42,6 @@ object AppConfig {
             DevInfoModel("João Silva", ""),
             DevInfoModel("João Silva", ""),
         )
-    val APP_VERSION get() = "1.5.0"
+    val APP_VERSION get() = "1.0.0"
 }
 

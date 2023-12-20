@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import isel.leic.pdm.gomoku.auth.ui.AuthView
 import isel.leic.pdm.gomoku.core.AppActivity
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 const val AuthTestTag = "Auth Test Tag"
 
@@ -28,7 +29,9 @@ class AuthActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            AuthView()
+            GomokuTheme {
+                AuthView()
+            }
         }
     }
 }
