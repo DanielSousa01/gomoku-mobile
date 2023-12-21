@@ -10,9 +10,11 @@ import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.auth.AuthActivity
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
 
@@ -36,19 +38,23 @@ class HomeActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         Log.v(HomeTestTag, "Home Test Tag")
 
-        viewModel.fetchAbout()
-        viewModel.fetchLeaderboard()
-
         setContent {
-            val aboutState by viewModel.about.collectAsState(initial = idle())
-            val leaderboardState by viewModel.leaderboard.collectAsState(initial = idle())
+            val aboutState by viewModel.about.collectAsStateWithLifecycle(idle())
+            val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
             GomokuTheme {
+                // Launch an effect for fetching the user info
                 HomeView(
                     ownUserId = 1,
                     aboutState = aboutState,
+                    fetchAbout = {
+                        if(aboutState !is Idle)
+                            viewModel.resetToIdle("about")
+                        viewModel.fetchAbout()
+                    },
                     leaderboardState = leaderboardState,
-                    refreshLeaderboard = {
-                        viewModel.resetToIdle("leaderboard")
+                    fetchLeaderboard = {
+                        if(leaderboardState !is Idle)
+                            viewModel.resetToIdle("leaderboard")
                         viewModel.fetchLeaderboard()
                     },
                     onPlay = ::navigateToGameSetup,

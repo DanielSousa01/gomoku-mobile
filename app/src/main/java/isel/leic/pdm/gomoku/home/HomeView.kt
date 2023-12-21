@@ -2,7 +2,6 @@
 
 package isel.leic.pdm.gomoku.home
 
-import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -12,15 +11,15 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import isel.leic.pdm.gomoku.R
+import isel.leic.pdm.gomoku.core.ui.UiUtils
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
-import isel.leic.pdm.gomoku.core.ui.features.AppErrorScreen
 import isel.leic.pdm.gomoku.core.ui.features.LoadingScreen
 import isel.leic.pdm.gomoku.domain.IOState
-import isel.leic.pdm.gomoku.domain.Loaded
 import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.home.about.AboutModel
 import isel.leic.pdm.gomoku.domain.home.leaderboard.LeaderboardModel
@@ -36,18 +35,22 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 fun HomeView(
     ownUserId: Int,
     aboutState: IOState<AboutModel?>,
+    fetchAbout : () -> Unit = {},
+    fetchLeaderboard : () -> Unit = {},
     leaderboardState: IOState<LeaderboardModel?>,
     resetToIdle: (target: String) -> Unit = {},
-    refreshLeaderboard: () -> Unit = {},
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
     onSettings: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
     val pagerState =
-        rememberPagerState(initialPage = 1, initialPageOffsetFraction = 0f, pageCount = { 3 })
-
-    Scaffold(modifier = Modifier.fillMaxSize(), bottomBar = { NavBar(pagerState = pagerState) }) {
+        rememberPagerState(
+            initialPage = 1,
+            initialPageOffsetFraction = 0f,
+            pageCount = { 3 }
+        )
+    Scaffold(modifier = Modifier.fillMaxSize(), bottomBar = { NavBar(pagerState = pagerState) }) { it ->
         Image(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(id = R.drawable.menu_board_background),
@@ -62,31 +65,21 @@ fun HomeView(
                 .consumeWindowInsets(it)
         ) { page ->
             when (page) {
-                0 -> {
-                    if (leaderboardState is Loaded) {
-
-                        leaderboardState.value.onSuccess {
-                            val leaderboard = checkNotNull(leaderboardState.getOrNull()) {
-                                "The leaderboard is null."
-                            }
-                            LeaderBoardView(ownUserId, leaderboard.ranks) { refreshLeaderboard() }
+                0 -> UiUtils.handleLoadedState(
+                    state = leaderboardState,
+                    onLoaded = {
+                        val leaderboard = checkNotNull(leaderboardState.getOrNull()) {
+                            "The leaderboard is null."
                         }
+                        LeaderBoardView(ownUserId, leaderboard.ranks) { fetchLeaderboard() }
+                    },
+                    onLoading = { LoadingScreen() },
+                    onErrorTitle = "Error loading leaderboard",
+                    onErrorRetry = { fetchLeaderboard() },
+                    resetToIdle = { resetToIdle("leaderboard") },
+                    fallbackUi = { LeaderBoardView(ownUserId, emptyList()) { fetchLeaderboard() } }
+                )
 
-                        leaderboardState.value.onFailure {
-                            Log.e("HomeView", "Error loading leaderboard")
-                            LeaderBoardView(ownUserId = -1, users = emptyList()) {
-                                refreshLeaderboard()
-                            }
-                        }
-                        //resetToIdle("leaderboard")
-                    } else {
-                        LandingView(
-                            onPlay = onPlay,
-                            onLogin = onLogin,
-                            onSettings = onSettings
-                        )
-                    }
-                }
 
                 1 -> LandingView(
                     onPlay = onPlay,
@@ -94,31 +87,24 @@ fun HomeView(
                     onSettings = onSettings
                 )
 
-                2 -> {
-                    if (aboutState is Loaded) {
-
-                        aboutState.value.onSuccess {
-                            Log.i("HomeView", "Success loading about")
-                            val about =
-                                checkNotNull(aboutState.getOrNull()) { "The about info is null." }
-                            AboutView(about = about, onSendEmail = onSendEmail)
+                2 -> UiUtils.handleLoadedState(
+                    state = aboutState,
+                    onLoaded = {
+                        val about = checkNotNull(aboutState.getOrNull()) {
+                            "The about is null."
                         }
-
-                        aboutState.value.onFailure {
-                            Log.e("HomeView", "Error loading about")
-                            AboutView(about = AboutModel("0.0.0", emptyList()))
-                        }
-                        resetToIdle("about")
-                    } else {
-                        LoadingScreen()
+                        AboutView(about, fetchAbout, onSendEmail)
+                    },
+                    onLoading = { LoadingScreen() },
+                    onErrorTitle = "Error loading about",
+                    onErrorRetry = { fetchAbout() },
+                    resetToIdle = { resetToIdle("about") },
+                    fallbackUi = {
+                        val aboutModel = AboutModel("1.0.0", emptyList())
+                        AboutView(aboutModel, fetchAbout, onSendEmail)
                     }
-                }
+                )
             }
-        }
-    }
-    if (leaderboardState is Loaded) {
-        leaderboardState.value.onFailure {
-            AppErrorScreen()
         }
     }
 }

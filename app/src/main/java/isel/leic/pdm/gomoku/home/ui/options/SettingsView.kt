@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import isel.leic.pdm.gomoku.core.ui.Utils
+import isel.leic.pdm.gomoku.core.ui.UiUtils
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 
 @Composable
@@ -65,17 +65,17 @@ fun SettingsView() {
                         expanded = expanded, onDismissRequest = { expanded = false }) {
                         DropdownMenuItem(
                             text = { Text(text = "Size = 15") },
-                            enabled = Utils.UIConfig.board_size != 15,
+                            enabled = UiUtils.UIConfig.board_size != 15,
                             onClick = {
-                                Utils.UIConfig.board_size = 15
+                                UiUtils.UIConfig.board_size = 15
                                 expanded = false
                             }
                         )
                         DropdownMenuItem(
                             text = { Text(text = "Size = 19") },
-                            enabled = Utils.UIConfig.board_size != 19,
+                            enabled = UiUtils.UIConfig.board_size != 19,
                             onClick = {
-                                Utils.UIConfig.board_size = 19
+                                UiUtils.UIConfig.board_size = 19
                                 expanded = false
                             }
                         )

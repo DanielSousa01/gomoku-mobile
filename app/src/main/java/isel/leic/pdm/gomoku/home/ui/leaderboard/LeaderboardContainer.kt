@@ -51,21 +51,15 @@ fun LeaderboardContainer(
             contentDescription = "Leaderboard Text Container",
             modifier = Modifier.padding(20.dp)
         )
-        PullRefreshScreen(
-            modifier = Modifier.fillMaxSize(),
-            onRefresh = onRefresh,
-            contentAlignment = Alignment.TopCenter
-        ) {
-            if (users.isEmpty()) {
-                FormattedText(
-                    text = "No users available",
-                    modifier = Modifier.padding(20.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 20.sp
-                )
-            } else {
-                LeaderboardContent(users = users)
-            }
+        if (users.isEmpty()) {
+            FormattedText(
+                text = "No users available",
+                modifier = Modifier.padding(20.dp),
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 20.sp
+            )
+        } else {
+            LeaderboardContent(users = users)
         }
     }
 }

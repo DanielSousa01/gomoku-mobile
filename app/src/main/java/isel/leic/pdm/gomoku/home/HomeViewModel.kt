@@ -51,13 +51,13 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
         when (target) {
             "about" -> {
                 if (_aboutFlow.value !is Loaded)
-                    throw IllegalStateException("The view model is not in the idle state.")
+                    throw IllegalStateException("The view model is not loaded yet.")
                 _aboutFlow.value = idle()
             }
 
             "leaderboard" -> {
                 if (_leaderboardFlow.value !is Loaded)
-                    throw IllegalStateException("The view model is not in the idle state.")
+                    throw IllegalStateException("The view model is not loaded yet.")
                 _leaderboardFlow.value = idle()
             }
         }

@@ -32,7 +32,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.core.ui.Utils.UIConfig
+import isel.leic.pdm.gomoku.core.ui.UiUtils.UIConfig
 import isel.leic.pdm.gomoku.core.ui.theme.GambogeColor
 import isel.leic.pdm.gomoku.game.play.model.Piece
 

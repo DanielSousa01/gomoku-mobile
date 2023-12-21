@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -21,8 +22,14 @@ const val AboutViewTag = "About View Tag"
 @Composable
 fun AboutView(
     about: AboutModel,
+    fetchAbout : () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
+
+    LaunchedEffect(key1 = Unit){
+        fetchAbout()
+    }
+
     Column(
         modifier = Modifier
             .testTag(AboutViewTag)
@@ -30,7 +37,6 @@ fun AboutView(
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
         GomokuLogo()
 
         AboutContainer(

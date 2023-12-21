@@ -25,7 +25,7 @@ class AuthServices(
     }
 
     suspend fun signUp(username: String, password: String): SignUpModel {
-        val request = requestGenerator.generateRequest(
+        val request = requestGenerator.generate(
             url = AppConfig.Uris.Users.SIGNUP,
             method = RequestMethod.POST,
             headersMap = mapOf("accept" to "application/json"),
@@ -37,7 +37,7 @@ class AuthServices(
 
     suspend fun login(username: String, password: String): LoginModel {
 
-        val request = requestGenerator.generateRequest(
+        val request = requestGenerator.generate(
             url = AppConfig.Uris.Users.LOGIN,
             method = RequestMethod.POST,
             headersMap = mapOf("accept" to "application/json"),
@@ -49,7 +49,7 @@ class AuthServices(
 
     suspend fun logout() {
 
-        val request = requestGenerator.generateRequest(
+        val request = requestGenerator.generate(
             url = AppConfig.Uris.Users.LOGOUT,
             method = RequestMethod.POST,
             headersMap = mapOf(
@@ -63,7 +63,7 @@ class AuthServices(
 
     suspend fun validateToken(): Boolean {
 
-        val request = requestGenerator.generateRequest(
+        val request = requestGenerator.generate(
             url = AppConfig.Uris.Users.VALIDATE_TOKEN,
             headersMap = mapOf(
                 "accept" to "application/json",
@@ -77,7 +77,7 @@ class AuthServices(
 
     suspend fun getUserDetails(id: Int, skip: Int?, limit: Int?): UserDetailsModel {
 
-        val request = requestGenerator.generateRequest(
+        val request = requestGenerator.generate(
             url = AppConfig.Uris.Users.GET_USER_DETAILS.setId(id),
             headersMap = mapOf("accept" to "application/json"),
             queryMap = mapOf(

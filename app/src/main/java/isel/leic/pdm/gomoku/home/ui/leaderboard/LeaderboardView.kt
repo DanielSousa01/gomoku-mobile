@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -22,15 +23,20 @@ const val LeaderBoardViewTag = "Leaderboard View Tag"
 fun LeaderBoardView(
     ownUserId: Int,
     users: List<RankModel>,
+    fetchLeaderboard : () -> Unit = {},
     onRefresh: () -> Unit = {},
 ) {
     val ownUserInfo = users.firstOrNull { user -> user.userId == ownUserId }
+    LaunchedEffect(key1 = Unit){
+        fetchLeaderboard()
+    }
     Column(
         modifier = Modifier
             .testTag(LeaderBoardViewTag)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
         if (ownUserInfo != null) {
             Box(
                 modifier = Modifier

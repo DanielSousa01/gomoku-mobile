@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import isel.leic.pdm.gomoku.core.ui.Utils
+import isel.leic.pdm.gomoku.core.ui.UiUtils
 
 
 @Composable
@@ -21,7 +21,7 @@ internal fun ImagePlaceholder(profileImg: Int, rank: Int = 1) {
         modifier = Modifier
             .size(73.dp)
             .background(MaterialTheme.colorScheme.secondary, shape = CircleShape)
-            .border(width = 3.dp, shape = CircleShape, color = Utils.getRankColor(rank)),
+            .border(width = 3.dp, shape = CircleShape, color = UiUtils.getRankColor(rank)),
         contentAlignment = Alignment.Center
     )
     {
