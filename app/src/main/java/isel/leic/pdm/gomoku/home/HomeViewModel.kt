@@ -26,8 +26,7 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
     val leaderboard: Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
 
     fun fetchAbout() {
-        if (_aboutFlow.value !is Idle)
-            throw IllegalStateException("The view model is not in the idle state.")
+        check(_aboutFlow.value is Idle) { "The view model is not in the idle state." }
 
         _aboutFlow.value = loading()
         viewModelScope.launch {
@@ -37,8 +36,7 @@ class HomeViewModel(private val services: AppServices) : GomokuViewModel(service
     }
 
     fun fetchLeaderboard() {
-        if (_leaderboardFlow.value !is Idle)
-            throw IllegalStateException("The view model is not in the idle state.")
+        check(_leaderboardFlow.value is Idle) { "The view model is not in the idle state." }
 
         _leaderboardFlow.value = loading()
         viewModelScope.launch {

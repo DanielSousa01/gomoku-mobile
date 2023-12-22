@@ -6,7 +6,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.components.text.FormattedText
-import isel.leic.pdm.gomoku.core.ui.features.PullRefreshScreen
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 

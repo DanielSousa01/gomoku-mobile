@@ -16,7 +16,6 @@ object UiUtils {
     fun getRankColor(rank: Int) = rankColors.getOrNull(rank - 1) ?: rankColors.last()
 
 
-
     @Composable
     fun <T> handleLoadedState(
         state: IOState<T>,
@@ -46,8 +45,6 @@ object UiUtils {
             else -> fallbackUi()
         }
     }
-
-
 
 
 }

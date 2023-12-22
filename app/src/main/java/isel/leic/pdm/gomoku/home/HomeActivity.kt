@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.auth.AuthActivity
@@ -47,13 +46,13 @@ class HomeActivity : AppActivity() {
                     ownUserId = 1,
                     aboutState = aboutState,
                     fetchAbout = {
-                        if(aboutState !is Idle)
+                        if (aboutState !is Idle)
                             viewModel.resetToIdle("about")
                         viewModel.fetchAbout()
                     },
                     leaderboardState = leaderboardState,
                     fetchLeaderboard = {
-                        if(leaderboardState !is Idle)
+                        if (leaderboardState !is Idle)
                             viewModel.resetToIdle("leaderboard")
                         viewModel.fetchLeaderboard()
                     },

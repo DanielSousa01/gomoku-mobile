@@ -20,7 +20,7 @@ class HomeServices(
 
     suspend fun getAbout(): AboutModel {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             AppConfig.Uris.Misc.ABOUT,
             headersMap = mapOf("accept" to "application/json")
         )
@@ -30,7 +30,7 @@ class HomeServices(
 
     suspend fun getLeaderboard(): LeaderboardModel {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             AppConfig.Uris.Misc.LEADERBOARD,
             headersMap = mapOf("accept" to "application/json")
         )

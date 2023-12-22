@@ -23,11 +23,11 @@ const val LeaderBoardViewTag = "Leaderboard View Tag"
 fun LeaderBoardView(
     ownUserId: Int,
     users: List<RankModel>,
-    fetchLeaderboard : () -> Unit = {},
+    fetchLeaderboard: () -> Unit = {},
     onRefresh: () -> Unit = {},
 ) {
     val ownUserInfo = users.firstOrNull { user -> user.userId == ownUserId }
-    LaunchedEffect(key1 = Unit){
+    LaunchedEffect(key1 = Unit) {
         fetchLeaderboard()
     }
     Column(

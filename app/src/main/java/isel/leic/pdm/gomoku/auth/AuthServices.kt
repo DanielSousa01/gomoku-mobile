@@ -25,7 +25,7 @@ class AuthServices(
     }
 
     suspend fun signUp(username: String, password: String): SignUpModel {
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.SIGNUP,
             method = RequestMethod.POST,
             headersMap = mapOf("accept" to "application/json"),
@@ -37,7 +37,7 @@ class AuthServices(
 
     suspend fun login(username: String, password: String): LoginModel {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.LOGIN,
             method = RequestMethod.POST,
             headersMap = mapOf("accept" to "application/json"),
@@ -47,27 +47,28 @@ class AuthServices(
         return requestGenerator.fetchRequest(request, loginHttpResponseType)
     }
 
-    suspend fun logout() {
+    suspend fun logout(token: String) {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.LOGOUT,
             method = RequestMethod.POST,
             headersMap = mapOf(
                 "accept" to "application/json",
-                "Authorization" to "Bearer set python token here"
+                "Authorization" to "Bearer $token"
             ),
         )
 //      TODO: CHECK THIS
         return requestGenerator.fetchRequest(request)
     }
 
-    suspend fun validateToken(): Boolean {
+    //  TODO: check return type in empty response
+    suspend fun validateToken(token: String): Boolean {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.VALIDATE_TOKEN,
             headersMap = mapOf(
                 "accept" to "application/json",
-                "Authorization" to "Bearer set python token here"
+                "Authorization" to "Bearer $token"
             ),
         )
 
@@ -77,7 +78,7 @@ class AuthServices(
 
     suspend fun getUserDetails(id: Int, skip: Int?, limit: Int?): UserDetailsModel {
 
-        val request = requestGenerator.generate(
+        val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.GET_USER_DETAILS.setId(id),
             headersMap = mapOf("accept" to "application/json"),
             queryMap = mapOf(

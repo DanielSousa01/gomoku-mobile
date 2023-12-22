@@ -11,7 +11,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -35,8 +34,8 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 fun HomeView(
     ownUserId: Int,
     aboutState: IOState<AboutModel?>,
-    fetchAbout : () -> Unit = {},
-    fetchLeaderboard : () -> Unit = {},
+    fetchAbout: () -> Unit = {},
+    fetchLeaderboard: () -> Unit = {},
     leaderboardState: IOState<LeaderboardModel?>,
     resetToIdle: (target: String) -> Unit = {},
     onPlay: () -> Unit = {},
@@ -50,7 +49,9 @@ fun HomeView(
             initialPageOffsetFraction = 0f,
             pageCount = { 3 }
         )
-    Scaffold(modifier = Modifier.fillMaxSize(), bottomBar = { NavBar(pagerState = pagerState) }) { it ->
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = { NavBar(pagerState = pagerState) }) {
         Image(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(id = R.drawable.menu_board_background),
