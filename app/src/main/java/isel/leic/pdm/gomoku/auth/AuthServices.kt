@@ -2,13 +2,11 @@ package isel.leic.pdm.gomoku.auth
 
 import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig
-import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
 import isel.leic.pdm.gomoku.core.services.RequestGenerator
 import isel.leic.pdm.gomoku.core.services.RequestMethod
 import isel.leic.pdm.gomoku.domain.HttpResponse
 import isel.leic.pdm.gomoku.domain.auth.LoginModel
 import isel.leic.pdm.gomoku.domain.auth.SignUpModel
-import isel.leic.pdm.gomoku.domain.auth.UserDetailsModel
 
 class AuthServices(
     private val requestGenerator: RequestGenerator
@@ -19,9 +17,6 @@ class AuthServices(
 
         private val loginHttpResponseType =
             object : TypeToken<HttpResponse<LoginModel>>() {}.type
-
-        private val getUserDetailsResponseType =
-            object : TypeToken<HttpResponse<UserDetailsModel>>() {}.type
     }
 
     suspend fun signUp(username: String, password: String): SignUpModel {
@@ -74,19 +69,5 @@ class AuthServices(
 
 //      TODO: CHECK THIS
         return requestGenerator.fetchRequest(request)
-    }
-
-    suspend fun getUserDetails(id: Int, skip: Int?, limit: Int?): UserDetailsModel {
-
-        val request = requestGenerator.generateRequest(
-            url = AppConfig.Uris.Users.GET_USER_DETAILS.setId(id),
-            headersMap = mapOf("accept" to "application/json"),
-            queryMap = mapOf(
-                "skip" to (skip?.toString() ?: ""),
-                "limit" to (limit?.toString() ?: "")
-            )
-        )
-
-        return requestGenerator.fetchRequest(request, getUserDetailsResponseType)
     }
 }

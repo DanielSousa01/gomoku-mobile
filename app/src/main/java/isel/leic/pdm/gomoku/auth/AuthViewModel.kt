@@ -6,16 +6,18 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.services.AppServices
-import isel.leic.pdm.gomoku.core.session.SessionManager
+import isel.leic.pdm.gomoku.domain.user.UserInfo
+import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
     private val services: AppServices,
-    private val sessionManager: SessionManager
-) : GomokuViewModel(services) {
+    private val userInfoRepository: UserInfoRepository
+) : GomokuViewModel() {
     private var _state by mutableStateOf(AuthState.IDLE)
 
     val state get() = _state
+
     fun login(username: String, password: String) {
         check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
 
@@ -26,7 +28,14 @@ class AuthViewModel(
             }
             loginResult.fold(
                 onSuccess = {
-                    sessionManager.setSession(it.token, it.userId, "tempUsername")
+//                  TODO: check the way we store the username
+                    val userInfo = UserInfo(
+                        id = it.userId,
+                        username = username,
+                        accessToken = it.token
+                    )
+
+                    userInfoRepository.setUserInfo(userInfo)
                     _state = AuthState.LOADED
                 },
                 onFailure = {
@@ -46,8 +55,7 @@ class AuthViewModel(
             }
             signUpResult.fold(
                 onSuccess = {
-//                  TODO: check if is correct way to handle this
-                    _state = AuthState.IDLE
+                    _state = AuthState.LOADED
                 },
                 onFailure = {
 //                   TODO: Handle error
@@ -56,18 +64,21 @@ class AuthViewModel(
         }
     }
 
-    //  TODO: Check if we pass the token correctly in the params
-    fun logout(token: String) {
+    fun logout() {
         check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
 
         _state = AuthState.LOADING
         viewModelScope.launch {
+            val userInfo = userInfoRepository.getUserInfo()
+
+            checkNotNull(userInfo) { "User info is null" }
+
             val logoutResult = runCatching {
-                services.authServices.logout(token)
+                services.authServices.logout(userInfo.accessToken)
             }
             logoutResult.fold(
                 onSuccess = {
-                    sessionManager.clearSession()
+                    userInfoRepository.clearUserInfo()
                     _state = AuthState.IDLE
                 },
                 onFailure = {
@@ -80,6 +91,7 @@ class AuthViewModel(
 //  TODO: implement validate token
 //  TODO: implement get user details
 
+    //   TODO: check states
     enum class AuthState {
         IDLE, LOADING, LOADED
     }

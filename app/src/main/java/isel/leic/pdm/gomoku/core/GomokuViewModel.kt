@@ -4,9 +4,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import isel.leic.pdm.gomoku.core.services.AppServices
 
-abstract class GomokuViewModel(private val _services: AppServices) : ViewModel() {
+abstract class GomokuViewModel : ViewModel() {
 
     companion object {
         @Suppress("UNCHECKED_CAST")

@@ -11,12 +11,16 @@ import isel.leic.pdm.gomoku.domain.home.leaderboard.LeaderboardModel
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
+import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class HomeViewModel(private val services: AppServices) : GomokuViewModel(services) {
+class HomeViewModel(
+    private val services: AppServices,
+    private val userInfoRepository: UserInfoRepository
+) : GomokuViewModel() {
 
     private val _aboutFlow: MutableStateFlow<IOState<AboutModel?>> = MutableStateFlow(idle())
     private val _leaderboardFlow: MutableStateFlow<IOState<LeaderboardModel?>> =

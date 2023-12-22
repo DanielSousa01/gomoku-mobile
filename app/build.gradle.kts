@@ -72,6 +72,8 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.1.2")
     implementation("androidx.compose.material:material-icons-extended:1.5.4")
 
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
+
     implementation ("androidx.compose.material:material:1.6.0-beta03")
     // Needed to get a view model reference in Jetpack Compose
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose")

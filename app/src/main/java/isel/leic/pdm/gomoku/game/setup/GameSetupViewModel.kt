@@ -6,8 +6,12 @@ import androidx.compose.runtime.setValue
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.model.GameOption
 import isel.leic.pdm.gomoku.core.services.AppServices
+import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 
-class GameSetupViewModel(services: AppServices) : GomokuViewModel(services) {
+class GameSetupViewModel(
+    private val services: AppServices,
+    private val userInfoRepository: UserInfoRepository
+) : GomokuViewModel() {
 
     private var gameOptions: List<GameOption> by mutableStateOf(listOf())
 

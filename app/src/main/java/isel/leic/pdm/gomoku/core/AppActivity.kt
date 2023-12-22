@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import isel.leic.pdm.gomoku.core.GomokuViewModel.Companion.viewModelInit
 import isel.leic.pdm.gomoku.core.services.AppServices
+import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 
 open class AppActivity : ComponentActivity() {
 
@@ -22,9 +23,10 @@ open class AppActivity : ComponentActivity() {
     protected inline fun <reified T : GomokuViewModel> buildViewModel(
         crossinline constructor: (
             battleshipsService: AppServices,
+            userInfoRepository: UserInfoRepository
         ) -> T
     ) = viewModelInit {
-        constructor(dependenciesContainer.services)
+        constructor(dependenciesContainer.services, dependenciesContainer.userInfoRepository)
     }
 
 }
