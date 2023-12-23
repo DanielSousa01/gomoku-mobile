@@ -37,13 +37,15 @@ class HomeActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         Log.v(HomeTestTag, "Home Test Tag")
 
+        viewModel.getUserInfo()
+
         setContent {
             val aboutState by viewModel.about.collectAsStateWithLifecycle(idle())
             val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
+            val userState by viewModel.user.collectAsStateWithLifecycle(idle())
             GomokuTheme {
-                // Launch an effect for fetching the user info
                 HomeView(
-                    ownUserId = 1,
+                    userInfo = userState,
                     aboutState = aboutState,
                     fetchAbout = {
                         if (aboutState !is Idle)

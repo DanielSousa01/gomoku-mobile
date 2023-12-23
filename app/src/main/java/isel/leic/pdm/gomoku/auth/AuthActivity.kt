@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import isel.leic.pdm.gomoku.auth.ui.AuthView
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.home.HomeActivity
 
 const val AuthTestTag = "Auth Test Tag"
 
@@ -30,8 +31,22 @@ class AuthActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             GomokuTheme {
-                AuthView()
+                AuthView(
+                    onLogin = { username, password ->
+                        viewModel.login(username, password)
+                        viewModel.resetStateToIdle()
+                        navigateToHome()
+                    },
+                    onSignUp = { username, password ->
+                        viewModel.signUp(username, password)
+                    }
+                )
             }
         }
+    }
+
+    private fun navigateToHome() {
+        HomeActivity.navigate(this)
+        finish()
     }
 }

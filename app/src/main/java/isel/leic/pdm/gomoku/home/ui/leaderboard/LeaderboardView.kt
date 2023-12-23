@@ -21,7 +21,7 @@ const val LeaderBoardViewTag = "Leaderboard View Tag"
 
 @Composable
 fun LeaderBoardView(
-    ownUserId: Int,
+    ownUserId: Int?,
     users: List<RankModel>,
     fetchLeaderboard: () -> Unit = {},
     onRefresh: () -> Unit = {},
@@ -48,7 +48,7 @@ fun LeaderBoardView(
                     modifier = Modifier
                         .fillMaxWidth(0.8f)
                         .padding(5.dp),
-                    name = ownUserInfo.userName,
+                    name = ownUserInfo.username,
                     trophies = ownUserInfo.score
                 )
             }

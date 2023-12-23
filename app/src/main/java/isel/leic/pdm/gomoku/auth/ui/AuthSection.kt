@@ -29,7 +29,9 @@ internal fun AuthSection(
     setIsSignUp: (Boolean) -> Unit,
     setUsername: (String) -> Unit,
     setPassword: (String) -> Unit,
-    setPasswordConfirmation: (String) -> Unit
+    setPasswordConfirmation: (String) -> Unit,
+    onLogin: (String, String) -> Unit = { _, _ -> },
+    onSignUp: (String, String) -> Unit = { _, _ -> }
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -57,8 +59,13 @@ internal fun AuthSection(
         LabeledButton(
             modifier = Modifier
                 .fillMaxWidth(0.70f),
-            enabled = username.isNotEmpty() && password.isNotEmpty() && (!isSignUp || password == passwordConfirmation),
-            onClick = { /* TODO */ },
+            enabled =
+            username.isNotEmpty() && password.isNotEmpty()
+                    && (!isSignUp || password == passwordConfirmation),
+            onClick = {
+                if (isSignUp) onSignUp(username, password)
+                else onLogin(username, password)
+            },
             buttonColors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.background,
                 disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.1f),

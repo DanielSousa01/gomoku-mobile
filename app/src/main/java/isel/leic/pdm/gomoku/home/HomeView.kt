@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalFoundationApi::class)
-
 package isel.leic.pdm.gomoku.home
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -14,14 +12,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.core.ui.UiUtils
 import isel.leic.pdm.gomoku.core.ui.components.navBar.NavBar
 import isel.leic.pdm.gomoku.core.ui.features.LoadingScreen
+import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.home.about.AboutModel
 import isel.leic.pdm.gomoku.domain.home.leaderboard.LeaderboardModel
+import isel.leic.pdm.gomoku.domain.idle
+import isel.leic.pdm.gomoku.domain.user.UserInfo
 import isel.leic.pdm.gomoku.home.ui.about.AboutView
 import isel.leic.pdm.gomoku.home.ui.landing.LandingView
 import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
@@ -32,7 +34,7 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 )
 @Composable
 fun HomeView(
-    ownUserId: Int,
+    userInfo: IOState<UserInfo?>,
     aboutState: IOState<AboutModel?>,
     fetchAbout: () -> Unit = {},
     fetchLeaderboard: () -> Unit = {},
@@ -43,6 +45,8 @@ fun HomeView(
     onSettings: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
+//  TODO: temp make loafing in auth
+    val userInfo = userInfo.getOrNull()
     val pagerState =
         rememberPagerState(
             initialPage = 1,
@@ -72,17 +76,23 @@ fun HomeView(
                         val leaderboard = checkNotNull(leaderboardState.getOrNull()) {
                             "The leaderboard is null."
                         }
-                        LeaderBoardView(ownUserId, leaderboard.ranks) { fetchLeaderboard() }
+                        LeaderBoardView(userInfo?.id, leaderboard.ranks) { fetchLeaderboard() }
                     },
                     onLoading = { LoadingScreen() },
                     onErrorTitle = "Error loading leaderboard",
                     onErrorRetry = { fetchLeaderboard() },
                     resetToIdle = { resetToIdle("leaderboard") },
-                    fallbackUi = { LeaderBoardView(ownUserId, emptyList()) { fetchLeaderboard() } }
+                    fallbackUi = {
+                        LeaderBoardView(
+                            userInfo?.id,
+                            emptyList()
+                        ) { fetchLeaderboard() }
+                    }
                 )
 
 
                 1 -> LandingView(
+                    userInfo = userInfo,
                     onPlay = onPlay,
                     onLogin = onLogin,
                     onSettings = onSettings
@@ -109,3 +119,23 @@ fun HomeView(
         }
     }
 }
+
+@Composable
+@Preview
+fun HomeViewPreview() {
+    GomokuTheme {
+        HomeView(
+            userInfo = idle(),
+            aboutState = idle(),
+            fetchAbout = {},
+            fetchLeaderboard = {},
+            leaderboardState = idle(),
+            resetToIdle = {},
+            onPlay = {},
+            onLogin = {},
+            onSettings = {},
+            onSendEmail = {}
+        )
+    }
+}
+

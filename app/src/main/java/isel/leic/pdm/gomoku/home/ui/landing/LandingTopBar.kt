@@ -14,15 +14,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.user.UserInfo
 
 const val SettingsButtonTag = "Settings Button Test Tag"
 
 @Composable
 internal fun LandingTopBar(
-    userData: UserData? = null,
+    userInfo: UserInfo? = null,
     onSettings: () -> Unit = {}
 ) {
     Row(
@@ -35,9 +35,9 @@ internal fun LandingTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(3.25f / 4f),
-            name = userData?.name ?: "Guest",
-            trophies = userData?.score ?: 0,
-            profileImg = R.drawable.cog // TODO : Change to actual profile image
+            name = userInfo?.username ?: "Guest",
+            trophies = 0,
+            profileImg = R.drawable.cog
         )
 
         Image(

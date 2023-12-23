@@ -23,7 +23,6 @@ class AuthServices(
         val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.SIGNUP,
             method = RequestMethod.POST,
-            headersMap = mapOf("accept" to "application/json"),
             bodyMap = mapOf("name" to username, "password" to password)
         )
 
@@ -31,11 +30,9 @@ class AuthServices(
     }
 
     suspend fun login(username: String, password: String): LoginModel {
-
         val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.LOGIN,
             method = RequestMethod.POST,
-            headersMap = mapOf("accept" to "application/json"),
             bodyMap = mapOf("name" to username, "password" to password)
         )
 
@@ -48,7 +45,6 @@ class AuthServices(
             url = AppConfig.Uris.Users.LOGOUT,
             method = RequestMethod.POST,
             headersMap = mapOf(
-                "accept" to "application/json",
                 "Authorization" to "Bearer $token"
             ),
         )
@@ -62,7 +58,6 @@ class AuthServices(
         val request = requestGenerator.generateRequest(
             url = AppConfig.Uris.Users.VALIDATE_TOKEN,
             headersMap = mapOf(
-                "accept" to "application/json",
                 "Authorization" to "Bearer $token"
             ),
         )

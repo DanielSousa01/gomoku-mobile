@@ -20,7 +20,7 @@ fun LeaderboardContent(users: List<RankModel>) {
             PlayerInfo(
                 modifier = Modifier
                     .fillMaxWidth(0.9f),
-                name = userData.userName,
+                name = userData.username,
                 trophies = userData.score,
             )
         }

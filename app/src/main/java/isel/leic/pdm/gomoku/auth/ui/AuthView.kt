@@ -21,7 +21,10 @@ import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
 const val AuthViewTestTag = "AuthViewTestTag"
 
 @Composable
-fun AuthView() {
+fun AuthView(
+    onLogin: (String, String) -> Unit = { _, _ -> },
+    onSignUp: (String, String) -> Unit = { _, _ -> }
+) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         var username by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
@@ -41,7 +44,9 @@ fun AuthView() {
                 passwordConfirmation = passwordConfirmation,
                 setUsername = { username = it },
                 setPassword = { password = it },
-                setPasswordConfirmation = { passwordConfirmation = it }
+                setPasswordConfirmation = { passwordConfirmation = it },
+                onLogin = onLogin,
+                onSignUp = onSignUp
             )
         }
     }

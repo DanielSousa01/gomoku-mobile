@@ -22,10 +22,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.core.model.UserData
 import isel.leic.pdm.gomoku.core.ui.components.HomeLogo
 import isel.leic.pdm.gomoku.core.ui.components.buttons.LabeledButton
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
+import isel.leic.pdm.gomoku.domain.user.UserInfo
 
 const val LandingViewTag = "Landing View Tag"
 
@@ -33,7 +33,7 @@ const val ToLoginButtonTag = "To Login Button"
 
 @Composable
 fun LandingView(
-    userData: UserData? = null,
+    userInfo: UserInfo? = null,
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
     onSettings: () -> Unit = {}
@@ -46,7 +46,7 @@ fun LandingView(
         verticalArrangement = Arrangement.spacedBy(100.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        LandingTopBar(userData, onSettings)
+        LandingTopBar(userInfo, onSettings)
 
         HomeLogo()
 
@@ -60,13 +60,13 @@ fun LandingView(
                     spotColor = Color(0x40000000), ambientColor = Color(0x40000000)
                 )
                 .testTag(ToLoginButtonTag),
-            text = if (userData != null) "PLAY" else "LOGIN",
+            text = if (userInfo != null) "PLAY" else "LOGIN",
             fontSize = 50.sp,
             family = FontFamily(Font(R.font.fonts)),
             fontWeight = FontWeight(400),
             textColor = Color(0xFFFCF3F3),
             buttonColors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA2D0B)),
-            onClick = if (userData != null) onPlay else onLogin
+            onClick = if (userInfo != null) onPlay else onLogin
         )
     }
 }

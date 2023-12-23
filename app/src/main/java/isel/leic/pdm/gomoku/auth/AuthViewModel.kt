@@ -64,6 +64,7 @@ class AuthViewModel(
         }
     }
 
+    //  TODO: check if this is the correct module to implement logout maybe it should be in the home module
     fun logout() {
         check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
 
@@ -79,7 +80,7 @@ class AuthViewModel(
             logoutResult.fold(
                 onSuccess = {
                     userInfoRepository.clearUserInfo()
-                    _state = AuthState.IDLE
+                    _state = AuthState.LOADED
                 },
                 onFailure = {
 //                   TODO: Handle error
@@ -90,6 +91,12 @@ class AuthViewModel(
 
 //  TODO: implement validate token
 //  TODO: implement get user details
+
+    fun resetStateToIdle() {
+        check(_state != AuthState.IDLE) { "The view model is already in the idle state." }
+
+        _state = AuthState.IDLE
+    }
 
     //   TODO: check states
     enum class AuthState {

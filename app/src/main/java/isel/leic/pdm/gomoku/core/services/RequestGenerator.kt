@@ -7,10 +7,11 @@ import isel.leic.pdm.gomoku.domain.HttpResponse
 import isel.leic.pdm.gomoku.domain.ProblemModel
 import okhttp3.Call
 import okhttp3.Callback
-import okhttp3.FormBody
 import okhttp3.Headers.Companion.toHeaders
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okhttp3.ResponseBody
 import java.io.IOException
@@ -23,6 +24,7 @@ class RequestGenerator(
     private val gson: Gson,
     private val client: OkHttpClient
 ) {
+
     fun generateRequest(
         url: String,
         method: RequestMethod = GET,
@@ -34,7 +36,7 @@ class RequestGenerator(
 
         val body = bodyMap.toBody()
 
-        val headers = headersMap.toHeaders()
+        val headers = (BASE_HEADERS + headersMap).toHeaders()
 
         return Request.Builder()
             .url(url + query)
@@ -89,11 +91,8 @@ class RequestGenerator(
 
     private fun Map<String, String>.toBody() =
         if (this.isNotEmpty()) {
-            val formBodyBuilder = FormBody.Builder()
-            this.forEach { (key, value) ->
-                formBodyBuilder.add(key, value)
-            }
-            formBodyBuilder.build()
+            val jsonBody = gson.toJson(this)
+            jsonBody.toRequestBody("application/json".toMediaType())
         } else {
             null
         }
@@ -109,5 +108,12 @@ class RequestGenerator(
         } catch (e: JsonSyntaxException) {
             this.resumeWith(Result.failure(error))
         }
+    }
+
+    companion object {
+        private val BASE_HEADERS: Map<String, String> = mapOf(
+            "accept" to "application/json",
+            "Content-Type" to "application/json"
+        )
     }
 }

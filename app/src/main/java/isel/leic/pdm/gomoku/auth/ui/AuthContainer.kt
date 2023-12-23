@@ -25,6 +25,8 @@ internal fun AuthContainer(
     setUsername: (String) -> Unit,
     setPassword: (String) -> Unit,
     setPasswordConfirmation: (String) -> Unit,
+    onLogin: (String, String) -> Unit = { _, _ -> },
+    onSignUp: (String, String) -> Unit = { _, _ -> }
 ) {
     var isSignUp by remember { mutableStateOf(false) }
     Box(
@@ -50,7 +52,9 @@ internal fun AuthContainer(
             setIsSignUp = { isSignUp = it },
             setUsername = setUsername,
             setPassword = setPassword,
-            setPasswordConfirmation = setPasswordConfirmation
+            setPasswordConfirmation = setPasswordConfirmation,
+            onLogin = onLogin,
+            onSignUp = onSignUp
         )
     }
 }
