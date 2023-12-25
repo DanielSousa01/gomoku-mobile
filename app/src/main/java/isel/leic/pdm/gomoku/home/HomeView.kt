@@ -45,7 +45,7 @@ fun HomeView(
     onSettings: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
-//  TODO: temp make loafing in auth
+//  TODO: to be removed
     val userInfo = userInfo.getOrNull()
     val pagerState =
         rememberPagerState(

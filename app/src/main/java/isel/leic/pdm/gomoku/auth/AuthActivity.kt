@@ -32,14 +32,15 @@ class AuthActivity : AppActivity() {
         setContent {
             GomokuTheme {
                 AuthView(
+                    authState = viewModel.state,
                     onLogin = { username, password ->
                         viewModel.login(username, password)
-                        viewModel.resetStateToIdle()
-                        navigateToHome()
                     },
                     onSignUp = { username, password ->
                         viewModel.signUp(username, password)
-                    }
+                    },
+                    navigateToHome = ::navigateToHome,
+                    resetAuthState = viewModel::resetStateToIdle
                 )
             }
         }

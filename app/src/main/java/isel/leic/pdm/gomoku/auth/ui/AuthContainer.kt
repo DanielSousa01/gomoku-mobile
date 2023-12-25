@@ -5,10 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -22,13 +18,14 @@ internal fun AuthContainer(
     username: String,
     password: String,
     passwordConfirmation: String,
+    isSignUp: Boolean = false,
     setUsername: (String) -> Unit,
     setPassword: (String) -> Unit,
     setPasswordConfirmation: (String) -> Unit,
+    setIsSignUp: (Boolean) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> }
 ) {
-    var isSignUp by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .fillMaxWidth(0.85f)
@@ -49,7 +46,7 @@ internal fun AuthContainer(
             username = username,
             password = password,
             passwordConfirmation = passwordConfirmation,
-            setIsSignUp = { isSignUp = it },
+            setIsSignUp = { setIsSignUp(it) },
             setUsername = setUsername,
             setPassword = setPassword,
             setPasswordConfirmation = setPasswordConfirmation,

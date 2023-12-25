@@ -1,11 +1,15 @@
 package isel.leic.pdm.gomoku.auth
 
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.services.AppServices
+import isel.leic.pdm.gomoku.domain.IOState
+import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.idle
+import isel.leic.pdm.gomoku.domain.loaded
+import isel.leic.pdm.gomoku.domain.loading
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import kotlinx.coroutines.launch
@@ -14,14 +18,14 @@ class AuthViewModel(
     private val services: AppServices,
     private val userInfoRepository: UserInfoRepository
 ) : GomokuViewModel() {
-    private var _state by mutableStateOf(AuthState.IDLE)
+    private var _state: MutableState<IOState<Unit>> = mutableStateOf(idle())
 
-    val state get() = _state
+    val state get() = _state.value
 
     fun login(username: String, password: String) {
-        check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
+        check(_state.value is Idle) { "The view model is not in the idle state." }
 
-        _state = AuthState.LOADING
+        _state.value = loading()
         viewModelScope.launch {
             val loginResult = runCatching {
                 services.authServices.login(username, password)
@@ -36,29 +40,29 @@ class AuthViewModel(
                     )
 
                     userInfoRepository.setUserInfo(userInfo)
-                    _state = AuthState.LOADED
+                    _state.value = loaded(Result.success(Unit))
                 },
                 onFailure = {
-//                   TODO: Handle error
+                    _state.value = loaded(Result.failure(it))
                 }
             )
         }
     }
 
     fun signUp(username: String, password: String) {
-        check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
+        check(_state.value is Idle) { "The view model is not in the idle state." }
 
-        _state = AuthState.LOADING
+        _state.value = loading()
         viewModelScope.launch {
             val signUpResult = runCatching {
                 services.authServices.signUp(username, password)
             }
             signUpResult.fold(
                 onSuccess = {
-                    _state = AuthState.LOADED
+                    _state.value = loaded(Result.success(Unit))
                 },
                 onFailure = {
-//                   TODO: Handle error
+                    _state.value = loaded(Result.failure(it))
                 }
             )
         }
@@ -66,9 +70,9 @@ class AuthViewModel(
 
     //  TODO: check if this is the correct module to implement logout maybe it should be in the home module
     fun logout() {
-        check(_state == AuthState.IDLE) { "The view model is not in the idle state." }
+        check(_state.value is Idle) { "The view model is not in the idle state." }
 
-        _state = AuthState.LOADING
+        _state.value = loading()
         viewModelScope.launch {
             val userInfo = userInfoRepository.getUserInfo()
 
@@ -80,10 +84,10 @@ class AuthViewModel(
             logoutResult.fold(
                 onSuccess = {
                     userInfoRepository.clearUserInfo()
-                    _state = AuthState.LOADED
+                    _state.value = loaded(Result.success(Unit))
                 },
                 onFailure = {
-//                   TODO: Handle error
+                    _state.value = loaded(Result.failure(it))
                 }
             )
         }
@@ -93,14 +97,8 @@ class AuthViewModel(
 //  TODO: implement get user details
 
     fun resetStateToIdle() {
-        check(_state != AuthState.IDLE) { "The view model is already in the idle state." }
+        check(_state.value !is Idle) { "The view model is already in the idle state." }
 
-        _state = AuthState.IDLE
+        _state.value = idle()
     }
-
-    //   TODO: check states
-    enum class AuthState {
-        IDLE, LOADING, LOADED
-    }
-
 }
