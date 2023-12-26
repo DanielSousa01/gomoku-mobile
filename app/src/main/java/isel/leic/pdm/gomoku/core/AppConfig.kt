@@ -1,11 +1,12 @@
 package isel.leic.pdm.gomoku.core
 
-import isel.leic.pdm.gomoku.domain.home.about.DevInfoModel
+import isel.leic.pdm.gomoku.domain.home.about.DevInfo
 
 object AppConfig {
     object Uris {
         private const val BASE_URI =
-            "https://d8fb-2001-818-dd71-ee00-6594-91e4-1cb0-4236.ngrok-free.app"
+            "https://2f39-2001-818-dd42-b100-7c08-7d37-7a6e-6fc6.ngrok-free.app"
+
         private const val API_URI = "$BASE_URI/api"
 
         object Misc {
@@ -32,15 +33,16 @@ object AppConfig {
             const val PLAY_MOVE = "$GAME_PREFIX/{id}/move"
         }
 
-        fun String.setId(id: Int) = replace("{id}", id.toString())
+        fun String.setId(id: String) = replace("{id}", id)
+
     }
 
 
     val APP_DEVS
         get() = listOf(
-            DevInfoModel("João Silva", ""),
-            DevInfoModel("João Silva", ""),
-            DevInfoModel("João Silva", ""),
+            DevInfo("João Silva", ""),
+            DevInfo("João Silva", ""),
+            DevInfo("João Silva", ""),
         )
     val APP_VERSION get() = "1.0.0"
 }

@@ -1,8 +1,8 @@
 package isel.leic.pdm.gomoku.core
 
 import com.google.gson.Gson
-import isel.leic.pdm.gomoku.core.services.AppServices
 import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
+import isel.leic.pdm.gomoku.service.AppServices
 import okhttp3.OkHttpClient
 
 interface DependenciesContainer {

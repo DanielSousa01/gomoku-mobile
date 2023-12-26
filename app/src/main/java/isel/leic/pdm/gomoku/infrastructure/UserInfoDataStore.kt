@@ -13,6 +13,7 @@ private const val USER_INFO_KEY = "user_name"
 private const val USER_ID_KEY = "user_id"
 private const val USER_ACCESS_TOKEN = "user_access_token"
 
+//TODO: maybe change later to SessionDataStore
 class UserInfoDataStore(
     private val dataStore: DataStore<Preferences>,
 ) : UserInfoRepository {

@@ -3,12 +3,12 @@ package isel.leic.pdm.gomoku
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import isel.leic.pdm.gomoku.auth.ui.AuthViewTestTag
-import isel.leic.pdm.gomoku.home.HomeTestTag
-import isel.leic.pdm.gomoku.home.ui.landing.LandingView
-import isel.leic.pdm.gomoku.home.ui.landing.LandingViewTag
-import isel.leic.pdm.gomoku.home.ui.landing.SettingsButtonTag
-import isel.leic.pdm.gomoku.home.ui.landing.ToLoginButtonTag
+import isel.leic.pdm.gomoku.ui.auth.components.AuthViewTestTag
+import isel.leic.pdm.gomoku.ui.home.HomeTestTag
+import isel.leic.pdm.gomoku.ui.home.components.landing.LandingView
+import isel.leic.pdm.gomoku.ui.home.components.landing.LandingViewTag
+import isel.leic.pdm.gomoku.ui.home.components.landing.SettingsButtonTag
+import isel.leic.pdm.gomoku.ui.home.components.landing.ToLoginButtonTag
 import org.junit.Rule
 import org.junit.Test
 
@@ -34,7 +34,7 @@ class HomeScreenTests {
 //
 //    @Test
 //    fun leaderBoard_Screen_Working(){
-//        val users = listOf<isel.leic.pdm.gomoku.core.model.UserData>()
+//        val users = listOf<isel.leic.pdm.gomoku.domain.user.UserData>()
 //        composeTestRule.setContent { LeaderBoardView(users) }
 //        composeTestRule.onNodeWithTag(LeaderBoardViewTag).assertExists()
 //        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
