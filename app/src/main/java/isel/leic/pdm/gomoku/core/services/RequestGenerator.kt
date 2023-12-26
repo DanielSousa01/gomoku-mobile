@@ -11,6 +11,7 @@ import okhttp3.Headers.Companion.toHeaders
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okhttp3.ResponseBody
@@ -89,13 +90,15 @@ class RequestGenerator(
             queryBuilder.toString()
         }
 
-    private fun Map<String, String>.toBody() =
-        if (this.isNotEmpty()) {
+    private fun Map<String, String>.toBody() : RequestBody
+//       this.isNotEmpty() {
+        {
             val jsonBody = gson.toJson(this)
-            jsonBody.toRequestBody("application/json".toMediaType())
-        } else {
-            null
+            return jsonBody.toRequestBody("application/json".toMediaType())
         }
+//        } else {
+//            null
+//        }
 
     private fun <T> Continuation<T>.processJsonResponse(
         gson: Gson,

@@ -2,13 +2,13 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="App">
+      <entry key="LeaderBoardPreview">
         <State />
       </entry>
-      <entry key="AuthViewPreview">
+      <entry key="LoadingScreen">
         <State />
       </entry>
-      <entry key="HomeViewPreview">
+      <entry key="app">
         <State />
       </entry>
     </value>

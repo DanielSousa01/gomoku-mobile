@@ -36,7 +36,7 @@ fun LandingView(
     userInfo: UserInfo? = null,
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
-    onSettings: () -> Unit = {}
+    onLogout: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -46,7 +46,7 @@ fun LandingView(
         verticalArrangement = Arrangement.spacedBy(100.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        LandingTopBar(userInfo, onSettings)
+        LandingTopBar(userInfo, onLogout)
 
         HomeLogo()
 

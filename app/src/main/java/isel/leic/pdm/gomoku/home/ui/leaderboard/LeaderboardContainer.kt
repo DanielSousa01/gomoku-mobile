@@ -25,8 +25,7 @@ import isel.leic.pdm.gomoku.domain.home.leaderboard.RankModel
 
 @Composable
 fun LeaderboardContainer(
-    users: List<RankModel>,
-    onRefresh: () -> Unit = {}
+    users: List<RankModel>
 ) {
 
     Column(

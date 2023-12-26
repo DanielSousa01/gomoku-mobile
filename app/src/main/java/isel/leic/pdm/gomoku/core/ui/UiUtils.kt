@@ -38,6 +38,7 @@ object UiUtils {
                         onRetry = onErrorRetry
                     )
                 }
+
                 resetToIdle()
             }
 

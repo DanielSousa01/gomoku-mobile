@@ -1,5 +1,7 @@
 package isel.leic.pdm.gomoku.home
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.GomokuViewModel
 import isel.leic.pdm.gomoku.core.services.AppServices
@@ -23,14 +25,17 @@ class HomeViewModel(
     private val userInfoRepository: UserInfoRepository
 ) : GomokuViewModel() {
 
-    private val userInfo: MutableStateFlow<IOState<UserInfo?>> = MutableStateFlow(idle())
     private val _aboutFlow: MutableStateFlow<IOState<AboutModel?>> = MutableStateFlow(idle())
     private val _leaderboardFlow: MutableStateFlow<IOState<LeaderboardModel?>> =
         MutableStateFlow(idle())
 
+
     val about: Flow<IOState<AboutModel?>> get() = _aboutFlow.asStateFlow()
     val leaderboard: Flow<IOState<LeaderboardModel?>> get() = _leaderboardFlow.asStateFlow()
-    val user: Flow<IOState<UserInfo?>> get() = userInfo.asStateFlow()
+
+    val userInfo: MutableState<UserInfo?> = mutableStateOf(null)
+
+
 
     fun fetchAbout() {
         check(_aboutFlow.value is Idle) { "The view model is not in the idle state." }
@@ -40,6 +45,15 @@ class HomeViewModel(
             val aboutResult = runCatching { services.homeServices.getAbout() }
             _aboutFlow.value = loaded(aboutResult)
         }
+    }
+
+
+    fun refreshLeaderboard(){
+        viewModelScope.launch {
+            val leaderboardResult = runCatching { services.homeServices.getLeaderboard() }
+            _leaderboardFlow.value = loaded(leaderboardResult)
+        }
+
     }
 
     fun fetchLeaderboard() {
@@ -53,12 +67,10 @@ class HomeViewModel(
     }
 
     fun getUserInfo() {
-        check(userInfo.value is Idle) { "The view model is not in the idle state." }
-
-        userInfo.value = loading()
         viewModelScope.launch {
-            val userInfoResult = runCatching { userInfoRepository.getUserInfo() }
-            userInfo.value = loaded(userInfoResult)
+          val userInfoResult =  runCatching { userInfoRepository.getUserInfo() }
+            //TODO(Check if this is the correct way to handle this)
+            userInfo.value = userInfoResult.getOrNull()
         }
     }
 
@@ -74,10 +86,34 @@ class HomeViewModel(
                 _leaderboardFlow.value = idle()
             }
 
-            "user" -> {
-                check(userInfo.value !is Loaded) { "The view model is not loaded yet." }
-                userInfo.value = idle()
-            }
         }
     }
+
+    fun logout() {
+
+        viewModelScope.launch {
+//            userInfoRepository.clearUserInfo()
+//            userInfo.value = null
+
+           val userInfoTemp = checkNotNull(userInfo.value) {"The user is not logged in."}
+
+            val logoutResult = runCatching {
+                services.authServices.logout(userInfoTemp.accessToken)
+            }
+            logoutResult.fold(
+                onSuccess = {
+                    userInfoRepository.clearUserInfo()
+                    userInfo.value = null
+                },
+                onFailure = {
+                    //TODO: Handle error
+                }
+            )
+        }
+    }
+
+
+
+
+
 }

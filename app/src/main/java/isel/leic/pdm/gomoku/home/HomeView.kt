@@ -34,19 +34,18 @@ import isel.leic.pdm.gomoku.home.ui.leaderboard.LeaderBoardView
 )
 @Composable
 fun HomeView(
-    userInfo: IOState<UserInfo?>,
+    userInfo: UserInfo?,
     aboutState: IOState<AboutModel?>,
     fetchAbout: () -> Unit = {},
-    fetchLeaderboard: () -> Unit = {},
+    refreshLeaderboard: () -> Unit = {},
     leaderboardState: IOState<LeaderboardModel?>,
     resetToIdle: (target: String) -> Unit = {},
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
-    onSettings: () -> Unit = {},
+    onLogout: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
 //  TODO: to be removed
-    val userInfo = userInfo.getOrNull()
     val pagerState =
         rememberPagerState(
             initialPage = 1,
@@ -76,26 +75,29 @@ fun HomeView(
                         val leaderboard = checkNotNull(leaderboardState.getOrNull()) {
                             "The leaderboard is null."
                         }
-                        LeaderBoardView(userInfo?.id, leaderboard.ranks) { fetchLeaderboard() }
+
+                        LeaderBoardView(leaderboard,
+                            userInfo
+                        ){refreshLeaderboard()}
+
+
                     },
                     onLoading = { LoadingScreen() },
                     onErrorTitle = "Error loading leaderboard",
-                    onErrorRetry = { fetchLeaderboard() },
+                    onErrorRetry = { refreshLeaderboard() },
                     resetToIdle = { resetToIdle("leaderboard") },
                     fallbackUi = {
                         LeaderBoardView(
-                            userInfo?.id,
-                            emptyList()
-                        ) { fetchLeaderboard() }
+                            LeaderboardModel(0,emptyList()),
+                            userInfo){refreshLeaderboard()}
                     }
                 )
-
 
                 1 -> LandingView(
                     userInfo = userInfo,
                     onPlay = onPlay,
                     onLogin = onLogin,
-                    onSettings = onSettings
+                    onLogout = onLogout
                 )
 
                 2 -> UiUtils.handleLoadedState(
@@ -104,7 +106,7 @@ fun HomeView(
                         val about = checkNotNull(aboutState.getOrNull()) {
                             "The about is null."
                         }
-                        AboutView(about, fetchAbout, onSendEmail)
+                        AboutView(about, onSendEmail)
                     },
                     onLoading = { LoadingScreen() },
                     onErrorTitle = "Error loading about",
@@ -112,7 +114,7 @@ fun HomeView(
                     resetToIdle = { resetToIdle("about") },
                     fallbackUi = {
                         val aboutModel = AboutModel("1.0.0", emptyList())
-                        AboutView(aboutModel, fetchAbout, onSendEmail)
+                        AboutView(aboutModel, onSendEmail)
                     }
                 )
             }
@@ -125,15 +127,15 @@ fun HomeView(
 fun HomeViewPreview() {
     GomokuTheme {
         HomeView(
-            userInfo = idle(),
+            userInfo = null,
             aboutState = idle(),
             fetchAbout = {},
-            fetchLeaderboard = {},
+            refreshLeaderboard = {},
             leaderboardState = idle(),
             resetToIdle = {},
             onPlay = {},
             onLogin = {},
-            onSettings = {},
+            onLogout = {},
             onSendEmail = {}
         )
     }

@@ -68,30 +68,6 @@ class AuthViewModel(
         }
     }
 
-    //  TODO: check if this is the correct module to implement logout maybe it should be in the home module
-    fun logout() {
-        check(_state.value is Idle) { "The view model is not in the idle state." }
-
-        _state.value = loading()
-        viewModelScope.launch {
-            val userInfo = userInfoRepository.getUserInfo()
-
-            checkNotNull(userInfo) { "User info is null" }
-
-            val logoutResult = runCatching {
-                services.authServices.logout(userInfo.accessToken)
-            }
-            logoutResult.fold(
-                onSuccess = {
-                    userInfoRepository.clearUserInfo()
-                    _state.value = loaded(Result.success(Unit))
-                },
-                onFailure = {
-                    _state.value = loaded(Result.failure(it))
-                }
-            )
-        }
-    }
 
 //  TODO: implement validate token
 //  TODO: implement get user details

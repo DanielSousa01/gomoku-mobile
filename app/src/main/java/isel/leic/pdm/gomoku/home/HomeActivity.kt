@@ -9,11 +9,11 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.auth.AuthActivity
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.core.ui.theme.GomokuTheme
-import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.game.setup.GameSetupActivity
 
@@ -38,29 +38,23 @@ class HomeActivity : AppActivity() {
         Log.v(HomeTestTag, "Home Test Tag")
 
         viewModel.getUserInfo()
+        viewModel.fetchLeaderboard()
+        viewModel.fetchAbout()
 
         setContent {
             val aboutState by viewModel.about.collectAsStateWithLifecycle(idle())
             val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
-            val userState by viewModel.user.collectAsStateWithLifecycle(idle())
+            val userInfo by remember {viewModel.userInfo}
             GomokuTheme {
                 HomeView(
-                    userInfo = userState,
+                    userInfo = userInfo,
                     aboutState = aboutState,
-                    fetchAbout = {
-                        if (aboutState !is Idle)
-                            viewModel.resetToIdle("about")
-                        viewModel.fetchAbout()
-                    },
+                    fetchAbout = viewModel::fetchAbout,
                     leaderboardState = leaderboardState,
-                    fetchLeaderboard = {
-                        if (leaderboardState !is Idle)
-                            viewModel.resetToIdle("leaderboard")
-                        viewModel.fetchLeaderboard()
-                    },
+                    refreshLeaderboard = viewModel::refreshLeaderboard,
                     onPlay = ::navigateToGameSetup,
                     onLogin = ::navigateToLogin,
-                    onSettings = ::navigateToOptions,
+                    onLogout = viewModel::logout,
                     onSendEmail = ::onSendEmail
                 )
             }
@@ -94,13 +88,6 @@ class HomeActivity : AppActivity() {
         AuthActivity.navigate(this)
     }
 
-    private fun navigateToOptions() {
-        TODO()
-    }
-
-    private fun refreshLeaderboard() {
-
-    }
 }
 
 

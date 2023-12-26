@@ -26,7 +26,7 @@ const val AuthViewTestTag = "AuthViewTestTag"
 
 @Composable
 fun AuthView(
-    authState: IOState<Unit> = idle(),
+    authState: IOState<Any> = idle(),
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> },
     navigateToHome: () -> Unit = {},

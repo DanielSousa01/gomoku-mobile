@@ -100,6 +100,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.datastore:datastore-core:1.0.0")
 
     testImplementation("junit:junit:4.13.2")
 

@@ -22,13 +22,8 @@ const val AboutViewTag = "About View Tag"
 @Composable
 fun AboutView(
     about: AboutModel,
-    fetchAbout: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
-
-    LaunchedEffect(key1 = Unit) {
-        fetchAbout()
-    }
 
     Column(
         modifier = Modifier

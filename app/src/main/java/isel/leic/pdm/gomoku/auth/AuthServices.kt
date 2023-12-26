@@ -45,7 +45,7 @@ class AuthServices(
             url = AppConfig.Uris.Users.LOGOUT,
             method = RequestMethod.POST,
             headersMap = mapOf(
-                "Authorization" to "Bearer $token"
+                "Authorization" to "$token"
             ),
         )
 //      TODO: CHECK THIS
