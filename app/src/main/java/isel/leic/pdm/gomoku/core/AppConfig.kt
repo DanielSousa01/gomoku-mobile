@@ -25,9 +25,10 @@ object AppConfig {
 
         object Game {
             private const val GAME_PREFIX = "$API_URI/game"
-            const val JOIN_GAME = "$GAME_PREFIX/join"
+            private const val LOBBY_PREFIX = "$API_URI/lobby"
+            const val JOIN_GAME = "$LOBBY_PREFIX/join"
+            const val GET_LOBBY_INFO = "$LOBBY_PREFIX/{id}"
             const val GET_LOBBY_OPTIONS = "$GAME_PREFIX/options"
-            const val GET_LOBBY_INFO = "$GAME_PREFIX/lobby/{id}"
             const val RESIGN = "$GAME_PREFIX/{id}/resign"
             const val GET_GAME_INFO = "$GAME_PREFIX/{id}"
             const val PLAY_MOVE = "$GAME_PREFIX/{id}/move"

@@ -5,7 +5,9 @@ import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.game.GameDetails
 import isel.leic.pdm.gomoku.domain.game.GameRules
+import isel.leic.pdm.gomoku.domain.game.JoinGame
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -21,10 +23,10 @@ class GameSetupViewModel(
 ) : AppViewModel() {
 
     private val _gameOptions: MutableStateFlow<IOState<GameRules?>> = MutableStateFlow(idle())
-
+    private val _gameDetails: MutableStateFlow<IOState<GameDetails?>> = MutableStateFlow(idle())
 
     val gameOptions: Flow<IOState<GameRules?>> get() = _gameOptions.asStateFlow()
-
+    val gameDetails: Flow<IOState<GameDetails?>> get() = _gameDetails.asStateFlow()
     fun fetchOptions() {
         check(_gameOptions.value is Idle) { "The view model is not in the idle state." }
 
@@ -32,6 +34,28 @@ class GameSetupViewModel(
         viewModelScope.launch {
             val gameOptionsResult = runCatching { services.gameServices.getGameOptions() }
             _gameOptions.value = loaded(gameOptionsResult)
+        }
+    }
+
+    fun fetchJoinGame(
+        joinGame: JoinGame
+    ) {
+        check(_gameDetails.value is Idle) { "The view model is not in the idle state." }
+        _gameDetails.value = loading()
+        viewModelScope.launch {
+            val accessToken = checkNotNull(sessionInfoRepository.getUserInfo()?.accessToken )
+            val gameOptionsResult = runCatching {
+
+                services.gameServices.joinGame(accessToken,joinGame)
+            }
+            gameOptionsResult.fold(
+                onSuccess = {
+                    _gameDetails.value = loaded(Result.success(it))
+                },
+                onFailure = {
+                    _gameDetails.value = loaded(Result.failure(it))
+                }
+            )
         }
     }
 

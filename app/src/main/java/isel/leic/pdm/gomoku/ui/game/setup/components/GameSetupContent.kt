@@ -12,6 +12,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.GameOption
 import isel.leic.pdm.gomoku.domain.game.GameRules
+import isel.leic.pdm.gomoku.domain.game.JoinGame
 import isel.leic.pdm.gomoku.ui.app.components.ContainerHeader
 import isel.leic.pdm.gomoku.ui.app.components.buttons.LabeledButton
 
@@ -29,7 +35,15 @@ import isel.leic.pdm.gomoku.ui.app.components.buttons.LabeledButton
 fun GameSetupContent(
     modifier: Modifier,
     options: GameRules?,
+    onPlay: (JoinGame) -> Unit = { _, -> }
 ) {
+
+
+    var variant : MutableState<String?> =  remember { mutableStateOf(null) }
+    var opening : MutableState<String?> = remember { mutableStateOf(null) }
+    var timeLimit : MutableState<Int?> = remember { mutableStateOf(null) }
+    var boardSize : MutableState<Int?> = remember { mutableStateOf(null) }
+
 
     options?.let {
         Column(
@@ -58,12 +72,18 @@ fun GameSetupContent(
                     Modifier
                         .weight(1f)
                         .padding(5.dp),
-                    GameOption("Variants", options.variants)
+                    GameOption("Variants", options.variants),
+                    setVariant = { variant.value = it },
+                    setOpening = { opening } ,
+                    setBoardSize = { boardSize }
                 )
                 OptionItem(
                     Modifier
                         .weight(1f)
-                        .padding(5.dp), GameOption("Openings", options.openings)
+                        .padding(5.dp), GameOption("Openings", options.openings),
+                    setVariant = { variant } ,
+                    setOpening = { opening.value = it },
+                    setBoardSize = { boardSize }
                 )
             }
             Row(
@@ -73,12 +93,16 @@ fun GameSetupContent(
                 OptionItem(
                     Modifier
                         .weight(1f)
-                        .padding(5.dp), GameOption("BoardSize", options.boardSizes)
+                        .padding(5.dp), GameOption("BoardSize", options.boardSizes),
+                    setVariant = { variant } ,
+                    setOpening = { opening } ,
+                    setBoardSize = { boardSize.value = it }
                 )
                 TimeLimitItem(
                     Modifier
                         .weight(1f)
-                        .padding(5.dp), GameOption("TimeLimit", options.timeLimits)
+                        .padding(5.dp), GameOption("TimeLimit", options.timeLimits),
+                    setTimeLimit = { timeLimit.value = it }
                 )
             }
             LabeledButton(
@@ -93,11 +117,16 @@ fun GameSetupContent(
                 buttonColors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.onSurface,
                 ),
-                onClick = {}
+                onClick = { onPlay(
+                    JoinGame(
+                        variant.value,
+                        opening.value,
+                        timeLimit.value,
+                        boardSize.value
+                    )
+                )}
             )
         }
-
-
     }
 }
 

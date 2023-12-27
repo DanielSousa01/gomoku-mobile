@@ -3,8 +3,11 @@ package isel.leic.pdm.gomoku.service
 import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig.Uris
 import isel.leic.pdm.gomoku.domain.HttpResponse
+import isel.leic.pdm.gomoku.domain.game.GameDetails
 import isel.leic.pdm.gomoku.domain.game.GameRules
+import isel.leic.pdm.gomoku.domain.game.JoinGame
 import isel.leic.pdm.gomoku.service.utils.RequestGenerator
+import isel.leic.pdm.gomoku.service.utils.RequestMethod
 import isel.leic.pdm.gomoku.ui.game.play.model.GameInfoDTO
 import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
 
@@ -15,6 +18,9 @@ class GameServices(
     companion object {
         private val gameOptionsHttpResponseType =
             object : TypeToken<HttpResponse<GameRules>>() {}.type
+
+        private val joinGameHttpResponseType =
+            object : TypeToken<HttpResponse<GameDetails>>() {}.type
     }
 
 
@@ -34,30 +40,29 @@ class GameServices(
         return response.details
     }
 
-//    suspend fun joinGame(
-//        token: String,
-//        variant: GameVariant?,
-//        opening: GameOpening?,
-//        timeLimit: Int?,
-//        boardSize: Int?
-//    ): GameDetails {
-//        val queryMap = mutableMapOf<String, String>()
-//        variant?.let { queryMap["variant"] = it.name }
-//        opening?.let { queryMap["opening"] = it.name }
-//        timeLimit?.let { queryMap["timeLimit"] = it.toString() }
-//        boardSize?.let { queryMap["boardSize"] = it.toString() }
-//
-//        val request = requestGenerator.generateRequest(
-//            url = Uris.Game.JOIN_GAME,
-//            method = RequestMethod.POST,
-//            headersMap = mapOf(
-//                "Authorization" to "Bearer $token"
-//            ),
-//            queryMap = queryMap,
-//        )
-//
-//        return requestGenerator.fetchRequest(request)
-//    }
+    suspend fun joinGame(
+        token: String,
+        joinGame: JoinGame
+    ): GameDetails {
+        val queryMap = mutableMapOf<String, String>()
+        joinGame.variant?.let { queryMap["variant"] = it }
+        joinGame.opening?.let { queryMap["opening"] = it }
+        joinGame.timeLimit?.let { queryMap["timeLimit"] = it.toString() }
+        joinGame.boardSize?.let { queryMap["boardSize"] = it.toString() }
+
+        val request = requestGenerator.generateRequest(
+            url = Uris.Game.JOIN_GAME,
+            method = RequestMethod.POST,
+            headersMap = mapOf(
+                "Authorization" to token
+            ),
+            queryMap = queryMap,
+        )
+
+        val response: HttpResponse<GameDetails> =
+            requestGenerator.fetchRequest(request, joinGameHttpResponseType)
+        return response.details
+    }
 
     suspend fun getLobbyInfo() {
 //      TODO: implement

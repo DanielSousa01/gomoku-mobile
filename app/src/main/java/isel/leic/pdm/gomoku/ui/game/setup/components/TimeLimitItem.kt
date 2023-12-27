@@ -30,7 +30,11 @@ import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.GameOption
 
 @Composable
-fun TimeLimitItem(modifier: Modifier, option: GameOption<Int>) {
+fun TimeLimitItem(
+    modifier: Modifier,
+    option: GameOption<Int>,
+    setTimeLimit: (Int?) -> Unit
+) {
     Log.v("TimeLimitItem", option.values.toString())
     val options = option.values
     var optionValue by remember { mutableStateOf(options[0]) }
@@ -62,6 +66,7 @@ fun TimeLimitItem(modifier: Modifier, option: GameOption<Int>) {
                 onClick = {
                     if (optionValue - 1 in options[0]..options[options.size - 1]) {
                         optionValue--
+                        setTimeLimit(optionValue)
                     }
                 })
             {
@@ -75,6 +80,7 @@ fun TimeLimitItem(modifier: Modifier, option: GameOption<Int>) {
                 onClick = {
                     if (optionValue + 1 in options[0]..options[options.size - 1]) {
                         optionValue++
+                        setTimeLimit(optionValue)
                     }
                 })
             {

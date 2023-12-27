@@ -77,6 +77,7 @@ class HomeViewModel(
         val internalUserInfo = checkNotNull(userInfo.value) { "The user is not logged in." }
 
         viewModelScope.launch {
+
             runCatching {
                 services.userServices.logout(internalUserInfo.accessToken)
             }

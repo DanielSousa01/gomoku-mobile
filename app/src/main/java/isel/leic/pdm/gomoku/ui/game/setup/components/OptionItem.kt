@@ -28,7 +28,13 @@ import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.GameOption
 
 @Composable
-fun <T> OptionItem(modifier: Modifier, option: GameOption<T>) {
+fun <T> OptionItem(
+    modifier: Modifier,
+    option: GameOption<T>,
+    setVariant: (T?) -> Unit,
+    setOpening: (T?) -> Unit,
+    setBoardSize: (T?) -> Unit
+) {
 
     var expanded by remember { mutableStateOf(false) }
     var optionValue by remember { mutableStateOf("") }
@@ -72,6 +78,9 @@ fun <T> OptionItem(modifier: Modifier, option: GameOption<T>) {
                             color = Color.White
                         )
                     }, onClick = {
+                        setVariant(it)
+                        setOpening(it)
+                        setBoardSize(it)
                         optionValue = it.toString()
                         expanded = false
                     })

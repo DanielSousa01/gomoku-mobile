@@ -11,6 +11,7 @@ import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
+import isel.leic.pdm.gomoku.ui.game.play.BoardActivity
 import isel.leic.pdm.gomoku.ui.game.setup.components.GameSetupView
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
@@ -46,7 +47,9 @@ class GameSetupActivity : AppActivity() {
                         }
                         GameSetupView(
                             options = gameOptions,
-                            onPlay = { }
+                            onPlay = {joinGame ->
+                                gameSetupViewModel.fetchJoinGame(joinGame)
+                            }
                         )
                     },
                     onLoading = {
@@ -60,4 +63,5 @@ class GameSetupActivity : AppActivity() {
             }
         }
     }
+
 }
