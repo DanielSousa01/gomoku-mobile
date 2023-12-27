@@ -23,7 +23,10 @@ class HomeServices(
             url = AppConfig.Uris.Misc.ABOUT,
         )
 
-        return requestGenerator.fetchRequest(request, aboutHttpResponseType)
+        val response: HttpResponse<About> =
+            requestGenerator.fetchRequest(request, aboutHttpResponseType)
+
+        return response.details
     }
 
     suspend fun getLeaderboard(): Leaderboard {
@@ -31,7 +34,10 @@ class HomeServices(
             url = AppConfig.Uris.Misc.LEADERBOARD,
         )
 
-        return requestGenerator.fetchRequest(request, leaderboardHttpResponseType)
+        val response: HttpResponse<Leaderboard> =
+            requestGenerator.fetchRequest(request, leaderboardHttpResponseType)
+
+        return response.details
     }
 }
 

@@ -5,24 +5,36 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import isel.leic.pdm.gomoku.core.SessionInfoRepository
+import isel.leic.pdm.gomoku.domain.game.GameInfo
 import isel.leic.pdm.gomoku.domain.user.UserInfo
-import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import kotlinx.coroutines.flow.first
 
 private const val USER_INFO_KEY = "user_name"
 private const val USER_ID_KEY = "user_id"
 private const val USER_ACCESS_TOKEN = "user_access_token"
+private const val GAME_ID_KEY = "game_id"
+private const val GAME_SIDE_KEY = "game_side"
 
 //TODO: maybe change later to SessionDataStore
-class UserInfoDataStore(
+class SessionInfoDataStore(
     private val dataStore: DataStore<Preferences>,
-) : UserInfoRepository {
+) : SessionInfoRepository {
 
     private val userInfoKey = stringPreferencesKey(USER_INFO_KEY)
     private val userIdKey = intPreferencesKey(USER_ID_KEY)
     private val userAccessTokenKey = stringPreferencesKey(USER_ACCESS_TOKEN)
 
+    private val gameIdKey = intPreferencesKey(GAME_ID_KEY)
+    private val gameSideKey = stringPreferencesKey(GAME_SIDE_KEY)
+
+//  USER
+
     //  TODO: check if we store the username and who to achieve that
+    /**
+     * Gets the user info from the data store.
+     * @return the user info if it exists, otherwise returns null.
+     */
     override suspend fun getUserInfo(): UserInfo? {
         val preferences = dataStore.data.first()
 
@@ -41,6 +53,10 @@ class UserInfoDataStore(
         }
     }
 
+    /**
+     * Sets the user info in the data store.
+     * @param userInfo the user info to be stored.
+     */
     override suspend fun setUserInfo(userInfo: UserInfo) {
         dataStore.edit { preferences ->
             preferences[userIdKey] = userInfo.id
@@ -49,11 +65,58 @@ class UserInfoDataStore(
         }
     }
 
+    /**
+     * Clears the user info from the data store.
+     */
     override suspend fun clearUserInfo() {
         dataStore.edit { preferences ->
             preferences.remove(userIdKey)
             preferences.remove(userInfoKey)
             preferences.remove(userAccessTokenKey)
+        }
+    }
+
+//  GAME
+
+    /**
+     * Gets the game info from the data store.
+     * @return the game info if it exists, otherwise returns null.
+     */
+    override suspend fun getGameInfo(): GameInfo? {
+        val preferences = dataStore.data.first()
+
+        val gameId = preferences[gameIdKey]
+        val gameSide = preferences[gameSideKey]
+
+        return if (gameId != null && gameSide != null) {
+            GameInfo(
+                id = gameId,
+                side = gameSide[0]
+            )
+        } else {
+            null
+        }
+    }
+
+
+    /**
+     * Sets the game info in the data store.
+     * @param gameInfo the game info to be stored.
+     */
+    override suspend fun setGameInfo(gameInfo: GameInfo) {
+        dataStore.edit { preferences ->
+            preferences[gameIdKey] = gameInfo.id
+            preferences[gameSideKey] = gameInfo.side.toString()
+        }
+    }
+
+    /**
+     * Clears the game info from the data store.
+     */
+    override suspend fun clearGameInfo() {
+        dataStore.edit { preferences ->
+            preferences.remove(gameIdKey)
+            preferences.remove(gameSideKey)
         }
     }
 }

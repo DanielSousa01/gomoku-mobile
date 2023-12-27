@@ -5,6 +5,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
+import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
@@ -14,7 +15,6 @@ import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
 import isel.leic.pdm.gomoku.domain.user.UserInfo
-import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import isel.leic.pdm.gomoku.service.AppServices
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 
 class HomeViewModel(
     private val services: AppServices,
-    private val userInfoRepository: UserInfoRepository
+    private val sessionInfoRepository: SessionInfoRepository
 ) : AppViewModel() {
 
     private val _aboutFlow: MutableStateFlow<IOState<About?>> = MutableStateFlow(idle())
@@ -68,7 +68,7 @@ class HomeViewModel(
 
     fun getUserInfo() {
         viewModelScope.launch {
-            val userInfoResult = runCatching { userInfoRepository.getUserInfo() }
+            val userInfoResult = runCatching { sessionInfoRepository.getUserInfo() }
             userInfo.value = userInfoResult.getOrNull()
         }
     }
@@ -77,16 +77,18 @@ class HomeViewModel(
         val internalUserInfo = checkNotNull(userInfo.value) { "The user is not logged in." }
 
         viewModelScope.launch {
-            userInfoRepository.clearUserInfo()
-            userInfo.value = null
-
             runCatching {
                 services.userServices.logout(internalUserInfo.accessToken)
-            }.onFailure {
-//              TODO: Handle error
-                userInfoRepository.setUserInfo(internalUserInfo)
-                Log.e("HomeViewModel", "Failed to logout user.", it)
             }
+                .onSuccess {
+                    sessionInfoRepository.clearUserInfo()
+                    userInfo.value = null
+                }
+                .onFailure {
+//              TODO: Handle error
+                    sessionInfoRepository.setUserInfo(internalUserInfo)
+                    Log.e("HomeViewModel", "Failed to logout user.", it)
+                }
         }
     }
 }

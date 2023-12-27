@@ -19,6 +19,12 @@ class UserServices(
 
         private val loginHttpResponseType =
             object : TypeToken<HttpResponse<LoginModel>>() {}.type
+
+        private val userDetailsHttpResponseType =
+            object : TypeToken<HttpResponse<UserDetailsModel>>() {}.type
+
+        private val emptyHttpResponseType =
+            object : TypeToken<HttpResponse<Any?>>() {}.type
     }
 
     suspend fun signUp(username: String, password: String): SignUpModel {
@@ -28,7 +34,9 @@ class UserServices(
             bodyMap = mapOf("name" to username, "password" to password)
         )
 
-        return requestGenerator.fetchRequest(request, signUpHttpResponseType)
+        val response: HttpResponse<SignUpModel> =
+            requestGenerator.fetchRequest(request, signUpHttpResponseType)
+        return response.details
     }
 
     suspend fun login(username: String, password: String): LoginModel {
@@ -38,10 +46,12 @@ class UserServices(
             bodyMap = mapOf("name" to username, "password" to password)
         )
 
-        return requestGenerator.fetchRequest(request, loginHttpResponseType)
+        val response: HttpResponse<LoginModel> =
+            requestGenerator.fetchRequest(request, loginHttpResponseType)
+        return response.details
     }
 
-    suspend fun logout(token: String) {
+    suspend fun logout(token: String): String {
 
         val request = requestGenerator.generateRequest(
             url = Uris.Users.LOGOUT,
@@ -50,12 +60,14 @@ class UserServices(
                 "Authorization" to token
             ),
         )
-//      TODO: CHECK THIS
-        return requestGenerator.fetchRequest(request)
+        val response: HttpResponse<Any?> =
+            requestGenerator.fetchRequest(request, emptyHttpResponseType)
+
+        return response.message
     }
 
     //  TODO: check return type in empty response
-    suspend fun validateToken(token: String): Boolean {
+    suspend fun validateToken(token: String): String {
 
         val request = requestGenerator.generateRequest(
             url = Uris.Users.VALIDATE_TOKEN,
@@ -65,7 +77,9 @@ class UserServices(
         )
 
 //      TODO: CHECK THIS
-        return requestGenerator.fetchRequest(request)
+        val response: HttpResponse<Any?> =
+            requestGenerator.fetchRequest(request, emptyHttpResponseType)
+        return response.message
     }
 
     //  TODO: check
@@ -79,7 +93,8 @@ class UserServices(
             url = uri,
             queryMap = queryMap
         )
-
-        return requestGenerator.fetchRequest(request)
+        val response: HttpResponse<UserDetailsModel> =
+            requestGenerator.fetchRequest(request, userDetailsHttpResponseType)
+        return response.details
     }
 }

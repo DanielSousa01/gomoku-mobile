@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
+import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.auth.AuthActivity
 import isel.leic.pdm.gomoku.ui.game.setup.GameSetupActivity
@@ -38,9 +39,9 @@ class HomeActivity : AppActivity() {
             val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
             val userInfo by viewModel.userInfo
 
-            viewModel.getUserInfo()
-            viewModel.fetchAbout()
-            viewModel.fetchLeaderboard()
+            if (userInfo == null) viewModel.getUserInfo()
+            if (aboutState is Idle) viewModel.fetchAbout()
+            if (leaderboardState is Idle) viewModel.fetchLeaderboard()
 
             GomokuTheme {
                 HomeView(

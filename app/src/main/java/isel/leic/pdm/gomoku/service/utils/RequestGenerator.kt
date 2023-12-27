@@ -59,7 +59,7 @@ class RequestGenerator(
     }
 
     //  TODO: check response type nullability
-    suspend fun <T> fetchRequest(request: Request, responseType: Type? = null): T =
+    suspend fun <T> fetchRequest(request: Request, responseType: Type? = null): HttpResponse<T> =
         suspendCoroutine { continuation ->
             client.newCall(request).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
@@ -69,20 +69,15 @@ class RequestGenerator(
                 override fun onResponse(call: Call, response: Response) {
                     val body = response.body
                     if (!response.isSuccessful || body == null) {
-                        if (body != null)
-                            continuation.processJsonResponse(
-                                gson,
-                                body,
-                                ServicesError.NoServerConnection
-                            )
-                        else continuation.resumeWith(Result.failure(ServicesError.UnknownError))
+//                      TODO: check if this is correct
+                        continuation.resumeWith(Result.failure(ServicesError.UnknownError))
                     } else {
                         val responseTypeNotNull = checkNotNull(responseType) {
                             "Response type must be provided"
                         }
                         val dto: HttpResponse<T> =
                             gson.fromJson(body.string(), responseTypeNotNull)
-                        continuation.resumeWith(Result.success(dto.details))
+                        continuation.resumeWith(Result.success(dto))
                     }
                 }
             })

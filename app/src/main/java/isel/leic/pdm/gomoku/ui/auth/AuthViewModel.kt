@@ -4,19 +4,19 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
+import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
 import isel.leic.pdm.gomoku.domain.user.UserInfo
-import isel.leic.pdm.gomoku.domain.user.UserInfoRepository
 import isel.leic.pdm.gomoku.service.AppServices
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
     private val services: AppServices,
-    private val userInfoRepository: UserInfoRepository
+    private val sessionInfoRepository: SessionInfoRepository
 ) : AppViewModel() {
     private var _state: MutableState<IOState<Unit>> = mutableStateOf(idle())
 
@@ -32,14 +32,13 @@ class AuthViewModel(
             }
             loginResult.fold(
                 onSuccess = {
-//                  TODO: check the way we store the username
                     val userInfo = UserInfo(
                         id = it.userId,
                         username = username,
                         accessToken = it.token
                     )
 
-                    userInfoRepository.setUserInfo(userInfo)
+                    sessionInfoRepository.setUserInfo(userInfo)
                     _state.value = loaded(Result.success(Unit))
                 },
                 onFailure = {
@@ -68,33 +67,7 @@ class AuthViewModel(
         }
     }
 
-    //  TODO: check if this is the correct module to implement logout maybe it should be in the home module
-    fun logout() {
-        check(_state.value is Idle) { "The view model is not in the idle state." }
-
-        _state.value = loading()
-        viewModelScope.launch {
-            val userInfo = userInfoRepository.getUserInfo()
-
-            checkNotNull(userInfo) { "User info is null" }
-
-            val logoutResult = runCatching {
-                services.userServices.logout(userInfo.accessToken)
-            }
-            logoutResult.fold(
-                onSuccess = {
-                    userInfoRepository.clearUserInfo()
-                    _state.value = loaded(Result.success(Unit))
-                },
-                onFailure = {
-                    _state.value = loaded(Result.failure(it))
-                }
-            )
-        }
-    }
-
 //  TODO: implement validate token
-//  TODO: implement get user details
 
     fun resetStateToIdle() {
         check(_state.value !is Idle) { "The view model is already in the idle state." }

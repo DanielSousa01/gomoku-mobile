@@ -1,13 +1,8 @@
 package isel.leic.pdm.gomoku.service
 
-import isel.leic.pdm.gomoku.core.AppConfig.Uris
-import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
-import isel.leic.pdm.gomoku.domain.game.GameDetails
-import isel.leic.pdm.gomoku.domain.game.GameOpening
+import isel.leic.pdm.gomoku.core.AppConfig
 import isel.leic.pdm.gomoku.domain.game.GameRules
-import isel.leic.pdm.gomoku.domain.game.GameVariant
 import isel.leic.pdm.gomoku.service.utils.RequestGenerator
-import isel.leic.pdm.gomoku.service.utils.RequestMethod
 import isel.leic.pdm.gomoku.ui.game.play.model.GameInfoDTO
 import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
 
@@ -21,7 +16,7 @@ class GameServices(
 
     suspend fun getGameRules(): GameRules {
         val request = requestGenerator.generateRequest(
-            url = Uris.Game.GET_LOBBY_RULES
+            url = AppConfig.Uris.Game.GET_LOBBY_RULES
         )
 
         return requestGenerator.fetchRequest(request)
