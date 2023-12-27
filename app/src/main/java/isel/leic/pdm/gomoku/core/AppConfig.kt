@@ -5,7 +5,7 @@ import isel.leic.pdm.gomoku.domain.home.about.DevInfo
 object AppConfig {
     object Uris {
         private const val BASE_URI =
-            "https://8afa-2001-818-dd42-b100-7c08-7d37-7a6e-6fc6.ngrok-free.app"
+            "https://78d2-2001-818-dd71-ee00-641e-d8df-944-dca6.ngrok-free.app"
 
         private const val API_URI = "$BASE_URI/api"
 
@@ -26,7 +26,7 @@ object AppConfig {
         object Game {
             private const val GAME_PREFIX = "$API_URI/game"
             const val JOIN_GAME = "$GAME_PREFIX/join"
-            const val GET_LOBBY_RULES = "$GAME_PREFIX/options"
+            const val GET_LOBBY_OPTIONS = "$GAME_PREFIX/options"
             const val GET_LOBBY_INFO = "$GAME_PREFIX/lobby/{id}"
             const val RESIGN = "$GAME_PREFIX/{id}/resign"
             const val GET_GAME_INFO = "$GAME_PREFIX/{id}"

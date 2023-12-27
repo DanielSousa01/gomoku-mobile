@@ -29,6 +29,12 @@
             />
 
         <activity
+            android:name=".ui.game.setup.GameSetupActivity"
+            android:exported="false"
+            android:label="GameSetup"
+            android:theme="@style/Theme.Gomoku"
+            />
+        <activity
             android:name=".ui.home.HomeActivity"
             android:exported="true"
             android:theme="@style/Theme.Gomoku.Splash">

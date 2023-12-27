@@ -1,23 +1,38 @@
 package isel.leic.pdm.gomoku.ui.game.setup
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
-import isel.leic.pdm.gomoku.domain.game.GameOption
+import isel.leic.pdm.gomoku.domain.IOState
+import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.game.GameRules
+import isel.leic.pdm.gomoku.domain.idle
+import isel.leic.pdm.gomoku.domain.loaded
+import isel.leic.pdm.gomoku.domain.loading
 import isel.leic.pdm.gomoku.service.AppServices
-import isel.leic.pdm.gomoku.service.GameServices
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class GameSetupViewModel(
     private val services: AppServices,
     private val sessionInfoRepository: SessionInfoRepository
 ) : AppViewModel() {
 
-    private var gameOptions: List<GameOption> by mutableStateOf(listOf())
+    private val _gameOptions: MutableStateFlow<IOState<GameRules?>> = MutableStateFlow(idle())
 
-    fun fetchGameOptions(services: GameServices) {
-//        gameOptions = services.fetchGameInfo()
+
+    val gameOptions: Flow<IOState<GameRules?>> get() = _gameOptions.asStateFlow()
+
+    fun fetchOptions() {
+        check(_gameOptions.value is Idle) { "The view model is not in the idle state." }
+
+        _gameOptions.value = loading()
+        viewModelScope.launch {
+            val gameOptionsResult = runCatching { services.gameServices.getGameOptions() }
+            _gameOptions.value = loaded(gameOptionsResult)
+        }
     }
 
 }

@@ -10,11 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import isel.leic.pdm.gomoku.domain.game.GameOption
+import isel.leic.pdm.gomoku.domain.game.GameRules
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 @Composable
-fun GameSetupView(options: List<GameOption>) {
+fun GameSetupView(options: GameRules, onPlay: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
@@ -35,12 +35,12 @@ fun GameSetupView(options: List<GameOption>) {
 fun GameSetupViewPreview() {
     GomokuTheme {
         GameSetupView(
-            options = listOf(
-                GameOption("Option 1", listOf("1", "2", "3")),
-                GameOption("Option 2", listOf("1", "2", "3")),
-                GameOption("Option 3", listOf("1", "2", "3")),
-                GameOption("Option 4", listOf("1", "2", "3")),
+            options = GameRules(
+                variants = listOf("1", "2", "3"),
+                openings = listOf("1", "2", "3"),
+                boardSizes = listOf(1, 2, 3),
+                timeLimits = listOf(1, 2, 3)
             )
-        )
+        ) {}
     }
 }

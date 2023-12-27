@@ -17,7 +17,7 @@ fun ContainerHeader(
     family: FontFamily,
     color: Color = Color.White
 ) {
-    Row {
+    Row(modifier = modifier) {
         Text(
             text = text,
             fontSize = size, fontFamily = family,

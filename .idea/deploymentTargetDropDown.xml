@@ -2,7 +2,22 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="App">
+      <entry key="GameOptionsView">
+        <State />
+      </entry>
+      <entry key="GameSetupContentPreview">
+        <State />
+      </entry>
+      <entry key="GameSetupViewPreview">
+        <State />
+      </entry>
+      <entry key="OptionItemPreview">
+        <State />
+      </entry>
+      <entry key="OptionsContainerPreview">
+        <State />
+      </entry>
+      <entry key="app">
         <State />
       </entry>
     </value>
