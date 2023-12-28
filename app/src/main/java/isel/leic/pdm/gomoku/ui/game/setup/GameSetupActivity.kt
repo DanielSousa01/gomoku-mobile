@@ -34,8 +34,9 @@ class GameSetupActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val gameOptionState by gameSetupViewModel.gameOptions.collectAsStateWithLifecycle(idle())
-
+            val gameDetailsState by gameSetupViewModel.gameDetails.collectAsStateWithLifecycle(idle())
             gameSetupViewModel.fetchOptions()
+
             GomokuTheme {
 
                 UiUtils.handleLoadedState(
@@ -63,5 +64,7 @@ class GameSetupActivity : AppActivity() {
             }
         }
     }
+
+
 
 }

@@ -1,6 +1,6 @@
 package isel.leic.pdm.gomoku.core
 
-import isel.leic.pdm.gomoku.domain.game.GameInfo
+import isel.leic.pdm.gomoku.domain.game.GamePlayerInfo
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 
 interface SessionInfoRepository {
@@ -10,8 +10,8 @@ interface SessionInfoRepository {
     suspend fun clearUserInfo()
 
     //  GAME
-    suspend fun getGameInfo(): GameInfo?
-    suspend fun setGameInfo(gameInfo: GameInfo)
+    suspend fun getGameInfo(): GamePlayerInfo?
+    suspend fun setGameInfo(gamePlayerInfo: GamePlayerInfo)
     suspend fun clearGameInfo()
 
 }

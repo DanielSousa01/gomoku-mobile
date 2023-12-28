@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
-import isel.leic.pdm.gomoku.domain.game.GameInfo
+import isel.leic.pdm.gomoku.domain.game.GamePlayerInfo
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 import kotlinx.coroutines.flow.first
 
@@ -25,7 +25,7 @@ class SessionInfoDataStore(
     private val userIdKey = intPreferencesKey(USER_ID_KEY)
     private val userAccessTokenKey = stringPreferencesKey(USER_ACCESS_TOKEN)
 
-    private val gameIdKey = intPreferencesKey(GAME_ID_KEY)
+    private val gameIdKey = stringPreferencesKey(GAME_ID_KEY)
     private val gameSideKey = stringPreferencesKey(GAME_SIDE_KEY)
 
 //  USER
@@ -82,14 +82,14 @@ class SessionInfoDataStore(
      * Gets the game info from the data store.
      * @return the game info if it exists, otherwise returns null.
      */
-    override suspend fun getGameInfo(): GameInfo? {
+    override suspend fun getGameInfo(): GamePlayerInfo? {
         val preferences = dataStore.data.first()
 
         val gameId = preferences[gameIdKey]
         val gameSide = preferences[gameSideKey]
 
         return if (gameId != null && gameSide != null) {
-            GameInfo(
+            GamePlayerInfo(
                 id = gameId,
                 side = gameSide[0]
             )
@@ -101,12 +101,12 @@ class SessionInfoDataStore(
 
     /**
      * Sets the game info in the data store.
-     * @param gameInfo the game info to be stored.
+     * @param gamePlayerInfo the game info to be stored.
      */
-    override suspend fun setGameInfo(gameInfo: GameInfo) {
+    override suspend fun setGameInfo(gamePlayerInfo: GamePlayerInfo) {
         dataStore.edit { preferences ->
-            preferences[gameIdKey] = gameInfo.id
-            preferences[gameSideKey] = gameInfo.side.toString()
+            preferences[gameIdKey] = gamePlayerInfo.id
+            preferences[gameSideKey] = gamePlayerInfo.side.toString()
         }
     }
 

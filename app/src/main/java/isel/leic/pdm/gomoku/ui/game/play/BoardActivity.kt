@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
 import isel.leic.pdm.gomoku.core.AppActivity
+import isel.leic.pdm.gomoku.ui.game.play.components.BoardView
 import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
 
 class BoardActivity : AppActivity() {
@@ -39,9 +40,7 @@ class BoardActivity : AppActivity() {
             viewModel.fetchGameInfo(it)
             setContent {
 
-                /* BoardView(
-
-                 )*/
+                 //BoardView(it.boardSize,true, emptyList(),null)
             }
         }
 

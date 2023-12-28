@@ -2,14 +2,17 @@ package isel.leic.pdm.gomoku.service
 
 import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig.Uris
+import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
 import isel.leic.pdm.gomoku.domain.HttpResponse
-import isel.leic.pdm.gomoku.domain.game.GameDetails
+import isel.leic.pdm.gomoku.domain.game.GameInfo
 import isel.leic.pdm.gomoku.domain.game.GameRules
 import isel.leic.pdm.gomoku.domain.game.JoinGame
+import isel.leic.pdm.gomoku.domain.user.AuthUser
 import isel.leic.pdm.gomoku.service.utils.RequestGenerator
 import isel.leic.pdm.gomoku.service.utils.RequestMethod
 import isel.leic.pdm.gomoku.ui.game.play.model.GameInfoDTO
 import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
+import java.util.UUID
 
 class GameServices(
     private val requestGenerator: RequestGenerator
@@ -20,7 +23,7 @@ class GameServices(
             object : TypeToken<HttpResponse<GameRules>>() {}.type
 
         private val joinGameHttpResponseType =
-            object : TypeToken<HttpResponse<GameDetails>>() {}.type
+            object : TypeToken<HttpResponse<GameInfo.GameDetails>>() {}.type
     }
 
 
@@ -43,7 +46,7 @@ class GameServices(
     suspend fun joinGame(
         token: String,
         joinGame: JoinGame
-    ): GameDetails {
+    ): GameInfo.GameDetails {
         val queryMap = mutableMapOf<String, String>()
         joinGame.variant?.let { queryMap["variant"] = it }
         joinGame.opening?.let { queryMap["opening"] = it }
@@ -59,7 +62,7 @@ class GameServices(
             queryMap = queryMap,
         )
 
-        val response: HttpResponse<GameDetails> =
+        val response: HttpResponse<GameInfo.GameDetails> =
             requestGenerator.fetchRequest(request, joinGameHttpResponseType)
         return response.details
     }
@@ -68,8 +71,16 @@ class GameServices(
 //      TODO: implement
     }
 
-    suspend fun getGameInfo() {
-//      TODO: implement
+    suspend fun getGameInfo(gameId: String): GameInfo.GameDetails {
+        val request = requestGenerator.generateRequest(
+            url = Uris.Game.GET_GAME_INFO.setId(gameId),
+            method = RequestMethod.GET,
+        )
+
+        val response: HttpResponse<GameInfo.GameDetails> =
+            requestGenerator.fetchRequest(request, joinGameHttpResponseType)
+
+        return response.details
     }
 
     //  TODO: change to parameter x and y to move object in future

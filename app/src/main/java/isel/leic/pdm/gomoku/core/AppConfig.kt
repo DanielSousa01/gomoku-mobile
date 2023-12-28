@@ -5,7 +5,7 @@ import isel.leic.pdm.gomoku.domain.home.about.DevInfo
 object AppConfig {
     object Uris {
         private const val BASE_URI =
-            "https://78d2-2001-818-dd71-ee00-641e-d8df-944-dca6.ngrok-free.app"
+            "https://b946-2001-818-dd71-ee00-e900-8399-6b30-73ac.ngrok-free.app"
 
         private const val API_URI = "$BASE_URI/api"
 
