@@ -7,17 +7,17 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
+import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
 import isel.leic.pdm.gomoku.ui.game.play.BoardActivity
-import isel.leic.pdm.gomoku.ui.game.setup.components.GameSetupView
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 class GameSetupActivity : AppActivity() {
-    private val gameSetupViewModel by buildViewModel(::GameSetupViewModel)
 
+    private val viewModel by buildViewModel(::GameSetupViewModel)
 
     companion object {
         fun navigate(context: Context) {
@@ -28,17 +28,15 @@ class GameSetupActivity : AppActivity() {
         }
     }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         setContent {
-            val gameOptionState by gameSetupViewModel.gameOptions.collectAsStateWithLifecycle(idle())
-            val gameDetailsState by gameSetupViewModel.gameDetails.collectAsStateWithLifecycle(idle())
-            gameSetupViewModel.fetchOptions()
+            val gameOptionState by viewModel.gameOptions.collectAsStateWithLifecycle(idle())
+            val gameState by viewModel.gameState.collectAsStateWithLifecycle(idle())
+
+            if (gameOptionState is Idle) viewModel.getOptions()
 
             GomokuTheme {
-
                 UiUtils.handleLoadedState(
                     state = gameOptionState,
                     onLoaded = {
@@ -48,8 +46,8 @@ class GameSetupActivity : AppActivity() {
                         }
                         GameSetupView(
                             options = gameOptions,
-                            onPlay = {joinGame ->
-                                gameSetupViewModel.fetchJoinGame(joinGame)
+                            onPlay = { joinGame ->
+                                viewModel.joinGame(joinGame)
                             }
                         )
                     },
@@ -57,14 +55,25 @@ class GameSetupActivity : AppActivity() {
                         LoadingScreen()
                     },
                     onErrorTitle = "Error loading game options",
-                    onErrorRetry = { gameSetupViewModel.fetchOptions() },
-                    fallbackUi = {
-                    }
+                    onErrorRetry = { viewModel.getOptions() },
                 )
+
+                UiUtils.handleLoadedState(
+                    state = gameState,
+                    onLoaded = { /*TODO*/ },
+                    onLoading = { LoadingScreen() },
+                    onErrorRetry = { navigateToGame() },
+                    onErrorTitle = "Error joining game"
+                )
+
+
             }
         }
     }
 
+    private fun navigateToGame() {
+        BoardActivity.navigate(this)
+    }
 
 
 }

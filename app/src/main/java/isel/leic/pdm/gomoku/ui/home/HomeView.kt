@@ -44,7 +44,6 @@ fun HomeView(
     onLogout: () -> Unit = {},
     onSendEmail: (String) -> Unit = {}
 ) {
-//  TODO: to be removed
     val pagerState =
         rememberPagerState(
             initialPage = 1,

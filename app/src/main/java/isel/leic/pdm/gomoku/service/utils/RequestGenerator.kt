@@ -72,6 +72,7 @@ class RequestGenerator(
 //                      TODO: check if this is correct
                         continuation.resumeWith(Result.failure(ServicesError.UnknownError))
                     } else {
+
                         val responseTypeNotNull = checkNotNull(responseType) {
                             "Response type must be provided"
                         }

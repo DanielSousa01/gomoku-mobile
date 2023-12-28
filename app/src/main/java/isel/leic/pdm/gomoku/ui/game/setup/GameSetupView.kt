@@ -1,10 +1,8 @@
-package isel.leic.pdm.gomoku.ui.game.setup.components
+package isel.leic.pdm.gomoku.ui.game.setup
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -12,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import isel.leic.pdm.gomoku.domain.game.GameRules
 import isel.leic.pdm.gomoku.domain.game.JoinGame
+import isel.leic.pdm.gomoku.ui.game.setup.components.GameSetupContent
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 @Composable
@@ -26,9 +25,6 @@ fun GameSetupView(
         contentAlignment = Alignment.Center
     ) {
         GameSetupContent(
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.6f),
             options = options,
             onPlay = onPlay
         )

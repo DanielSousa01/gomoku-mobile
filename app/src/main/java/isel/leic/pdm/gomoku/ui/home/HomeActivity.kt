@@ -16,9 +16,6 @@ import isel.leic.pdm.gomoku.ui.auth.AuthActivity
 import isel.leic.pdm.gomoku.ui.game.setup.GameSetupActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
-
-const val HomeTestTag = "Home Test Tag"
-
 class HomeActivity : AppActivity() {
 
     private val viewModel by buildViewModel(::HomeViewModel)
@@ -40,6 +37,8 @@ class HomeActivity : AppActivity() {
             val userInfo by viewModel.userInfo
 
             if (userInfo == null) viewModel.getUserInfo()
+            if (userInfo != null) viewModel.validateToken()
+
             if (aboutState is Idle) viewModel.fetchAbout()
             if (leaderboardState is Idle) viewModel.fetchLeaderboard()
 
@@ -50,7 +49,12 @@ class HomeActivity : AppActivity() {
                     leaderboardState = leaderboardState,
                     fetchAbout = viewModel::fetchAbout,
                     refreshLeaderboard = viewModel::refreshLeaderboard,
-                    onPlay = ::navigateToGameSetup,
+                    onPlay = {
+                        viewModel.validateToken(
+                            redirectSuccess = { navigateToGameSetup() },
+                            redirectFailure = { navigateToLogin() }
+                        )
+                    },
                     onLogin = ::navigateToLogin,
                     onLogout = viewModel::logout,
                     onSendEmail = ::onSendEmail

@@ -11,7 +11,8 @@ interface SessionInfoRepository {
 
     //  GAME
     suspend fun getGameInfo(): GamePlayerInfo?
-    suspend fun setGameInfo(gamePlayerInfo: GamePlayerInfo)
+    suspend fun setGameId(gameId: String)
+    suspend fun setGameSide(gameSide: Char)
     suspend fun clearGameInfo()
 
 }

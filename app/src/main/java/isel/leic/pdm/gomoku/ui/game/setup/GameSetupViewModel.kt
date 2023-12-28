@@ -1,18 +1,19 @@
 package isel.leic.pdm.gomoku.ui.game.setup
 
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
-import isel.leic.pdm.gomoku.domain.game.GameInfo
-import isel.leic.pdm.gomoku.domain.game.GamePlayerInfo
 import isel.leic.pdm.gomoku.domain.game.GameRules
 import isel.leic.pdm.gomoku.domain.game.JoinGame
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
+import isel.leic.pdm.gomoku.domain.user.UserInfo
 import isel.leic.pdm.gomoku.service.AppServices
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,11 +25,14 @@ class GameSetupViewModel(
 ) : AppViewModel() {
 
     private val _gameOptions: MutableStateFlow<IOState<GameRules?>> = MutableStateFlow(idle())
-    private val _gameDetails: MutableStateFlow<IOState<GameInfo.GameDetails?>> = MutableStateFlow(idle())
+
+    private val _gameState: MutableStateFlow<IOState<Unit>> =
+        MutableStateFlow(idle())
 
     val gameOptions: Flow<IOState<GameRules?>> get() = _gameOptions.asStateFlow()
-    val gameDetails: Flow<IOState<GameInfo.GameDetails?>> get() = _gameDetails.asStateFlow()
-    fun fetchOptions() {
+    val gameState: Flow<IOState<Unit>> get() = _gameState.asStateFlow()
+
+    fun getOptions() {
         check(_gameOptions.value is Idle) { "The view model is not in the idle state." }
 
         _gameOptions.value = loading()
@@ -38,56 +42,56 @@ class GameSetupViewModel(
         }
     }
 
-    fun fetchJoinGame(
-        joinGame: JoinGame
-    ) {
-        check(_gameDetails.value is Idle) { "The view model is not in the idle state." }
-        _gameDetails.value = loading()
+    fun joinGame(joinGame: JoinGame) {
+        check(_gameState.value is Idle) { "The view model is not in the idle state." }
+
+        _gameState.value = loading()
         viewModelScope.launch {
-            val userInfo = checkNotNull(sessionInfoRepository.getUserInfo() )
-            val gameOptionsResult = runCatching {
+            val userInfo =
+                checkNotNull(sessionInfoRepository.getUserInfo()) { "The user info is null." }
 
-                services.gameServices.joinGame(userInfo.accessToken,joinGame)
+            runCatching {
+                services.gameServices.joinGame(userInfo.accessToken, joinGame)
             }
-            gameOptionsResult.fold(
-                onSuccess = {
-
-                    if(it.black == userInfo.id) {
-                        sessionInfoRepository.setGameInfo(GamePlayerInfo(it.id, 'B'))
-                    }else {
-                        sessionInfoRepository.setGameInfo(GamePlayerInfo(it.id, 'W'))
+                .onSuccess {
+                    if (it.rules == null) {
+                        sessionInfoRepository.setGameId(it.id)
+                        getLobbyInfo(userInfo, it.id)
+                    } else {
+                        sessionInfoRepository.setGameId(it.id)
+                        if (it.black == userInfo.id) sessionInfoRepository.setGameSide('B')
+                        else sessionInfoRepository.setGameSide('W')
                     }
-
-                    _gameDetails.value = loaded(Result.success(it))
-
-                },
-                onFailure = {
-                    _gameDetails.value = loaded(Result.failure(it))
+                    _gameState.value = loaded(Result.success(Unit))
                 }
-            )
+                .onFailure {
+                    Log.e("GameServices", "fetchJoinGame: $it")
+                    _gameState.value = loaded(Result.failure(it))
+                }
         }
     }
 
-
-    fun getGameDetails() {
-        _gameDetails.value = loading()
-        viewModelScope.launch {
-            val gameOptionsResult = runCatching {
-                val gameId = checkNotNull(sessionInfoRepository.getGameInfo()?.id)
-
-                services.gameServices.getGameInfo(gameId)
+    private suspend fun getLobbyInfo(userInfo: UserInfo, gameId: String) {
+//      temporary solution
+        var polling = true
+        while (polling) {
+            delay(2000)
+            runCatching {
+                services.gameServices.getLobbyInfo(userInfo.accessToken, gameId)
             }
-            gameOptionsResult.fold(
-                onSuccess = {
-                    if (it.black!=null && it.white!=null) {
-                        _gameDetails.value = loaded(Result.success(it))
+                .onSuccess { gameInfo ->
+                    if (gameInfo != null) {
+                        if (gameInfo.black == userInfo.id)
+                            sessionInfoRepository.setGameSide('B')
+                        else
+                            sessionInfoRepository.setGameSide('W')
+                        polling = false
                     }
-                },
-                onFailure = {
-                    _gameDetails.value = loaded(Result.failure(it))
                 }
-            )
+                .onFailure {
+                    Log.e("GameServices", "fetchJoinGame: $it")
+                    _gameState.value = loaded(Result.failure(it))
+                }
         }
     }
-
 }

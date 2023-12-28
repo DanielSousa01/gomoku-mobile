@@ -66,17 +66,15 @@ class UserServices(
         return response.message
     }
 
-    //  TODO: check return type in empty response
     suspend fun validateToken(token: String): String {
 
         val request = requestGenerator.generateRequest(
             url = Uris.Users.VALIDATE_TOKEN,
             headersMap = mapOf(
-                "Authorization" to "Bearer $token"
+                "Authorization" to token
             ),
         )
 
-//      TODO: CHECK THIS
         val response: HttpResponse<Any?> =
             requestGenerator.fetchRequest(request, emptyHttpResponseType)
         return response.message

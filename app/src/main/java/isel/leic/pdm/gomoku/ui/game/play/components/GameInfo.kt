@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.ui.app.components.playerInfo.PlayerInfo
+import isel.leic.pdm.gomoku.ui.game.play.BoardGrid
 import isel.leic.pdm.gomoku.ui.game.play.model.Piece
 
 @Composable

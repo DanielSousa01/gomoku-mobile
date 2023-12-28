@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.ui.game.setup.model
+package isel.leic.pdm.gomoku.domain.game
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

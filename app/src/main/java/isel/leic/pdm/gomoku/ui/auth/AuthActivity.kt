@@ -2,7 +2,6 @@ package isel.leic.pdm.gomoku.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import isel.leic.pdm.gomoku.core.AppActivity
@@ -21,7 +20,6 @@ class AuthActivity : AppActivity() {
             with(activity) {
                 val intent = Intent(this, AuthActivity::class.java)
                 startActivity(intent)
-                Log.v(AuthTestTag, "Activity started")
             }
         }
     }

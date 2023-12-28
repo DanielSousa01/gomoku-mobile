@@ -7,18 +7,16 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
 import isel.leic.pdm.gomoku.core.AppActivity
-import isel.leic.pdm.gomoku.ui.game.play.components.BoardView
-import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
+import isel.leic.pdm.gomoku.domain.game.SetupInfo
 
 class BoardActivity : AppActivity() {
 
     private val viewModel by buildViewModel(::BoardViewModel)
 
     companion object {
-        fun navigate(context: Context, setupInfo: SetupInfo) {
+        fun navigate(context: Context) {
             with(context) {
                 val intent = Intent(this, BoardActivity::class.java)
-                intent.putExtra(SETUP_INFO_EXTRA, setupInfo)
                 startActivity(intent)
             }
         }
@@ -40,7 +38,7 @@ class BoardActivity : AppActivity() {
             viewModel.fetchGameInfo(it)
             setContent {
 
-                 //BoardView(it.boardSize,true, emptyList(),null)
+                //BoardView(it.boardSize,true, emptyList(),null)
             }
         }
 

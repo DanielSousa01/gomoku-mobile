@@ -86,9 +86,25 @@ class HomeViewModel(
                     userInfo.value = null
                 }
                 .onFailure {
-//              TODO: Handle error
-                    sessionInfoRepository.setUserInfo(internalUserInfo)
+//                  TODO: Handle error
                     Log.e("HomeViewModel", "Failed to logout user.", it)
+                }
+        }
+    }
+
+    fun validateToken(redirectSuccess: () -> Unit = {}, redirectFailure: () -> Unit = {}) {
+        val internalUserInfo = checkNotNull(userInfo.value) { "The user is not logged in." }
+
+        viewModelScope.launch {
+            runCatching {
+                services.userServices.validateToken(internalUserInfo.accessToken)
+            }
+                .onSuccess {
+                    redirectSuccess()
+                }
+                .onFailure {
+                    sessionInfoRepository.clearUserInfo()
+                    redirectFailure()
                 }
         }
     }

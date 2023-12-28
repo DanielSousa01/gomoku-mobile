@@ -88,25 +88,33 @@ class SessionInfoDataStore(
         val gameId = preferences[gameIdKey]
         val gameSide = preferences[gameSideKey]
 
-        return if (gameId != null && gameSide != null) {
+        return if (gameId != null) {
             GamePlayerInfo(
                 id = gameId,
-                side = gameSide[0]
+                side = gameSide?.first()
             )
         } else {
             null
         }
     }
 
+    /**
+     * Sets the game Id in the data store.
+     * @param gameId the game id to be stored.
+     */
+    override suspend fun setGameId(gameId: String) {
+        dataStore.edit { preferences ->
+            preferences[gameIdKey] = gameId
+        }
+    }
 
     /**
-     * Sets the game info in the data store.
-     * @param gamePlayerInfo the game info to be stored.
+     * Sets the game side in the data store.
+     * @param gameSide the game side to be stored.
      */
-    override suspend fun setGameInfo(gamePlayerInfo: GamePlayerInfo) {
+    override suspend fun setGameSide(gameSide: Char) {
         dataStore.edit { preferences ->
-            preferences[gameIdKey] = gamePlayerInfo.id
-            preferences[gameSideKey] = gamePlayerInfo.side.toString()
+            preferences[gameSideKey] = gameSide.toString()
         }
     }
 

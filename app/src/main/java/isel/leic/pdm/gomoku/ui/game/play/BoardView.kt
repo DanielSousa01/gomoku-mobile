@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.ui.game.play.components
+package isel.leic.pdm.gomoku.ui.game.play
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
@@ -33,6 +33,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.UiUtils.UIConfig
+import isel.leic.pdm.gomoku.ui.game.play.components.GameInfo
 import isel.leic.pdm.gomoku.ui.game.play.model.Piece
 import isel.leic.pdm.gomoku.ui.theme.GambogeColor
 

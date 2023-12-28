@@ -6,9 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
+import isel.leic.pdm.gomoku.domain.game.SetupInfo
 import isel.leic.pdm.gomoku.service.AppServices
 import isel.leic.pdm.gomoku.ui.game.play.model.Piece
-import isel.leic.pdm.gomoku.ui.game.setup.model.SetupInfo
 import kotlinx.coroutines.launch
 
 class BoardViewModel(

@@ -1,9 +1,12 @@
 package isel.leic.pdm.gomoku.ui.app.features
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
@@ -15,11 +18,18 @@ import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 @Composable
 fun LoadingScreen() {
     GomokuTheme {
-        Column(
-            modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
-            horizontalAlignment = CenterHorizontally
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
         ) {
-            CircularProgressIndicator(Modifier.fillMaxSize(0.5f), strokeWidth = 5.dp)
+            Column(
+                modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
+                horizontalAlignment = CenterHorizontally
+            ) {
+                CircularProgressIndicator(Modifier.fillMaxSize(0.5f), strokeWidth = 5.dp)
+            }
         }
+
     }
 }

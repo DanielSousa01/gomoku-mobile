@@ -3,6 +3,8 @@ package isel.leic.pdm.gomoku.ui.game.setup.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -28,21 +30,18 @@ import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.GameOption
 
 @Composable
-fun <T> OptionItem(
-    modifier: Modifier,
+fun <T> RowScope.OptionItem(
     option: GameOption<T>,
-    setVariant: (T?) -> Unit,
-    setOpening: (T?) -> Unit,
-    setBoardSize: (T?) -> Unit
+    optionValue: T,
+    setOptionValue: (T) -> Unit,
 ) {
-
     var expanded by remember { mutableStateOf(false) }
-    var optionValue by remember { mutableStateOf("") }
-
 
     Button(
+        modifier = Modifier
+            .weight(1f)
+            .padding(5.dp),
         onClick = { expanded = true },
-        modifier = modifier,
         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
         shape = RoundedCornerShape(10.dp)
     ) {
@@ -52,53 +51,44 @@ fun <T> OptionItem(
         )
         {
             Text(
-                text = option.label, fontSize = 23.sp, color = Color.White,
+                text = option.label,
+                fontSize = 23.sp,
+                color = Color.White,
                 fontFamily = FontFamily(Font(R.font.lilitaone))
             )
-            if (optionValue != "") {
-                Text(
-                    text = optionValue, fontSize = 20.sp, color = Color.White,
-                    fontFamily = FontFamily(Font(R.font.lilitaone))
-                )
-            }
+
+            Text(
+                text = "$optionValue",
+                fontSize = 20.sp,
+                color = Color.White,
+                fontFamily = FontFamily(Font(R.font.lilitaone))
+            )
+
             DropdownMenu(
-                expanded = expanded, onDismissRequest = { expanded = false },
                 modifier = Modifier
                     .requiredSizeIn(maxHeight = 100.dp)
                     .background(MaterialTheme.colorScheme.background),
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
                 offset = DpOffset((-20).dp, (25).dp)
             ) {
-
-                option.values.forEach { it ->
-                    DropdownMenuItem(text = {
-                        Text(
-                            text = it.toString(),
-                            fontFamily = FontFamily(Font(R.font.lilitaone)),
-                            fontSize = 15.sp,
-                            color = Color.White
-                        )
-                    }, onClick = {
-                        setVariant(it)
-                        setOpening(it)
-                        setBoardSize(it)
-                        optionValue = it.toString()
-                        expanded = false
-                    })
-
+                option.values.forEach {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = it.toString(),
+                                fontFamily = FontFamily(Font(R.font.lilitaone)),
+                                fontSize = 15.sp,
+                                color = Color.White
+                            )
+                        },
+                        onClick = {
+                            setOptionValue(it)
+                            expanded = false
+                        }
+                    )
                 }
             }
         }
     }
-
 }
-//
-//@Preview
-//@Composable
-//fun OptionItemPreview() {
-//    GomokuTheme {
-//        OptionItem(
-//            option = GameOption("Option 1", listOf("1", "2", "3")),
-//            image = R.drawable.cog
-//        )
-//    }
-//}

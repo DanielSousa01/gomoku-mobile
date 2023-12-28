@@ -2,23 +2,21 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="GameOptionsView">
-        <State />
-      </entry>
-      <entry key="GameSetupContentPreview">
-        <State />
-      </entry>
-      <entry key="GameSetupViewPreview">
-        <State />
-      </entry>
-      <entry key="OptionItemPreview">
-        <State />
-      </entry>
-      <entry key="OptionsContainerPreview">
-        <State />
-      </entry>
-      <entry key="app">
-        <State />
+      <entry key="App">
+        <State>
+          <runningDeviceTargetSelectedWithDropDown>
+            <Target>
+              <type value="RUNNING_DEVICE_TARGET" />
+              <deviceKey>
+                <Key>
+                  <type value="SERIAL_NUMBER" />
+                  <value value="adb-R3CTA0V6TZN-0APipw._adb-tls-connect._tcp" />
+                </Key>
+              </deviceKey>
+            </Target>
+          </runningDeviceTargetSelectedWithDropDown>
+          <timeTargetWasSelectedWithDropDown value="2023-12-28T19:41:06.875804700Z" />
+        </State>
       </entry>
     </value>
   </component>
