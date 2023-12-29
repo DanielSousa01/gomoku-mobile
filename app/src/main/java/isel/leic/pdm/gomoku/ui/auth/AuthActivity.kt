@@ -33,12 +33,13 @@ class AuthActivity : AppActivity() {
                     authState = viewModel.state,
                     onLogin = { username, password ->
                         viewModel.login(username, password)
+                        viewModel.resetStateToIdle()
                     },
                     onSignUp = { username, password ->
                         viewModel.signUp(username, password)
+                        viewModel.resetStateToIdle()
                     },
                     navigateToHome = ::navigateToHome,
-                    resetAuthState = viewModel::resetStateToIdle
                 )
             }
         }

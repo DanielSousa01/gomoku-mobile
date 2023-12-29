@@ -8,14 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import isel.leic.pdm.gomoku.domain.game.GameRules
-import isel.leic.pdm.gomoku.domain.game.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
 import isel.leic.pdm.gomoku.ui.game.setup.components.GameSetupContent
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 @Composable
 fun GameSetupView(
-    options: GameRules,
+    options: LobbyRules,
     onPlay: (JoinGame) -> Unit
 ) {
     Box(
@@ -36,7 +36,7 @@ fun GameSetupView(
 fun GameSetupViewPreview() {
     GomokuTheme {
         GameSetupView(
-            options = GameRules(
+            options = LobbyRules(
                 variants = listOf("1", "2", "3"),
                 openings = listOf("1", "2", "3"),
                 boardSizes = listOf(1, 2, 3),

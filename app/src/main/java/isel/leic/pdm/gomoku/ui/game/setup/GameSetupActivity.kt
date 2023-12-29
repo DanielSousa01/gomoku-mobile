@@ -60,9 +60,9 @@ class GameSetupActivity : AppActivity() {
 
                 UiUtils.handleLoadedState(
                     state = gameState,
-                    onLoaded = { /*TODO*/ },
+                    onLoaded = { navigateToGame() },
                     onLoading = { LoadingScreen() },
-                    onErrorRetry = { navigateToGame() },
+                    onErrorRetry = { },
                     onErrorTitle = "Error joining game"
                 )
 

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.game.GamePlayerInfo
+import isel.leic.pdm.gomoku.domain.game.Player
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 import kotlinx.coroutines.flow.first
 
@@ -91,7 +92,7 @@ class SessionInfoDataStore(
         return if (gameId != null) {
             GamePlayerInfo(
                 id = gameId,
-                side = gameSide?.first()
+                side = Player.fromChar(gameSide?.first())
             )
         } else {
             null
@@ -112,9 +113,9 @@ class SessionInfoDataStore(
      * Sets the game side in the data store.
      * @param gameSide the game side to be stored.
      */
-    override suspend fun setGameSide(gameSide: Char) {
+    override suspend fun setGameSide(gameSide: Player) {
         dataStore.edit { preferences ->
-            preferences[gameSideKey] = gameSide.toString()
+            preferences[gameSideKey] = gameSide.pc.toString()
         }
     }
 

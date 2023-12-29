@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.domain.game
+package isel.leic.pdm.gomoku.domain.game.setup
 
 data class JoinGame(
     val variant: String,

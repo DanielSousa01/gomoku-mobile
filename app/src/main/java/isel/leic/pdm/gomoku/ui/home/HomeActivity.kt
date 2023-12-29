@@ -34,7 +34,7 @@ class HomeActivity : AppActivity() {
         setContent {
             val aboutState by viewModel.about.collectAsStateWithLifecycle(idle())
             val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
-            val userInfo by viewModel.userInfo
+            val userInfo = viewModel.userInfo
 
             if (userInfo == null) viewModel.getUserInfo()
             if (userInfo != null) viewModel.validateToken()

@@ -1,50 +1,30 @@
 package isel.leic.pdm.gomoku.ui.game.play
 
-import android.annotation.SuppressLint
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
-import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.ui.UiUtils.UIConfig
+import isel.leic.pdm.gomoku.domain.game.MoveDetails
+import isel.leic.pdm.gomoku.domain.game.Player
 import isel.leic.pdm.gomoku.ui.game.play.components.GameInfo
-import isel.leic.pdm.gomoku.ui.game.play.model.Piece
-import isel.leic.pdm.gomoku.ui.theme.GambogeColor
 
 
 @Composable
 fun BoardView(
-    boardSize: Int = UIConfig.board_size,
-    isBlackTurn: Boolean,
-    pieces: List<Piece>,
-    selectedPiece: Piece?,
-    onSelectPiece: (Piece) -> Unit = {},
+    boardSize: Int,
+    turn: Player,
+    moves: List<MoveDetails>,
+    side: Player,
+    selectedPiece: MoveDetails?,
+    onSelectPiece: (MoveDetails) -> Unit = {},
     onPlay: () -> Unit = {}
 ) {
     Column(
@@ -54,11 +34,10 @@ fun BoardView(
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Board container + players info
         GameInfo(
             boardSize = boardSize,
-            isBlackTurn = isBlackTurn,
-            pieces = pieces,
+            isBlackTurn = turn == Player.BLACK,
+            pieces = moves,
             onSelectPiece = onSelectPiece,
             selectedPiece = selectedPiece
         )
@@ -76,162 +55,3 @@ fun BoardView(
         }
     }
 }
-
-@Composable
-fun ColumnScope.BoardGrid(
-    boardSize: Int,
-    selectPiece: (Piece) -> Unit,
-    isPieceSelected: (Piece) -> Boolean,
-    getPieceColor: (Int, Int) -> Boolean?,
-    isBlackTurn: Boolean
-) {
-    val boardCellImage = painterResource(id = R.drawable.board_cell)
-    val tBoardCellImage = painterResource(id = R.drawable.board_cell_t)
-    val cornerBoardCellImage = painterResource(id = R.drawable.board_cell_corner)
-    val pointerImage = painterResource(id = R.drawable.pointer)
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .weight(3 / 6f)
-            .border(width = 5.dp, Color.Black, shape = RoundedCornerShape(15.dp))
-            .clip(RoundedCornerShape(15.dp)),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            repeat(boardSize) { row ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                ) {
-                    repeat(boardSize) { col ->
-                        // Get current cell image and rotation
-                        val (currImage, currRotation) = getCurrCell(
-                            row,
-                            col,
-                            cornerBoardCellImage,
-                            tBoardCellImage,
-                            boardCellImage,
-                            boardSize
-                        )
-                        // Draw cell
-                        BoardCell(
-                            row = row,
-                            col = col,
-                            imagePainter = currImage,
-                            imageRotation = currRotation,
-                            pointerImage = pointerImage,
-                            isBlackTurn = isBlackTurn,
-                            selectPiece = selectPiece,
-                            isPieceSelected = isPieceSelected,
-                            getPieceColor = getPieceColor
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@SuppressLint("UnrememberedMutableInteractionSource")
-@Composable
-private fun RowScope.BoardCell(
-    row: Int,
-    col: Int,
-    imagePainter: Painter,
-    imageRotation: Float,
-    pointerImage: Painter,
-    isBlackTurn: Boolean,
-    selectPiece: (Piece) -> Unit,
-    isPieceSelected: (Piece) -> Boolean,
-    getPieceColor: (Int, Int) -> Boolean?
-) {
-    val pieceColor = getPieceColor(row, col)
-    Box(Modifier
-        .clickable(
-            interactionSource = MutableInteractionSource(),
-            indication = rememberRipple(radius = 100.dp),
-            enabled = pieceColor == null
-        ) { selectPiece(Piece(row, col, isBlackTurn)) }
-        .background(GambogeColor)
-        .weight(1f)
-    ) {
-        Image(
-            modifier = Modifier.rotate(imageRotation),
-            contentScale = ContentScale.FillBounds,
-            painter = imagePainter,
-            contentDescription = "grid intersection"
-        )
-        when {
-            isPieceSelected(Piece(row, col, isBlackTurn)) -> {
-                Box {
-                    Image(
-                        modifier = Modifier
-                            .size(50.dp)
-                            .align(Alignment.Center),
-                        painter = pointerImage,
-                        contentDescription = "pointer"
-                    )
-                }
-            }
-
-            pieceColor != null -> {
-                DrawPiece(50, isBlack = pieceColor)
-            }
-        }
-    }
-}
-
-/* TODO : Calculations may be wrong*/
-private fun getCurrCell(
-    row: Int,
-    col: Int,
-    cornerBoardCell: Painter,
-    tBoardCell: Painter,
-    boardCellImage: Painter,
-    boardSize: Int = UIConfig.board_size
-): Pair<Painter, Float> {
-    val isCorner = row % (boardSize - 1) == 0 && col % (boardSize - 1) == 0
-    val isT = row % (boardSize - 1) == 0 || col % (boardSize - 1) == 0
-
-    val currCell: Painter = when {
-        isCorner -> cornerBoardCell
-        isT -> tBoardCell
-        else -> boardCellImage
-    }
-
-    val currRotation: Float = when {
-        isCorner -> when {
-            row == 0 && col == 0 -> 0f
-            row == 0 && col == boardSize - 1 -> 90f
-            row == boardSize - 1 && col == 0 -> 270f
-            row == boardSize - 1 && col == boardSize - 1 -> 180f
-            else -> 0f
-        }
-
-        isT -> when {
-            row == 0 -> 0f
-            col == boardSize - 1 -> 90f
-            row == boardSize - 1 -> 180f
-            col == 0 -> 270f
-            else -> 0f
-        }
-
-        else -> 0f
-    }
-
-    return Pair(currCell, currRotation)
-}
-
-
-@Composable
-fun DrawPiece(pieceSize: Int, isBlack: Boolean) {
-    Box(
-        modifier = Modifier
-            .background(color = if (isBlack) Color.Black else Color.White, shape = CircleShape)
-            .size(pieceSize.dp)
-    ) {}
-}
-

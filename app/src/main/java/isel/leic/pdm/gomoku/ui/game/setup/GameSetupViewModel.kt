@@ -6,8 +6,10 @@ import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
-import isel.leic.pdm.gomoku.domain.game.GameRules
-import isel.leic.pdm.gomoku.domain.game.JoinGame
+import isel.leic.pdm.gomoku.domain.game.Player.BLACK
+import isel.leic.pdm.gomoku.domain.game.Player.WHITE
+import isel.leic.pdm.gomoku.domain.game.setup.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -24,12 +26,11 @@ class GameSetupViewModel(
     private val sessionInfoRepository: SessionInfoRepository
 ) : AppViewModel() {
 
-    private val _gameOptions: MutableStateFlow<IOState<GameRules?>> = MutableStateFlow(idle())
-
+    private val _gameOptions: MutableStateFlow<IOState<LobbyRules?>> = MutableStateFlow(idle())
     private val _gameState: MutableStateFlow<IOState<Unit>> =
         MutableStateFlow(idle())
 
-    val gameOptions: Flow<IOState<GameRules?>> get() = _gameOptions.asStateFlow()
+    val gameOptions: Flow<IOState<LobbyRules?>> get() = _gameOptions.asStateFlow()
     val gameState: Flow<IOState<Unit>> get() = _gameState.asStateFlow()
 
     fun getOptions() {
@@ -59,8 +60,8 @@ class GameSetupViewModel(
                         getLobbyInfo(userInfo, it.id)
                     } else {
                         sessionInfoRepository.setGameId(it.id)
-                        if (it.black == userInfo.id) sessionInfoRepository.setGameSide('B')
-                        else sessionInfoRepository.setGameSide('W')
+                        if (it.black == userInfo.id) sessionInfoRepository.setGameSide(BLACK)
+                        else sessionInfoRepository.setGameSide(WHITE)
                     }
                     _gameState.value = loaded(Result.success(Unit))
                 }
@@ -82,9 +83,9 @@ class GameSetupViewModel(
                 .onSuccess { gameInfo ->
                     if (gameInfo != null) {
                         if (gameInfo.black == userInfo.id)
-                            sessionInfoRepository.setGameSide('B')
+                            sessionInfoRepository.setGameSide(BLACK)
                         else
-                            sessionInfoRepository.setGameSide('W')
+                            sessionInfoRepository.setGameSide(WHITE)
                         polling = false
                     }
                 }

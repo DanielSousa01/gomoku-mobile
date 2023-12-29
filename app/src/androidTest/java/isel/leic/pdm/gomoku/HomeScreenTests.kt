@@ -4,7 +4,6 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import isel.leic.pdm.gomoku.ui.auth.components.AuthViewTestTag
-import isel.leic.pdm.gomoku.ui.home.HomeTestTag
 import isel.leic.pdm.gomoku.ui.home.components.landing.LandingView
 import isel.leic.pdm.gomoku.ui.home.components.landing.LandingViewTag
 import isel.leic.pdm.gomoku.ui.home.components.landing.SettingsButtonTag
@@ -22,7 +21,6 @@ class HomeScreenTests {
     fun landing_Screen_Working() {
         composeTestRule.setContent { LandingView() }
         composeTestRule.onNodeWithTag(LandingViewTag).assertExists()
-        composeTestRule.onNodeWithTag(HomeTestTag).assertDoesNotExist()
     }
 
 //    @Test

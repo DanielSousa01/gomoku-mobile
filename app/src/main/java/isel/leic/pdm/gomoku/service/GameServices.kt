@@ -4,42 +4,35 @@ import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig.Uris
 import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
 import isel.leic.pdm.gomoku.domain.HttpResponse
-import isel.leic.pdm.gomoku.domain.game.GameInfo
-import isel.leic.pdm.gomoku.domain.game.GameRules
-import isel.leic.pdm.gomoku.domain.game.JoinGame
-import isel.leic.pdm.gomoku.domain.game.SetupInfo
+import isel.leic.pdm.gomoku.domain.game.play.GameDetails
+import isel.leic.pdm.gomoku.domain.game.setup.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyDetails
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
 import isel.leic.pdm.gomoku.service.utils.RequestGenerator
 import isel.leic.pdm.gomoku.service.utils.RequestMethod
-import isel.leic.pdm.gomoku.ui.game.play.model.GameInfoDTO
 
 class GameServices(
     private val requestGenerator: RequestGenerator
 ) {
 
     companion object {
-        private val gameOptionsHttpResponseType =
-            object : TypeToken<HttpResponse<GameRules>>() {}.type
+        private val lobbyRulesHttpResponseType =
+            object : TypeToken<HttpResponse<LobbyRules>>() {}.type
 
-        private val joinGameHttpResponseType =
-            object : TypeToken<HttpResponse<GameInfo>>() {}.type
+        private val lobbyDetailsHttpResponseType =
+            object : TypeToken<HttpResponse<LobbyDetails>>() {}.type
 
-        private val gameInfoHttpResponseType =
-            object : TypeToken<HttpResponse<GameInfo?>>() {}.type
+        private val gameDetailsHttpResponseType =
+            object : TypeToken<HttpResponse<GameDetails>>() {}.type
     }
 
-
-    //  TODO: to be removed
-    suspend fun fetchGameInfo(setupInfo: SetupInfo): GameInfoDTO {
-        return GameInfoDTO(listOf(), true)
-    }
-
-    suspend fun getGameOptions(): GameRules {
+    suspend fun getGameOptions(): LobbyRules {
         val request = requestGenerator.generateRequest(
             url = Uris.Game.GET_LOBBY_OPTIONS
         )
 
-        val response: HttpResponse<GameRules> =
-            requestGenerator.fetchRequest(request, gameOptionsHttpResponseType)
+        val response: HttpResponse<LobbyRules> =
+            requestGenerator.fetchRequest(request, lobbyRulesHttpResponseType)
 
         return response.details
     }
@@ -47,7 +40,7 @@ class GameServices(
     suspend fun joinGame(
         token: String,
         joinGame: JoinGame
-    ): GameInfo {
+    ): LobbyDetails {
         val queryMap = mutableMapOf(
             "variant" to joinGame.variant,
             "opening" to joinGame.opening,
@@ -64,15 +57,15 @@ class GameServices(
             queryMap = queryMap,
         )
 
-        val response: HttpResponse<GameInfo> =
-            requestGenerator.fetchRequest(request, joinGameHttpResponseType)
+        val response: HttpResponse<LobbyDetails> =
+            requestGenerator.fetchRequest(request, lobbyDetailsHttpResponseType)
         return response.details
     }
 
     suspend fun getLobbyInfo(
         token: String,
         gameId: String
-    ): GameInfo? {
+    ): LobbyDetails? {
         val request = requestGenerator.generateRequest(
             url = Uris.Game.GET_LOBBY_INFO.setId(gameId),
             headersMap = mapOf(
@@ -80,13 +73,29 @@ class GameServices(
             )
         )
 
-        val response: HttpResponse<GameInfo?> =
-            requestGenerator.fetchRequest(request, gameInfoHttpResponseType)
+        val response: HttpResponse<LobbyDetails?> =
+            requestGenerator.fetchRequest(request, lobbyDetailsHttpResponseType)
 
         return response.details
     }
 
-    //  TODO: change to parameter x and y to move object in future
+    suspend fun getGameDetails(
+        token: String,
+        gameId: String
+    ): GameDetails {
+        val request = requestGenerator.generateRequest(
+            url = Uris.Game.GET_GAME_INFO.setId(gameId),
+            headersMap = mapOf(
+                "Authorization" to token
+            )
+        )
+
+        val response: HttpResponse<GameDetails> =
+            requestGenerator.fetchRequest(request, gameDetailsHttpResponseType)
+
+        return response.details
+    }
+
 //    suspend fun playMove(
 //        token: String,
 //        gameId: String,

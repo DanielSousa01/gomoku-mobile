@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.domain.game.GameOption
+import isel.leic.pdm.gomoku.domain.game.setup.GameOption
 
 @Composable
 fun <T> RowScope.OptionItem(

@@ -30,7 +30,6 @@ fun AuthView(
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> },
     navigateToHome: () -> Unit = {},
-    resetAuthState: () -> Unit = {}
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         var username by remember { mutableStateOf("") }

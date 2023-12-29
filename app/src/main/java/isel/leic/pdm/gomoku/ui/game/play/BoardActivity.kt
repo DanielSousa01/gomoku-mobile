@@ -2,12 +2,14 @@ package isel.leic.pdm.gomoku.ui.game.play
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.annotation.RequiresApi
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
-import isel.leic.pdm.gomoku.domain.game.SetupInfo
+import isel.leic.pdm.gomoku.domain.idle
+import isel.leic.pdm.gomoku.ui.UiUtils
+import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
 
 class BoardActivity : AppActivity() {
 
@@ -22,30 +24,48 @@ class BoardActivity : AppActivity() {
         }
     }
 
-
-    @Suppress("DEPRECATION")
-    private fun getSetupInfoExtra() =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            intent.getParcelableExtra(SETUP_INFO_EXTRA, SetupInfo::class.java)
-        else
-            intent.getParcelableExtra(SETUP_INFO_EXTRA)
-
-
-    @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        getSetupInfoExtra()?.let {
-            viewModel.fetchGameInfo(it)
-            setContent {
+        setContent {
+            val gameDetails by viewModel.gameDetailsState.collectAsStateWithLifecycle(idle())
 
-                //BoardView(it.boardSize,true, emptyList(),null)
+            val selectedPiece = viewModel.selectedPiece
+
+            val userInfo = viewModel.userInfo
+            val gameInfo = viewModel.gameInfo
+
+            if (userInfo == null && gameInfo == null) viewModel.getSessionInfo()
+            if (userInfo != null && gameInfo != null) viewModel.getGameDetails()
+
+            UiUtils.handleLoadedState(
+                state = gameDetails,
+                onLoaded = {
+                    val boardSize = checkNotNull(viewModel.boardSize) { "Board size is null." }
+                    val turn = checkNotNull(viewModel.turn) { "Turn is null." }
+                    val moves = viewModel.moves
+
+                    BoardView(
+                        boardSize = boardSize,
+                        turn = turn,
+                        moves = moves,
+                        side = checkNotNull(gameInfo?.side) { "Side is null." },
+                        selectedPiece = selectedPiece,
+                        onSelectPiece = viewModel::updateSelectedPiece
+                    )
+                },
+                onLoading = {
+                    LoadingScreen()
+                },
+                onErrorTitle = "Error loading game details",
+                onErrorRetry = { viewModel.getGameDetails() }
+            ) {
+
             }
-        }
 
+        }
     }
+
 }
 
-
-private const val SETUP_INFO_EXTRA = "SETUP_INFO_EXTRA"
 
 

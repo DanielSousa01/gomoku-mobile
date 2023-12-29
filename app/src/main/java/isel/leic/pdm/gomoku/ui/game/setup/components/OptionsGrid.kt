@@ -5,12 +5,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import isel.leic.pdm.gomoku.domain.game.GameOption
-import isel.leic.pdm.gomoku.domain.game.GameRules
+import isel.leic.pdm.gomoku.domain.game.setup.GameOption
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
 
 @Composable
 fun OptionsGrid(
-    options: GameRules,
+    options: LobbyRules,
     variant: String,
     opening: String,
     timeLimit: Int,

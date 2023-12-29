@@ -22,14 +22,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.domain.game.GameRules
-import isel.leic.pdm.gomoku.domain.game.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.JoinGame
+import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
 import isel.leic.pdm.gomoku.ui.app.components.ContainerHeader
 import isel.leic.pdm.gomoku.ui.app.components.buttons.LabeledButton
 
 @Composable
 fun GameSetupContent(
-    options: GameRules,
+    options: LobbyRules,
     onPlay: (JoinGame) -> Unit = { _ -> }
 ) {
     val variant: MutableState<String> = remember { mutableStateOf(options.variants.first()) }

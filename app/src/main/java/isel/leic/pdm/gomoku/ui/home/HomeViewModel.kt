@@ -1,8 +1,9 @@
 package isel.leic.pdm.gomoku.ui.home
 
 import android.util.Log
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
@@ -30,7 +31,7 @@ class HomeViewModel(
     private val _leaderboardFlow: MutableStateFlow<IOState<Leaderboard?>> =
         MutableStateFlow(idle())
 
-    val userInfo: MutableState<UserInfo?> = mutableStateOf(null)
+    var userInfo: UserInfo? by mutableStateOf(null)
     val about: Flow<IOState<About?>> get() = _aboutFlow.asStateFlow()
     val leaderboard: Flow<IOState<Leaderboard?>> get() = _leaderboardFlow.asStateFlow()
 
@@ -67,14 +68,15 @@ class HomeViewModel(
     }
 
     fun getUserInfo() {
+        check(userInfo == null) { "The user info is already set." }
+
         viewModelScope.launch {
-            val userInfoResult = runCatching { sessionInfoRepository.getUserInfo() }
-            userInfo.value = userInfoResult.getOrNull()
+            userInfo = sessionInfoRepository.getUserInfo()
         }
     }
 
     fun logout() {
-        val internalUserInfo = checkNotNull(userInfo.value) { "The user is not logged in." }
+        val internalUserInfo = checkNotNull(userInfo) { "The user is not logged in." }
 
         viewModelScope.launch {
 
@@ -83,7 +85,7 @@ class HomeViewModel(
             }
                 .onSuccess {
                     sessionInfoRepository.clearUserInfo()
-                    userInfo.value = null
+                    userInfo = null
                 }
                 .onFailure {
 //                  TODO: Handle error
@@ -93,7 +95,7 @@ class HomeViewModel(
     }
 
     fun validateToken(redirectSuccess: () -> Unit = {}, redirectFailure: () -> Unit = {}) {
-        val internalUserInfo = checkNotNull(userInfo.value) { "The user is not logged in." }
+        val internalUserInfo = checkNotNull(userInfo) { "The user is not logged in." }
 
         viewModelScope.launch {
             runCatching {

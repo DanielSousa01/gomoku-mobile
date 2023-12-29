@@ -1,6 +1,6 @@
-package isel.leic.pdm.gomoku.domain.game
+package isel.leic.pdm.gomoku.domain.game.setup
 
-data class GameRules(
+data class LobbyRules(
     val variants: List<String>,
     val openings: List<String>,
     val timeLimits: List<Int>,
