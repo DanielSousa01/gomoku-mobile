@@ -1,6 +1,7 @@
 package isel.leic.pdm.gomoku.ui.game.play.components
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,13 +35,16 @@ fun RowScope.BoardCell(
     getPieceColor: (Int, Int) -> Boolean?
 ) {
     val pieceColor = getPieceColor(row, col)
+
     Box(
         Modifier
             .clickable(
                 interactionSource = MutableInteractionSource(),
                 indication = rememberRipple(radius = 100.dp),
                 enabled = pieceColor == null
-            ) { selectPiece(MoveDetails(row, col, Player.BLACK)) }
+            ) {
+                selectPiece(MoveDetails(row, col, Player.BLACK))
+            }
             .background(GambogeColor)
             .weight(1f)
     ) {

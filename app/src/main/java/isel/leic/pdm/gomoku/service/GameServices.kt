@@ -4,7 +4,9 @@ import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig.Uris
 import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
 import isel.leic.pdm.gomoku.domain.HttpResponse
+import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.play.GameDetails
+import isel.leic.pdm.gomoku.domain.game.play.PlayMoveRequest
 import isel.leic.pdm.gomoku.domain.game.setup.JoinGame
 import isel.leic.pdm.gomoku.domain.game.setup.LobbyDetails
 import isel.leic.pdm.gomoku.domain.game.setup.LobbyRules
@@ -24,6 +26,9 @@ class GameServices(
 
         private val gameDetailsHttpResponseType =
             object : TypeToken<HttpResponse<GameDetails>>() {}.type
+
+        private val emptyHttpResponseType =
+            object : TypeToken<HttpResponse<Any?>>() {}.type
     }
 
     suspend fun getGameOptions(): LobbyRules {
@@ -96,38 +101,39 @@ class GameServices(
         return response.details
     }
 
-//    suspend fun playMove(
-//        token: String,
-//        gameId: String,
-//        x: Int,
-//        y: Int
-//    ) {
-//        val request = requestGenerator.generateRequest(
-//            url = Uris.Game.PLAY_MOVE.setId(gameId),
-//            method = RequestMethod.PUT,
-//            headersMap = mapOf(
-//                "Authorization" to "Bearer $token"
-//            ),
-//            bodyMap = mapOf(
-//                "move" to mapOf(
-//                    "x" to x,
-//                    "y" to y
-//                )
-//            )
-//        )
-//
-//        return requestGenerator.fetchRequest(request)
-//    }
+    suspend fun playMove(
+        token: String,
+        gameId: String,
+        x : Int,
+        y : Int
+    ) : String {
+        val request = requestGenerator.generateRequest(
+            url = Uris.Game.PLAY_MOVE.setId(gameId),
+            method = RequestMethod.PUT,
+            headersMap = mapOf(
+                "Authorization" to token
+            ),
+            bodyMap = mapOf(
+                "x" to x,
+                "y" to y
+            )
+        )
+        val response : HttpResponse<Any?> =
+            requestGenerator.fetchRequest(request, emptyHttpResponseType)
+        return response.message
+    }
 
-//    suspend fun resign(token: String, gameId: String) {
-//        val request = requestGenerator.generateRequest(
-//            url = Uris.Game.RESIGN.setId(gameId),
-//            method = RequestMethod.PUT,
-//            headersMap = mapOf(
-//                "Authorization" to "Bearer $token"
-//            )
-//        )
-//        return requestGenerator.fetchRequest(request)
-//    }
+    suspend fun resign(token: String, gameId: String) : String {
+        val request = requestGenerator.generateRequest(
+            url = Uris.Game.RESIGN.setId(gameId),
+            method = RequestMethod.PUT,
+            headersMap = mapOf(
+                "Authorization" to token
+            )
+        )
+        val response : HttpResponse<Any?> =
+            requestGenerator.fetchRequest(request, emptyHttpResponseType)
+        return response.message
+    }
 
 }

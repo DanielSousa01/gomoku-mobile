@@ -3,13 +3,17 @@ package isel.leic.pdm.gomoku.ui.game.play
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
+import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
+import isel.leic.pdm.gomoku.ui.home.HomeActivity
+import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 class BoardActivity : AppActivity() {
 
@@ -27,42 +31,54 @@ class BoardActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val gameDetails by viewModel.gameDetailsState.collectAsStateWithLifecycle(idle())
-
+            val gameDetailsState by viewModel.gameDetailsState.collectAsStateWithLifecycle(idle())
             val selectedPiece = viewModel.selectedPiece
 
-            val userInfo = viewModel.userInfo
-            val gameInfo = viewModel.gameInfo
+            if(gameDetailsState is Idle){
+                viewModel.getGameDetails()
+            }
 
-            if (userInfo == null && gameInfo == null) viewModel.getSessionInfo()
-            if (userInfo != null && gameInfo != null) viewModel.getGameDetails()
+            GomokuTheme {
+                UiUtils.handleLoadedState(
+                    state = gameDetailsState,
+                    onLoaded = {
+                        val boardSize = checkNotNull(viewModel.boardSize) { "Board size is null." }
+                        val turn = checkNotNull(viewModel.turn) { "Turn is null." }
+                        val moves = viewModel.moves
 
-            UiUtils.handleLoadedState(
-                state = gameDetails,
-                onLoaded = {
-                    val boardSize = checkNotNull(viewModel.boardSize) { "Board size is null." }
-                    val turn = checkNotNull(viewModel.turn) { "Turn is null." }
-                    val moves = viewModel.moves
+                            BoardView(
+                                boardSize = boardSize,
+                                isWin = viewModel.isWin,
+                                winner = viewModel.winner,
+                                turn = turn,
+                                moves = moves,
+                                side = checkNotNull(viewModel.side) { "Side is null." },
+                                selectedPiece = selectedPiece,
+                                onSelectPiece = viewModel::updateSelectedPiece,
+                                onPlay = viewModel::playMove,
+                                onResign = {
+                                    viewModel.resignGame()
+                                    navigateToLobby() }
+                                ,
+                                goToLobby = {
+                                    navigateToLobby()
+                                    viewModel.resetGameInfo()
+                                }
+                            )
 
-                    BoardView(
-                        boardSize = boardSize,
-                        turn = turn,
-                        moves = moves,
-                        side = checkNotNull(gameInfo?.side) { "Side is null." },
-                        selectedPiece = selectedPiece,
-                        onSelectPiece = viewModel::updateSelectedPiece
-                    )
-                },
-                onLoading = {
-                    LoadingScreen()
-                },
-                onErrorTitle = "Error loading game details",
-                onErrorRetry = { viewModel.getGameDetails() }
-            ) {
-
+                    },
+                    onLoading = {
+                        LoadingScreen()
+                    },
+                    onErrorTitle = "Error loading game details",
+                    onErrorRetry = { viewModel.getGameDetails() }
+                )
             }
 
         }
+    }
+    private fun navigateToLobby(){
+        HomeActivity.navigate(this)
     }
 
 }
