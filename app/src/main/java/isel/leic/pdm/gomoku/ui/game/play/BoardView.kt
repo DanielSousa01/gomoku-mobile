@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -17,11 +16,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.Player
+import isel.leic.pdm.gomoku.domain.game.play.PlayerDetails
 import isel.leic.pdm.gomoku.ui.game.play.components.GameInfo
 import isel.leic.pdm.gomoku.ui.theme.WhiteSmokeColor
 
@@ -29,6 +28,7 @@ import isel.leic.pdm.gomoku.ui.theme.WhiteSmokeColor
 @Composable
 fun BoardView(
     boardSize: Int,
+    playersDetails: List<PlayerDetails>,
     isWin: Boolean,
     winner: Player?,
     turn: Player,
@@ -38,7 +38,7 @@ fun BoardView(
     onSelectPiece: (MoveDetails) -> Unit = {},
     onPlay: () -> Unit = {},
     onResign: () -> Unit = {},
-    goToLobby : () -> Unit = {}
+    goToLobby: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -49,7 +49,9 @@ fun BoardView(
     ) {
         GameInfo(
             boardSize = boardSize,
+            playersDetails = playersDetails,
             isWin = isWin,
+            side = side,
             winner = winner,
             isBlackTurn = turn == Player.BLACK,
             pieces = moves,
@@ -68,11 +70,11 @@ fun BoardView(
                 Button(
                     colors = ButtonDefaults.buttonColors(WhiteSmokeColor),
                     modifier = Modifier,
-                    enabled =  side == turn,
+                    enabled = side == turn,
                     onClick = {
-                    if(selectedPiece != null)
-                        onPlay()
-                }) {
+                        if (selectedPiece != null)
+                            onPlay()
+                    }) {
                     Text(
                         text = "Play",
                         fontFamily = FontFamily(Font(R.font.lilitaone)),
@@ -94,8 +96,8 @@ fun BoardView(
                         color = Color.White
                     )
                 }
-            }else{
-                Button(onClick = { goToLobby()}) {
+            } else {
+                Button(onClick = { goToLobby() }) {
                     Text(
                         text = "Go To Lobby",
                         fontFamily = FontFamily(Font(R.font.lilitaone)),

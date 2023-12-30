@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Output
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -19,16 +17,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.user.UserInfo
-import isel.leic.pdm.gomoku.ui.app.components.buttons.LabeledButton
 import isel.leic.pdm.gomoku.ui.app.components.playerInfo.PlayerInfo
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
@@ -55,7 +47,7 @@ internal fun LandingTopBar(
         )
         if (userInfo != null) {
             IconButton(
-                modifier =Modifier
+                modifier = Modifier
                     .fillMaxWidth(0.20f)
                     .height(50.dp)
                     .clip(shape = RoundedCornerShape(10.dp))
@@ -65,7 +57,8 @@ internal fun LandingTopBar(
                     )
                     .background(Color(0xFFBA2D0B))
                     .testTag(ToLoginButtonTag),
-                onClick = onLogout) {
+                onClick = onLogout
+            ) {
                 Icon(Icons.Default.Output, contentDescription = "Sign out")
             }
         }

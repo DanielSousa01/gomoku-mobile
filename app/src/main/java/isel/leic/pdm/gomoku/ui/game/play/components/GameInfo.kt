@@ -20,13 +20,15 @@ import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.Player
-import isel.leic.pdm.gomoku.domain.user.UserInfo
+import isel.leic.pdm.gomoku.domain.game.play.PlayerDetails
 import isel.leic.pdm.gomoku.ui.app.components.playerInfo.PlayerInfo
 
 @Composable
 fun ColumnScope.GameInfo(
-    isWin : Boolean,
-    winner : Player?,
+    isWin: Boolean,
+    side : Player?,
+    playersDetails: List<PlayerDetails>,
+    winner: Player?,
     boardSize: Int,
     isBlackTurn: Boolean,
     pieces: List<MoveDetails> = emptyList(),
@@ -50,11 +52,14 @@ fun ColumnScope.GameInfo(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            PlayerInfo(name = "João Carvalho", trophies = 3700)
+            PlayerInfo(
+                name = playersDetails.last().username,
+                trophies = playersDetails.last().score
+            )
         }
-        if(isWin) {
+        if (isWin) {
             Text(
-                text = "You ${if(winner == Player.BLACK) "won" else "lost"}!",
+                text = "You ${if (winner == side) "won" else "lost"}!",
                 fontSize = 30.sp,
                 fontFamily = FontFamily(Font(R.font.lilitaone)),
                 textAlign = TextAlign.Center,
@@ -67,7 +72,7 @@ fun ColumnScope.GameInfo(
             isPieceSelected = { selectedPiece?.equals(it) ?: false },
             getPieceColor = { row, col ->
                 val piece = pieces.firstOrNull { it.x == row && it.y == col }
-                if(piece == null) null else (piece.player == Player.BLACK)
+                if (piece == null) null else (piece.player == Player.BLACK)
             },
             isBlackTurn = isBlackTurn
         )
@@ -80,7 +85,10 @@ fun ColumnScope.GameInfo(
                 .padding(20.dp), horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            PlayerInfo(name = "Daniel Sousa", trophies = 3000, isSelf = true)
+            PlayerInfo(name = playersDetails.first().username,
+                trophies = playersDetails.first().score,
+                isSelf = true
+            )
         }
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
@@ -32,9 +33,10 @@ class BoardActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val gameDetailsState by viewModel.gameDetailsState.collectAsStateWithLifecycle(idle())
+            val ownUserDetailsState by viewModel.playerADetailsState.collectAsStateWithLifecycle(null)
+            val opponentDetailsState by viewModel.playerBDetailsState.collectAsStateWithLifecycle(null)
             val selectedPiece = viewModel.selectedPiece
-
-            if(gameDetailsState is Idle){
+            if (gameDetailsState is Idle) {
                 viewModel.getGameDetails()
             }
 
@@ -46,25 +48,37 @@ class BoardActivity : AppActivity() {
                         val turn = checkNotNull(viewModel.turn) { "Turn is null." }
                         val moves = viewModel.moves
 
-                            BoardView(
-                                boardSize = boardSize,
-                                isWin = viewModel.isWin,
-                                winner = viewModel.winner,
-                                turn = turn,
-                                moves = moves,
-                                side = checkNotNull(viewModel.side) { "Side is null." },
-                                selectedPiece = selectedPiece,
-                                onSelectPiece = viewModel::updateSelectedPiece,
-                                onPlay = viewModel::playMove,
-                                onResign = {
-                                    viewModel.resignGame()
-                                    navigateToLobby() }
-                                ,
-                                goToLobby = {
-                                    navigateToLobby()
-                                    viewModel.resetGameInfo()
-                                }
-                            )
+                        val ownDetails = checkNotNull(ownUserDetailsState) {
+                            "The player A details are null."
+                        }
+                        val opponentDetails = checkNotNull(opponentDetailsState) {
+                            "The player B details are null."
+                        }
+
+                        Log.v("BoardActivity", "ownDetails: $ownDetails")
+                        Log.v("BoardActivity", "opponentDetails: $opponentDetails")
+                        val playersDetails = listOf(ownDetails, opponentDetails)
+
+                        BoardView(
+                            boardSize = boardSize,
+                            playersDetails = playersDetails,
+                            isWin = viewModel.isWin,
+                            winner = viewModel.winner,
+                            turn = turn,
+                            moves = moves,
+                            side = checkNotNull(viewModel.side) { "Side is null." },
+                            selectedPiece = selectedPiece,
+                            onSelectPiece = viewModel::updateSelectedPiece,
+                            onPlay = viewModel::playMove,
+                            onResign = {
+                                viewModel.resignGame()
+                                navigateToLobby()
+                            },
+                            goToLobby = {
+                                navigateToLobby()
+                                viewModel.resetGameInfo()
+                            }
+                        )
 
                     },
                     onLoading = {
@@ -74,10 +88,10 @@ class BoardActivity : AppActivity() {
                     onErrorRetry = { viewModel.getGameDetails() }
                 )
             }
-
         }
     }
-    private fun navigateToLobby(){
+
+    private fun navigateToLobby() {
         HomeActivity.navigate(this)
     }
 
