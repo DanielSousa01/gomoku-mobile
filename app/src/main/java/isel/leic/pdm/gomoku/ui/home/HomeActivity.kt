@@ -44,10 +44,11 @@ class HomeActivity : AppActivity() {
             viewModel.getUserInfo()
             if (userInfo != null) viewModel.validateToken()
 
+
             viewModel.getGameInfo()
 
             if (aboutState is Idle) viewModel.fetchAbout()
-            if (leaderboardState !is Loading) viewModel.fetchLeaderboard()
+            if (leaderboardState !is Loaded) viewModel.fetchLeaderboard()
 
             GomokuTheme {
                 HomeView(

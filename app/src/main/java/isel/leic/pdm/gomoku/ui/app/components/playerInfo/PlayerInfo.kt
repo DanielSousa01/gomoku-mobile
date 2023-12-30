@@ -14,7 +14,7 @@ import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 fun PlayerInfo(
     modifier: Modifier = Modifier,
     name: String,
-    trophies: Int,
+    trophies: Int? = null,
     isSelf: Boolean = false,
     profileImg: Int = R.drawable.cog
 ) {

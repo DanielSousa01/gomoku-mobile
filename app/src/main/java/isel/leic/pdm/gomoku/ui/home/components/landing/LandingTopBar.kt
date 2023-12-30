@@ -42,7 +42,6 @@ internal fun LandingTopBar(
                 .fillMaxWidth()
                 .weight(3.25f / 4f),
             name = userInfo?.username ?: "Guest",
-            trophies = 0,
             profileImg = R.drawable.cog
         )
         if (userInfo != null) {

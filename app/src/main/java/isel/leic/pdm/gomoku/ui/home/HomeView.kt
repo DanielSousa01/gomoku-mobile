@@ -18,6 +18,7 @@ import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.home.about.About
 import isel.leic.pdm.gomoku.domain.home.leaderboard.Leaderboard
+import isel.leic.pdm.gomoku.domain.home.leaderboard.Rank
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 import isel.leic.pdm.gomoku.ui.UiUtils

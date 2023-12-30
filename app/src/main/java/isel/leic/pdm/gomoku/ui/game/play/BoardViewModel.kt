@@ -122,7 +122,6 @@ class BoardViewModel(
                     )
             }
                 .onSuccess {
-                    moves + selectedPiece
                     selectedPiece = null
                 }
                 .onFailure {
@@ -131,16 +130,19 @@ class BoardViewModel(
         }
     }
 
-    private fun isWin(gameDetails: GameDetails) {
+    private suspend fun isWin(gameDetails: GameDetails) {
         isWin = gameDetails.status.contains("WON")
         if (isWin) {
             winner = if (gameDetails.status.substringBefore("_WON")
                     .contains("BLACK")
-            )
+            ){
                 Player.BLACK
-            else
+        }else{
                 Player.WHITE
+            }
+            sessionInfoRepository.clearGameInfo()
         }
+
     }
 
     fun resignGame() {
@@ -152,12 +154,10 @@ class BoardViewModel(
             runCatching {
                 services.gameServices.resign(userInfo.accessToken, gameInfo.id)
             }
-                .onSuccess {
-                    sessionInfoRepository.clearGameInfo()
-                }
                 .onFailure {
                     Log.e("BoardViewModel", "Failed to resign game.", it)
                 }
+            sessionInfoRepository.clearGameInfo()
         }
     }
 

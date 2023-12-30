@@ -34,7 +34,7 @@ internal fun PlayerInfoLabel(
     modifier: Modifier = Modifier,
     isSelf: Boolean,
     name: String,
-    trophies: Int
+    trophies: Int? = null
 ) {
     Row(
         modifier = modifier
@@ -69,7 +69,8 @@ internal fun PlayerInfoLabel(
                 ),
                 overflow = TextOverflow.Clip
             )
-            TrophyPlaceholder(trophies)
+            if (trophies != null)
+                TrophyPlaceholder(trophies)
         }
     }
 }
