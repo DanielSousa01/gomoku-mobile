@@ -7,10 +7,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
+import isel.leic.pdm.gomoku.domain.GomokuExceptions.AuthenticationException
+import isel.leic.pdm.gomoku.domain.GomokuExceptions.InvalidGameException
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.Player
 import isel.leic.pdm.gomoku.domain.game.play.GameDetails
+import isel.leic.pdm.gomoku.domain.game.play.PlayMove
 import isel.leic.pdm.gomoku.domain.game.play.PlayerDetails
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
@@ -51,29 +54,29 @@ class BoardViewModel(
         private set
     var moves: List<MoveDetails> by mutableStateOf(mutableListOf())
         private set
-    var selectedPiece: MoveDetails? by mutableStateOf(null)
+    var selectedPiece: PlayMove? by mutableStateOf(null)
         private set
     private var gamePlayersIDs: List<Int> by mutableStateOf(mutableListOf())
 
 
-    fun updateSelectedPiece(piece: MoveDetails) {
+    fun updateSelectedPiece(piece: PlayMove) {
         selectedPiece = piece
     }
 
-    fun resetGameInfo() {
+
+    fun cleanGameInfo() {
         viewModelScope.launch {
             sessionInfoRepository.clearGameInfo()
         }
     }
 
-
     fun getGameDetails() {
         _gameDetailsState.value = loading()
         viewModelScope.launch {
             val userInfo =
-                checkNotNull(sessionInfoRepository.getUserInfo()) { "User info is null." }
+                sessionInfoRepository.getUserInfo() ?: throw AuthenticationException()
             val gameInfo =
-                checkNotNull(sessionInfoRepository.getGameInfo()) { "Game info is null." }
+                sessionInfoRepository.getGameInfo() ?: throw InvalidGameException()
             while (polling && !isWin) {
                 runCatching {
                     services.gameServices.getGameDetails(userInfo.accessToken, gameInfo.id)
@@ -85,13 +88,17 @@ class BoardViewModel(
                         isWin(it)
                         updatePlayersInfoIDs(it)
                         getGamePlayersInfo()
+
+                        if (it.moves.firstOrNull { move -> move.x == selectedPiece?.x && move.y == selectedPiece?.y } != null)
+                            selectedPiece = null
+
                         moves = it.moves
                         _gameDetailsState.value = loaded(Result.success(Unit))
                     }
                     .onFailure {
-//                      TODO: Handle failure
                         polling = false
                         _gameDetailsState.value = loaded(Result.failure(it))
+                        Log.e("BoardViewModel", "Failed to get game details.", it)
                     }
                 delay(2000)
             }
@@ -101,9 +108,9 @@ class BoardViewModel(
     fun playMove() {
         viewModelScope.launch {
             val userInfo =
-                checkNotNull(sessionInfoRepository.getUserInfo()) { "User info is null." }
+                sessionInfoRepository.getUserInfo() ?: throw AuthenticationException()
             val gameInfo =
-                checkNotNull(sessionInfoRepository.getGameInfo()) { "Game info is null." }
+                sessionInfoRepository.getGameInfo() ?: throw InvalidGameException()
             runCatching {
                 val move = selectedPiece
                 if (move != null)
@@ -115,12 +122,11 @@ class BoardViewModel(
                     )
             }
                 .onSuccess {
-                    //TODO: Corrigir
                     moves + selectedPiece
                     selectedPiece = null
                 }
                 .onFailure {
-                    //TODO: Handle failure
+                    Log.e("BoardViewModel", "Failed to play move.", it)
                 }
         }
     }
@@ -140,9 +146,9 @@ class BoardViewModel(
     fun resignGame() {
         viewModelScope.launch {
             val userInfo =
-                checkNotNull(sessionInfoRepository.getUserInfo()) { "User info is null." }
+                sessionInfoRepository.getUserInfo() ?: throw AuthenticationException()
             val gameInfo =
-                checkNotNull(sessionInfoRepository.getGameInfo()) { "Game info is null." }
+                sessionInfoRepository.getGameInfo() ?: throw InvalidGameException()
             runCatching {
                 services.gameServices.resign(userInfo.accessToken, gameInfo.id)
             }
@@ -150,7 +156,7 @@ class BoardViewModel(
                     sessionInfoRepository.clearGameInfo()
                 }
                 .onFailure {
-                    //Todo: Handle failure
+                    Log.e("BoardViewModel", "Failed to resign game.", it)
                 }
         }
     }
@@ -163,24 +169,25 @@ class BoardViewModel(
             gamePlayersIDs += it
         }
     }
-    private suspend fun getGamePlayersInfo(){
+
+    private suspend fun getGamePlayersInfo() {
         val userInfo =
             checkNotNull(sessionInfoRepository.getUserInfo()) { "User info is null." }
-        val playerDetails =  runCatching {
-            if(userInfo.id == gamePlayersIDs.first())
+        val playerDetails = runCatching {
+            if (userInfo.id == gamePlayersIDs.first())
                 services.gameServices.getPlayersDetails(gamePlayersIDs.first())
             else
                 services.gameServices.getPlayersDetails(gamePlayersIDs.last())
         }
-            _ownUserDetailsState.value = playerDetails.getOrNull()
+        _ownUserDetailsState.value = playerDetails.getOrNull()
 
-        val playerBDetails =runCatching {
+        val playerBDetails = runCatching {
             if (userInfo.id != gamePlayersIDs.first())
                 services.gameServices.getPlayersDetails(gamePlayersIDs.first())
             else
                 services.gameServices.getPlayersDetails(gamePlayersIDs.last())
         }
-            _oppntUserDetailsState.value = playerBDetails.getOrNull()
+        _oppntUserDetailsState.value = playerBDetails.getOrNull()
     }
 
 }

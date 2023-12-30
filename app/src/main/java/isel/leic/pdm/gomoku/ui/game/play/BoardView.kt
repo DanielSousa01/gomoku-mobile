@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.Player
+import isel.leic.pdm.gomoku.domain.game.play.PlayMove
 import isel.leic.pdm.gomoku.domain.game.play.PlayerDetails
 import isel.leic.pdm.gomoku.ui.game.play.components.GameInfo
 import isel.leic.pdm.gomoku.ui.theme.WhiteSmokeColor
@@ -34,11 +35,11 @@ fun BoardView(
     turn: Player,
     moves: List<MoveDetails>,
     side: Player,
-    selectedPiece: MoveDetails?,
-    onSelectPiece: (MoveDetails) -> Unit = {},
+    selectedPiece: PlayMove?,
+    onSelectPiece: (PlayMove) -> Unit = {},
     onPlay: () -> Unit = {},
     onResign: () -> Unit = {},
-    goToLobby: () -> Unit = {}
+    navigateToHome: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -53,7 +54,6 @@ fun BoardView(
             isWin = isWin,
             side = side,
             winner = winner,
-            isBlackTurn = turn == Player.BLACK,
             pieces = moves,
             onSelectPiece = onSelectPiece,
             selectedPiece = selectedPiece
@@ -97,7 +97,7 @@ fun BoardView(
                     )
                 }
             } else {
-                Button(onClick = { goToLobby() }) {
+                Button(onClick = { navigateToHome() }) {
                     Text(
                         text = "Go To Lobby",
                         fontFamily = FontFamily(Font(R.font.lilitaone)),

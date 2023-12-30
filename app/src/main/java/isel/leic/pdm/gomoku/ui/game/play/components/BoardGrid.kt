@@ -17,17 +17,15 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.domain.game.MoveDetails
-import isel.leic.pdm.gomoku.ui.UiUtils
+import isel.leic.pdm.gomoku.domain.game.play.PlayMove
 
 
 @Composable
 fun ColumnScope.BoardGrid(
     boardSize: Int,
-    selectPiece: (MoveDetails) -> Unit,
-    isPieceSelected: (MoveDetails) -> Boolean,
+    selectPiece: (PlayMove) -> Unit,
+    isPieceSelected: (PlayMove) -> Boolean,
     getPieceColor: (Int, Int) -> Boolean?,
-    isBlackTurn: Boolean
 ) {
     val boardCellImage = painterResource(id = R.drawable.board_cell)
     val tBoardCellImage = painterResource(id = R.drawable.board_cell_t)
@@ -65,7 +63,6 @@ fun ColumnScope.BoardGrid(
                             imagePainter = currImage,
                             imageRotation = currRotation,
                             pointerImage = pointerImage,
-                            isBlackTurn = isBlackTurn,
                             selectPiece = selectPiece,
                             isPieceSelected = isPieceSelected,
                             getPieceColor = getPieceColor
@@ -78,14 +75,13 @@ fun ColumnScope.BoardGrid(
     }
 }
 
-/* TODO : Calculations may be wrong*/
 private fun getCurrCell(
     row: Int,
     col: Int,
     cornerBoardCell: Painter,
     tBoardCell: Painter,
     boardCellImage: Painter,
-    boardSize: Int = UiUtils.UIConfig.board_size
+    boardSize: Int
 ): Pair<Painter, Float> {
     val isCorner = row % (boardSize - 1) == 0 && col % (boardSize - 1) == 0
     val isT = row % (boardSize - 1) == 0 || col % (boardSize - 1) == 0

@@ -1,6 +1,5 @@
 package isel.leic.pdm.gomoku.ui.app.components.navBar
 
-
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,9 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
-
-enum class NavBarSelectedItem { Leaderboard, Main, About }
-
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

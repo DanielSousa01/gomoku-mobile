@@ -1,7 +1,9 @@
 package isel.leic.pdm.gomoku.ui.auth
 
-import androidx.compose.runtime.MutableState
+import android.util.Log
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
@@ -18,60 +20,59 @@ class AuthViewModel(
     private val services: AppServices,
     private val sessionInfoRepository: SessionInfoRepository
 ) : AppViewModel() {
-    private var _state: MutableState<IOState<Unit>> = mutableStateOf(idle())
+    var state: IOState<Unit> by mutableStateOf(idle())
+        private set
 
-    val state get() = _state.value
+    var username by mutableStateOf("")
+    var password by mutableStateOf("")
+    var passwordConfirmation by mutableStateOf("")
+    var isSignUp by mutableStateOf(false)
+
 
     fun login(username: String, password: String) {
-        check(_state.value is Idle) { "The view model is not in the idle state." }
+        check(state is Idle) { "The view model is not in the idle state." }
 
-        _state.value = loading()
+        state = loading()
         viewModelScope.launch {
-            val loginResult = runCatching {
+            runCatching {
                 services.userServices.login(username, password)
             }
-            loginResult.fold(
-                onSuccess = {
-                    val userInfo = UserInfo(
-                        id = it.userId,
-                        username = username,
-                        accessToken = it.token
+                .onSuccess {
+                    sessionInfoRepository.setUserInfo(
+                        UserInfo(
+                            id = it.userId,
+                            username = username,
+                            accessToken = it.token
+                        )
                     )
-
-                    sessionInfoRepository.setUserInfo(userInfo)
-                    _state.value = loaded(Result.success(Unit))
-                },
-                onFailure = {
-                    _state.value = loaded(Result.failure(it))
+                    state = loaded(Result.success(Unit))
                 }
-            )
+                .onFailure {
+                    state = loaded(Result.failure(it))
+                    Log.e("AuthViewModel", "Error logging in.", it)
+                }
         }
     }
 
     fun signUp(username: String, password: String) {
-        check(_state.value is Idle) { "The view model is not in the idle state." }
+        check(state is Idle) { "The view model is not in the idle state." }
 
-        _state.value = loading()
+        state = loading()
         viewModelScope.launch {
-            val signUpResult = runCatching {
+            runCatching {
                 services.userServices.signUp(username, password)
             }
-            signUpResult.fold(
-                onSuccess = {
-                    _state.value = loaded(Result.success(Unit))
-                },
-                onFailure = {
-                    _state.value = loaded(Result.failure(it))
+                .onSuccess { state = loaded(Result.success(Unit)) }
+                .onFailure {
+                    state = loaded(Result.failure(it))
+                    Log.e("AuthViewModel", "Error signing up.", it)
                 }
-            )
         }
     }
 
-//  TODO: implement validate token
-
     fun resetStateToIdle() {
-        check(_state.value !is Idle) { "The view model is already in the idle state." }
+        check(state !is Idle) { "The view model is already in the idle state." }
 
-        _state.value = idle()
+        state = idle()
     }
 }

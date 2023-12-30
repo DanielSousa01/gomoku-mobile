@@ -17,7 +17,6 @@ private const val USER_ACCESS_TOKEN = "user_access_token"
 private const val GAME_ID_KEY = "game_id"
 private const val GAME_SIDE_KEY = "game_side"
 
-//TODO: maybe change later to SessionDataStore
 class SessionInfoDataStore(
     private val dataStore: DataStore<Preferences>,
 ) : SessionInfoRepository {
@@ -31,7 +30,6 @@ class SessionInfoDataStore(
 
 //  USER
 
-    //  TODO: check if we store the username and who to achieve that
     /**
      * Gets the user info from the data store.
      * @return the user info if it exists, otherwise returns null.

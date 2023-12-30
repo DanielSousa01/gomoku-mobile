@@ -81,7 +81,6 @@ fun AppErrorScreen(
 @Composable
 fun AppErrorPreview() {
     GomokuTheme {
-
         LandingView()
         AppErrorScreen(
             title = "Error",

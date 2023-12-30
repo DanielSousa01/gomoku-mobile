@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import isel.leic.pdm.gomoku.core.AppActivity
-import isel.leic.pdm.gomoku.ui.auth.components.AuthView
 import isel.leic.pdm.gomoku.ui.home.HomeActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
@@ -31,6 +30,14 @@ class AuthActivity : AppActivity() {
             GomokuTheme {
                 AuthView(
                     authState = viewModel.state,
+                    username = viewModel.username,
+                    password = viewModel.password,
+                    passwordConfirmation = viewModel.passwordConfirmation,
+                    isSignUp = viewModel.isSignUp,
+                    setUsername = { viewModel.username = it },
+                    setPassword = { viewModel.password = it },
+                    setPasswordConfirmation = { viewModel.passwordConfirmation = it },
+                    setIsSignUp = { viewModel.isSignUp = it },
                     onLogin = { username, password ->
                         viewModel.login(username, password)
                         viewModel.resetStateToIdle()

@@ -35,6 +35,7 @@ import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 @Composable
 fun HomeView(
     userInfo: UserInfo?,
+    rejoinGame: Boolean = false,
     aboutState: IOState<About?>,
     leaderboardState: IOState<Leaderboard?>,
     refreshLeaderboard: () -> Unit = {},
@@ -94,6 +95,7 @@ fun HomeView(
 
                 1 -> LandingView(
                     userInfo = userInfo,
+                    rejoinGame = rejoinGame,
                     onPlay = onPlay,
                     onLogin = onLogin,
                     onLogout = onLogout

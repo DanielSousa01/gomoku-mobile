@@ -58,7 +58,6 @@ class RequestGenerator(
             .build()
     }
 
-    //  TODO: check response type nullability
     suspend fun <T> fetchRequest(request: Request, responseType: Type? = null): HttpResponse<T> =
         suspendCoroutine { continuation ->
             client.newCall(request).enqueue(object : Callback {
@@ -69,7 +68,6 @@ class RequestGenerator(
                 override fun onResponse(call: Call, response: Response) {
                     val body = response.body
                     if (!response.isSuccessful || body == null) {
-//                      TODO: check if this is correct
                         continuation.resumeWith(Result.failure(ServicesError.UnknownError))
                     } else {
 

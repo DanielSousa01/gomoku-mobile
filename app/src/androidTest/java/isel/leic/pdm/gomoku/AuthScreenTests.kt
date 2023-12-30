@@ -3,8 +3,8 @@ package isel.leic.pdm.gomoku
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import isel.leic.pdm.gomoku.ui.auth.AuthTestTag
-import isel.leic.pdm.gomoku.ui.auth.components.AuthView
-import isel.leic.pdm.gomoku.ui.auth.components.AuthViewTestTag
+import isel.leic.pdm.gomoku.ui.auth.AuthView
+import isel.leic.pdm.gomoku.ui.auth.AuthViewTestTag
 import org.junit.Rule
 import org.junit.Test
 

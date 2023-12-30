@@ -10,6 +10,7 @@ import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
+import isel.leic.pdm.gomoku.domain.game.GamePlayerInfo
 import isel.leic.pdm.gomoku.domain.home.about.About
 import isel.leic.pdm.gomoku.domain.home.leaderboard.Leaderboard
 import isel.leic.pdm.gomoku.domain.idle
@@ -32,9 +33,24 @@ class HomeViewModel(
         MutableStateFlow(idle())
 
     var userInfo: UserInfo? by mutableStateOf(null)
+        private set
+    var gameInfo: GamePlayerInfo? by mutableStateOf(null)
+        private set
+
     val about: Flow<IOState<About?>> get() = _aboutFlow.asStateFlow()
     val leaderboard: Flow<IOState<Leaderboard?>> get() = _leaderboardFlow.asStateFlow()
 
+    fun getUserInfo() {
+        viewModelScope.launch {
+            userInfo = sessionInfoRepository.getUserInfo()
+        }
+    }
+
+    fun getGameInfo() {
+        viewModelScope.launch {
+            gameInfo = sessionInfoRepository.getGameInfo()
+        }
+    }
 
     fun fetchAbout() {
         check(_aboutFlow.value is Idle) { "The view model is not in the idle state." }
@@ -45,7 +61,6 @@ class HomeViewModel(
             _aboutFlow.value = loaded(aboutResult)
         }
     }
-
 
     fun refreshLeaderboard() {
         check(_leaderboardFlow.value is Loaded) { "The view model is not loaded yet." }
@@ -58,20 +73,10 @@ class HomeViewModel(
     }
 
     fun fetchLeaderboard() {
-        check(_leaderboardFlow.value is Idle) { "The view model is not in the idle state." }
-
         _leaderboardFlow.value = loading()
         viewModelScope.launch {
             val leaderboardResult = runCatching { services.homeServices.getLeaderboard() }
             _leaderboardFlow.value = loaded(leaderboardResult)
-        }
-    }
-
-    fun getUserInfo() {
-        check(userInfo == null) { "The user info is already set." }
-
-        viewModelScope.launch {
-            userInfo = sessionInfoRepository.getUserInfo()
         }
     }
 
@@ -88,7 +93,6 @@ class HomeViewModel(
                     userInfo = null
                 }
                 .onFailure {
-//                  TODO: Handle error
                     Log.e("HomeViewModel", "Failed to logout user.", it)
                 }
         }
@@ -109,5 +113,9 @@ class HomeViewModel(
                     redirectFailure()
                 }
         }
+    }
+
+    fun resetLeaderboardStateToIdle() {
+        _leaderboardFlow.value = idle()
     }
 }

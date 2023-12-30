@@ -20,20 +20,20 @@ import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
 import isel.leic.pdm.gomoku.domain.game.MoveDetails
 import isel.leic.pdm.gomoku.domain.game.Player
+import isel.leic.pdm.gomoku.domain.game.play.PlayMove
 import isel.leic.pdm.gomoku.domain.game.play.PlayerDetails
 import isel.leic.pdm.gomoku.ui.app.components.playerInfo.PlayerInfo
 
 @Composable
 fun ColumnScope.GameInfo(
     isWin: Boolean,
-    side : Player?,
+    side: Player?,
     playersDetails: List<PlayerDetails>,
     winner: Player?,
     boardSize: Int,
-    isBlackTurn: Boolean,
     pieces: List<MoveDetails> = emptyList(),
-    onSelectPiece: (MoveDetails) -> Unit,
-    selectedPiece: MoveDetails?
+    onSelectPiece: (PlayMove) -> Unit,
+    selectedPiece: PlayMove?
 ) {
     Column(
         modifier = Modifier
@@ -74,7 +74,6 @@ fun ColumnScope.GameInfo(
                 val piece = pieces.firstOrNull { it.x == row && it.y == col }
                 if (piece == null) null else (piece.player == Player.BLACK)
             },
-            isBlackTurn = isBlackTurn
         )
 
         // Player info
@@ -85,7 +84,8 @@ fun ColumnScope.GameInfo(
                 .padding(20.dp), horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            PlayerInfo(name = playersDetails.first().username,
+            PlayerInfo(
+                name = playersDetails.first().username,
                 trophies = playersDetails.first().score,
                 isSelf = true
             )

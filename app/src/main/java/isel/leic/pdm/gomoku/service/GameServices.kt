@@ -138,16 +138,15 @@ class GameServices(
         return response.message
     }
 
-    suspend fun getPlayersDetails(playerId : Int): PlayerDetails {
+    suspend fun getPlayersDetails(playerId: Int): PlayerDetails {
         val request = requestGenerator.generateRequest(
             url = Uris.Users.GET_USER_DETAILS.setId(playerId.toString()),
             method = RequestMethod.GET,
         )
         val response: HttpResponse<PlayerDetails> =
-            requestGenerator.fetchRequest(request, playerDetailsHttpResponseType )
+            requestGenerator.fetchRequest(request, playerDetailsHttpResponseType)
         return response.details
     }
-
 
 
 }

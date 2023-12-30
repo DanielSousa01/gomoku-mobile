@@ -34,6 +34,7 @@ const val ToLoginButtonTag = "To Login Button"
 @Composable
 fun LandingView(
     userInfo: UserInfo? = null,
+    rejoinGame: Boolean = false,
     onPlay: () -> Unit = {},
     onLogin: () -> Unit = {},
     onLogout: () -> Unit = {}
@@ -60,7 +61,9 @@ fun LandingView(
                     spotColor = Color(0x40000000), ambientColor = Color(0x40000000)
                 )
                 .testTag(ToLoginButtonTag),
-            text = if (userInfo != null) "PLAY" else "LOGIN",
+            text = if (userInfo == null) "LOGIN"
+            else if (rejoinGame) "REJOIN GAME"
+            else "PLAY",
             fontSize = 50.sp,
             family = FontFamily(Font(R.font.fonts)),
             fontWeight = FontWeight(400),

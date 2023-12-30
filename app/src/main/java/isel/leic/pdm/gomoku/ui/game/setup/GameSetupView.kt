@@ -16,7 +16,7 @@ import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 @Composable
 fun GameSetupView(
     options: LobbyRules,
-    onPlay: (JoinGame) -> Unit
+    onJoinGame: (JoinGame) -> Unit
 ) {
     Box(
         Modifier
@@ -26,7 +26,7 @@ fun GameSetupView(
     ) {
         GameSetupContent(
             options = options,
-            onPlay = onPlay
+            onPlay = onJoinGame
         )
     }
 }

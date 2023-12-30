@@ -16,8 +16,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import isel.leic.pdm.gomoku.domain.game.MoveDetails
-import isel.leic.pdm.gomoku.domain.game.Player
+import isel.leic.pdm.gomoku.domain.game.play.PlayMove
 import isel.leic.pdm.gomoku.ui.theme.GambogeColor
 
 @Composable
@@ -28,9 +27,8 @@ fun RowScope.BoardCell(
     imagePainter: Painter,
     imageRotation: Float,
     pointerImage: Painter,
-    isBlackTurn: Boolean,
-    selectPiece: (MoveDetails) -> Unit,
-    isPieceSelected: (MoveDetails) -> Boolean,
+    selectPiece: (PlayMove) -> Unit,
+    isPieceSelected: (PlayMove) -> Boolean,
     getPieceColor: (Int, Int) -> Boolean?
 ) {
     val pieceColor = getPieceColor(row, col)
@@ -42,7 +40,7 @@ fun RowScope.BoardCell(
                 indication = rememberRipple(radius = 100.dp),
                 enabled = pieceColor == null
             ) {
-                selectPiece(MoveDetails(row, col, Player.BLACK))
+                selectPiece(PlayMove(row, col))
             }
             .background(GambogeColor)
             .weight(1f)
@@ -54,7 +52,7 @@ fun RowScope.BoardCell(
             contentDescription = "grid intersection"
         )
         when {
-            isPieceSelected(MoveDetails(row, col, Player.BLACK)) -> {
+            isPieceSelected(PlayMove(row, col)) -> {
                 Box {
                     Image(
                         modifier = Modifier

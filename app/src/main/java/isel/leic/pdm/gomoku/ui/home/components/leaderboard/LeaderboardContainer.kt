@@ -26,7 +26,6 @@ import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 @Composable
 fun LeaderboardContainer(
     users: List<Rank>,
-    onRefresh: () -> Unit = {}
 ) {
 
     Column(

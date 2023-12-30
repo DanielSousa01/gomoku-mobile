@@ -1,4 +1,4 @@
-package isel.leic.pdm.gomoku.ui.auth.components
+package isel.leic.pdm.gomoku.ui.auth
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -7,10 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -20,6 +16,7 @@ import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
+import isel.leic.pdm.gomoku.ui.auth.components.AuthContainer
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
 const val AuthViewTestTag = "AuthViewTestTag"
@@ -27,15 +24,23 @@ const val AuthViewTestTag = "AuthViewTestTag"
 @Composable
 fun AuthView(
     authState: IOState<Any> = idle(),
+    username: String = "",
+    password: String = "",
+    passwordConfirmation: String = "",
+    isSignUp: Boolean = false,
+    setUsername: (String) -> Unit = {},
+    setPassword: (String) -> Unit = {},
+    setPasswordConfirmation: (String) -> Unit = {},
+    setIsSignUp: (Boolean) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> },
     navigateToHome: () -> Unit = {},
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        var username by remember { mutableStateOf("") }
-        var password by remember { mutableStateOf("") }
-        var passwordConfirmation by remember { mutableStateOf("") }
-        var isSignUp by remember { mutableStateOf(false) }
+//        var username by remember { mutableStateOf("") }
+//        var password by remember { mutableStateOf("") }
+//        var passwordConfirmation by remember { mutableStateOf("") }
+//        var isSignUp by remember { mutableStateOf(false) }
 
         Column(
             modifier = Modifier
@@ -50,10 +55,10 @@ fun AuthView(
                 password = password,
                 passwordConfirmation = passwordConfirmation,
                 isSignUp = isSignUp,
-                setUsername = { username = it },
-                setPassword = { password = it },
-                setPasswordConfirmation = { passwordConfirmation = it },
-                setIsSignUp = { isSignUp = it },
+                setUsername = { setUsername(it) },
+                setPassword = { setPassword(it) },
+                setPasswordConfirmation = { setPasswordConfirmation(it) },
+                setIsSignUp = { setIsSignUp(it) },
                 onLogin = onLogin,
                 onSignUp = onSignUp
             )
@@ -63,7 +68,7 @@ fun AuthView(
         ) {
             UiUtils.handleLoadedState(
                 state = authState,
-                onLoaded = { if (!isSignUp) navigateToHome() else isSignUp = false },
+                onLoaded = { if (!isSignUp) navigateToHome() else setIsSignUp(false) },
                 onLoading = { LoadingScreen() },
                 onErrorTitle = "Error encountered while authenticating",
                 onErrorRetry = {

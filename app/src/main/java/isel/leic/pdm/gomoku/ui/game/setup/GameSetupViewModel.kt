@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
+import isel.leic.pdm.gomoku.domain.GomokuExceptions.AuthenticationException
 import isel.leic.pdm.gomoku.domain.IOState
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.game.Player.BLACK
@@ -49,7 +50,7 @@ class GameSetupViewModel(
         _gameState.value = loading()
         viewModelScope.launch {
             val userInfo =
-                checkNotNull(sessionInfoRepository.getUserInfo()) { "The user info is null." }
+                sessionInfoRepository.getUserInfo() ?: throw AuthenticationException()
 
             runCatching {
                 services.gameServices.joinGame(userInfo.accessToken, joinGame)
@@ -72,11 +73,13 @@ class GameSetupViewModel(
         }
     }
 
+    fun resetGameState() {
+        _gameState.value = idle()
+    }
+
     private suspend fun getLobbyInfo(userInfo: UserInfo, gameId: String) {
-//      temporary solution
         var polling = true
         while (polling) {
-            delay(2000)
             runCatching {
                 services.gameServices.getLobbyInfo(userInfo.accessToken, gameId)
             }
@@ -90,9 +93,12 @@ class GameSetupViewModel(
                     }
                 }
                 .onFailure {
-                    Log.e("GameServices", "fetchJoinGame: $it")
+                    Log.e("GameServices", "fetchLobbyInfo: $it")
                     _gameState.value = loaded(Result.failure(it))
                 }
+            delay(2000)
         }
     }
+
+
 }

@@ -2,7 +2,6 @@ package isel.leic.pdm.gomoku.service
 
 import com.google.gson.reflect.TypeToken
 import isel.leic.pdm.gomoku.core.AppConfig.Uris
-import isel.leic.pdm.gomoku.core.AppConfig.Uris.setId
 import isel.leic.pdm.gomoku.domain.HttpResponse
 import isel.leic.pdm.gomoku.domain.auth.LoginModel
 import isel.leic.pdm.gomoku.domain.auth.SignUpModel
@@ -78,21 +77,5 @@ class UserServices(
         val response: HttpResponse<Any?> =
             requestGenerator.fetchRequest(request, emptyHttpResponseType)
         return response.message
-    }
-
-    //  TODO: check
-    suspend fun getUserDetails(id: Int, skip: Int?, limit: Int?): UserDetailsModel {
-        val uri = Uris.Users.GET_USER_DETAILS.setId(id.toString())
-        val queryMap = mutableMapOf<String, String>()
-        skip?.let { queryMap["skip"] = it.toString() }
-        limit?.let { queryMap["limit"] = it.toString() }
-
-        val request = requestGenerator.generateRequest(
-            url = uri,
-            queryMap = queryMap
-        )
-        val response: HttpResponse<UserDetailsModel> =
-            requestGenerator.fetchRequest(request, userDetailsHttpResponseType)
-        return response.details
     }
 }

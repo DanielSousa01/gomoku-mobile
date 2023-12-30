@@ -11,8 +11,11 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.Loaded
+import isel.leic.pdm.gomoku.domain.Loading
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.auth.AuthActivity
+import isel.leic.pdm.gomoku.ui.game.play.GameActivity
 import isel.leic.pdm.gomoku.ui.game.setup.GameSetupActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
@@ -32,26 +35,34 @@ class HomeActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+            val userInfo = viewModel.userInfo
+            val gameInfo = viewModel.gameInfo
+
             val aboutState by viewModel.about.collectAsStateWithLifecycle(idle())
             val leaderboardState by viewModel.leaderboard.collectAsStateWithLifecycle(idle())
-            val userInfo = viewModel.userInfo
 
-            if (userInfo == null) viewModel.getUserInfo()
+            viewModel.getUserInfo()
             if (userInfo != null) viewModel.validateToken()
 
+            viewModel.getGameInfo()
+
             if (aboutState is Idle) viewModel.fetchAbout()
-            if (leaderboardState is Idle) viewModel.fetchLeaderboard()
+            if (leaderboardState !is Loading) viewModel.fetchLeaderboard()
 
             GomokuTheme {
                 HomeView(
                     userInfo = userInfo,
+                    rejoinGame = gameInfo != null,
                     aboutState = aboutState,
                     leaderboardState = leaderboardState,
                     fetchAbout = viewModel::fetchAbout,
                     refreshLeaderboard = viewModel::refreshLeaderboard,
                     onPlay = {
                         viewModel.validateToken(
-                            redirectSuccess = { navigateToGameSetup() },
+                            redirectSuccess = {
+                                if (gameInfo != null) navigateToGame()
+                                else navigateToGameSetup()
+                            },
                             redirectFailure = { navigateToLogin() }
                         )
                     },
@@ -82,12 +93,16 @@ class HomeActivity : AppActivity() {
         }
     }
 
+    private fun navigateToLogin() {
+        AuthActivity.navigate(this)
+    }
+
     private fun navigateToGameSetup() {
         GameSetupActivity.navigate(this)
     }
 
-    private fun navigateToLogin() {
-        AuthActivity.navigate(this)
+    private fun navigateToGame() {
+        GameActivity.navigate(this)
     }
 
 }

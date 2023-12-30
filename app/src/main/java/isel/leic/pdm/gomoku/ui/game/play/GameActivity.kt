@@ -9,21 +9,20 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.domain.Idle
-import isel.leic.pdm.gomoku.domain.getOrNull
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.UiUtils
 import isel.leic.pdm.gomoku.ui.app.features.LoadingScreen
 import isel.leic.pdm.gomoku.ui.home.HomeActivity
 import isel.leic.pdm.gomoku.ui.theme.GomokuTheme
 
-class BoardActivity : AppActivity() {
+class GameActivity : AppActivity() {
 
     private val viewModel by buildViewModel(::BoardViewModel)
 
     companion object {
         fun navigate(context: Context) {
             with(context) {
-                val intent = Intent(this, BoardActivity::class.java)
+                val intent = Intent(this, GameActivity::class.java)
                 startActivity(intent)
             }
         }
@@ -33,8 +32,12 @@ class BoardActivity : AppActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val gameDetailsState by viewModel.gameDetailsState.collectAsStateWithLifecycle(idle())
-            val ownUserDetailsState by viewModel.playerADetailsState.collectAsStateWithLifecycle(null)
-            val opponentDetailsState by viewModel.playerBDetailsState.collectAsStateWithLifecycle(null)
+            val ownUserDetailsState by viewModel.playerADetailsState.collectAsStateWithLifecycle(
+                null
+            )
+            val opponentDetailsState by viewModel.playerBDetailsState.collectAsStateWithLifecycle(
+                null
+            )
             val selectedPiece = viewModel.selectedPiece
             if (gameDetailsState is Idle) {
                 viewModel.getGameDetails()
@@ -74,9 +77,9 @@ class BoardActivity : AppActivity() {
                                 viewModel.resignGame()
                                 navigateToLobby()
                             },
-                            goToLobby = {
+                            navigateToHome = {
                                 navigateToLobby()
-                                viewModel.resetGameInfo()
+                                viewModel.cleanGameInfo()
                             }
                         )
 
@@ -96,6 +99,3 @@ class BoardActivity : AppActivity() {
     }
 
 }
-
-
-
