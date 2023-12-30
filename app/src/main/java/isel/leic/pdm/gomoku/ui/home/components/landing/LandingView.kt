@@ -22,7 +22,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import isel.leic.pdm.gomoku.R
-import isel.leic.pdm.gomoku.domain.home.leaderboard.Rank
 import isel.leic.pdm.gomoku.domain.user.UserInfo
 import isel.leic.pdm.gomoku.ui.app.components.HomeLogo
 import isel.leic.pdm.gomoku.ui.app.components.buttons.LabeledButton

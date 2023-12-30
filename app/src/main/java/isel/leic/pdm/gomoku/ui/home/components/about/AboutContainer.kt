@@ -46,7 +46,7 @@ fun AboutContainer(
         horizontalAlignment = Alignment.CenterHorizontally
     )
     {
-        AboutSection("App Developers", AppConfig.APP_DEVS)
+        AboutSection("App Developers", AppConfig.APP_DEVS, onSendEmail)
 
         AboutBottomRow("2024", AppConfig.APP_VERSION)
 

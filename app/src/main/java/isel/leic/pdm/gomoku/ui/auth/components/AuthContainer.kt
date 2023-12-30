@@ -23,6 +23,7 @@ internal fun AuthContainer(
     setPassword: (String) -> Unit,
     setPasswordConfirmation: (String) -> Unit,
     setIsSignUp: (Boolean) -> Unit = {},
+    setSubmitLogin: (Boolean) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> }
 ) {
@@ -46,10 +47,11 @@ internal fun AuthContainer(
             username = username,
             password = password,
             passwordConfirmation = passwordConfirmation,
-            setIsSignUp = { setIsSignUp(it) },
             setUsername = setUsername,
             setPassword = setPassword,
             setPasswordConfirmation = setPasswordConfirmation,
+            setIsSignUp = { setIsSignUp(it) },
+            setSubmitLogin = { setSubmitLogin(it) },
             onLogin = onLogin,
             onSignUp = onSignUp
         )

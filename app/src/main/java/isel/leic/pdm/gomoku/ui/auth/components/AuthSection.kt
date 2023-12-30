@@ -26,10 +26,11 @@ internal fun AuthSection(
     username: String,
     password: String,
     passwordConfirmation: String,
-    setIsSignUp: (Boolean) -> Unit,
     setUsername: (String) -> Unit,
     setPassword: (String) -> Unit,
     setPasswordConfirmation: (String) -> Unit,
+    setIsSignUp: (Boolean) -> Unit,
+    setSubmitLogin: (Boolean) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> }
 ) {
@@ -64,7 +65,10 @@ internal fun AuthSection(
                     && (!isSignUp || password == passwordConfirmation),
             onClick = {
                 if (isSignUp) onSignUp(username, password)
-                else onLogin(username, password)
+                else {
+                    onLogin(username, password)
+                    setSubmitLogin(true)
+                }
             },
             buttonColors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.background,

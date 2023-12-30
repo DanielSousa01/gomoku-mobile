@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import isel.leic.pdm.gomoku.core.AppViewModel
 import isel.leic.pdm.gomoku.core.SessionInfoRepository
 import isel.leic.pdm.gomoku.domain.IOState
-import isel.leic.pdm.gomoku.domain.Idle
+import isel.leic.pdm.gomoku.domain.Loading
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.domain.loaded
 import isel.leic.pdm.gomoku.domain.loading
@@ -26,11 +26,12 @@ class AuthViewModel(
     var username by mutableStateOf("")
     var password by mutableStateOf("")
     var passwordConfirmation by mutableStateOf("")
+    var submitLogin by mutableStateOf(false)
     var isSignUp by mutableStateOf(false)
 
 
     fun login(username: String, password: String) {
-        check(state is Idle) { "The view model is not in the idle state." }
+        check(state !is Loading) { "The view model is Loading." }
 
         state = loading()
         viewModelScope.launch {
@@ -55,24 +56,20 @@ class AuthViewModel(
     }
 
     fun signUp(username: String, password: String) {
-        check(state is Idle) { "The view model is not in the idle state." }
+        check(state !is Loading) { "The view model is Loading." }
 
         state = loading()
         viewModelScope.launch {
             runCatching {
                 services.userServices.signUp(username, password)
             }
-                .onSuccess { state = loaded(Result.success(Unit)) }
+                .onSuccess {
+                    state = loaded(Result.success(Unit))
+                }
                 .onFailure {
                     state = loaded(Result.failure(it))
                     Log.e("AuthViewModel", "Error signing up.", it)
                 }
         }
-    }
-
-    fun resetStateToIdle() {
-        check(state !is Idle) { "The view model is already in the idle state." }
-
-        state = idle()
     }
 }

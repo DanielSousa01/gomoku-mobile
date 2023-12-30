@@ -34,17 +34,17 @@ class AuthActivity : AppActivity() {
                     password = viewModel.password,
                     passwordConfirmation = viewModel.passwordConfirmation,
                     isSignUp = viewModel.isSignUp,
+                    submitLogin = viewModel.submitLogin,
                     setUsername = { viewModel.username = it },
                     setPassword = { viewModel.password = it },
                     setPasswordConfirmation = { viewModel.passwordConfirmation = it },
                     setIsSignUp = { viewModel.isSignUp = it },
+                    setSubmitLogin = { viewModel.submitLogin = it },
                     onLogin = { username, password ->
                         viewModel.login(username, password)
-                        viewModel.resetStateToIdle()
                     },
                     onSignUp = { username, password ->
                         viewModel.signUp(username, password)
-                        viewModel.resetStateToIdle()
                     },
                     navigateToHome = ::navigateToHome,
                 )

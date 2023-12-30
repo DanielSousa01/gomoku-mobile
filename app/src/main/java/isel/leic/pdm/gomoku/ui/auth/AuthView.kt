@@ -28,20 +28,17 @@ fun AuthView(
     password: String = "",
     passwordConfirmation: String = "",
     isSignUp: Boolean = false,
+    submitLogin: Boolean = false,
     setUsername: (String) -> Unit = {},
     setPassword: (String) -> Unit = {},
     setPasswordConfirmation: (String) -> Unit = {},
     setIsSignUp: (Boolean) -> Unit = {},
+    setSubmitLogin: (Boolean) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onSignUp: (String, String) -> Unit = { _, _ -> },
     navigateToHome: () -> Unit = {},
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-//        var username by remember { mutableStateOf("") }
-//        var password by remember { mutableStateOf("") }
-//        var passwordConfirmation by remember { mutableStateOf("") }
-//        var isSignUp by remember { mutableStateOf(false) }
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -59,6 +56,7 @@ fun AuthView(
                 setPassword = { setPassword(it) },
                 setPasswordConfirmation = { setPasswordConfirmation(it) },
                 setIsSignUp = { setIsSignUp(it) },
+                setSubmitLogin = { setSubmitLogin(it) },
                 onLogin = onLogin,
                 onSignUp = onSignUp
             )
@@ -68,7 +66,10 @@ fun AuthView(
         ) {
             UiUtils.handleLoadedState(
                 state = authState,
-                onLoaded = { if (!isSignUp) navigateToHome() else setIsSignUp(false) },
+                onLoaded = {
+                    if (isSignUp) setIsSignUp(false)
+                    else if (submitLogin) navigateToHome()
+                },
                 onLoading = { LoadingScreen() },
                 onErrorTitle = "Error encountered while authenticating",
                 onErrorRetry = {

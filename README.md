@@ -1,1 +1,8 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/REvBSC4c)
+# ISEL - Programação em Dispositivos Móveis. <img src="https://skillicons.dev/icons?i=kotlin,androidstudio&perline=8" />
+## Pratical Assignemt - Option C, Winter Semester 2023/24
+
+Group 35 LEIC51D
+ * Daniel Sousa - 48642;
+ * Pedro Macedo - 49471;
+ * Guilherme Ferreira - 49472;
+

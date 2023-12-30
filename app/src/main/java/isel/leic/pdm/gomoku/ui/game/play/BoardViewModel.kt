@@ -135,9 +135,9 @@ class BoardViewModel(
         if (isWin) {
             winner = if (gameDetails.status.substringBefore("_WON")
                     .contains("BLACK")
-            ){
+            ) {
                 Player.BLACK
-        }else{
+            } else {
                 Player.WHITE
             }
             sessionInfoRepository.clearGameInfo()

@@ -12,7 +12,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import isel.leic.pdm.gomoku.core.AppActivity
 import isel.leic.pdm.gomoku.domain.Idle
 import isel.leic.pdm.gomoku.domain.Loaded
-import isel.leic.pdm.gomoku.domain.Loading
 import isel.leic.pdm.gomoku.domain.idle
 import isel.leic.pdm.gomoku.ui.auth.AuthActivity
 import isel.leic.pdm.gomoku.ui.game.play.GameActivity
